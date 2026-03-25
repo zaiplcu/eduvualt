@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teacher Portal — EduVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--b9:#0a1628;--b7:#1a3a6e;--b6:#1d4ed8;--b5:#2563eb;--b3:#93c5fd;--b1:#dbeafe;--b0:#eff6ff;--w:#fff;--g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;--g400:#94a3b8;--g600:#475569;--g800:#1e293b;--green:#16a34a;--red:#dc2626;--teal:#0e7490;--teal-l:#cffafe}
+    body{min-height:100vh;display:flex;font-family:'Inter',sans-serif;background:var(--g50)}
+    .left{width:42%;background:linear-gradient(155deg,#0e1a35 0%,#0e7490 60%,#1d4ed8 100%);display:flex;flex-direction:column;padding:48px;position:relative;overflow:hidden}
+    .left::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%)}
+    .left::after{content:'';position:absolute;bottom:-80px;left:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(14,116,144,.15) 0%,transparent 70%)}
+    .lp-logo{text-decoration:none;margin-bottom:auto}
+    .lp-content{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;padding:32px 0}
+    .lp-icon{font-size:56px;margin-bottom:20px}
+    h1{font-family:'Playfair Display',serif;font-size:clamp(28px,3vw,40px);font-weight:800;color:white;line-height:1.15;margin-bottom:14px}
+    h1 em{font-style:italic;color:#a5f3fc}
+    .lp-sub{color:rgba(255,255,255,.68);font-size:15px;line-height:1.8;margin-bottom:32px;max-width:380px}
+    .perks{display:flex;flex-direction:column;gap:12px}
+    .perk{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.85);font-size:14px}
+    .perk-ic{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+    .lp-footer{font-size:12px;color:rgba(255,255,255,.3);padding-top:24px;border-top:1px solid rgba(255,255,255,.08);margin-top:auto}
+    .lp-footer a{color:#a5f3fc;text-decoration:none;font-weight:600}
+    .right{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:40px 32px;overflow-y:auto}
+    .auth-box{width:100%;max-width:480px;padding-top:20px}
+    .tabs{display:flex;background:var(--g100);border-radius:10px;padding:4px;margin-bottom:28px}
+    .tab-btn{flex:1;text-align:center;padding:10px;border-radius:7px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--g400);border:none;background:none;font-family:'Inter',sans-serif}
+    .tab-btn.active{background:var(--w);color:var(--b9);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    .form-panel{display:none}.form-panel.active{display:block}
+    .form-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:800;color:var(--b9);margin-bottom:5px}
+    .form-sub{font-size:14px;color:var(--g400);margin-bottom:24px}
+    .section-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:20px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--g200);display:flex;align-items:center;gap:6px}
+    .fg{margin-bottom:14px}
+    .fg label{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g600);margin-bottom:6px}
+    .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .fg input,.fg textarea,.fg select{width:100%;border:1.5px solid var(--g200);border-radius:9px;padding:11px 14px;font-size:14px;color:var(--g800);outline:none;transition:all .2s;font-family:'Inter',sans-serif;background:var(--w)}
+    .fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-l)}
+    .fg textarea{resize:vertical;min-height:80px;line-height:1.6}
+    .subjects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+    .subj-chip{border:1.5px solid var(--g200);border-radius:7px;padding:7px 10px;font-size:12px;font-weight:600;color:var(--g600);cursor:pointer;text-align:center;transition:all .2s;user-select:none}
+    .subj-chip:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-l)}
+    .subj-chip.selected{background:var(--teal);color:white;border-color:var(--teal)}
+    .avatar-drop{border:2px dashed var(--g200);border-radius:10px;padding:20px;text-align:center;cursor:pointer;transition:all .2s}
+    .avatar-drop:hover{border-color:var(--teal);background:var(--teal-l)}
+    .avatar-preview{width:70px;height:70px;border-radius:50%;object-fit:cover;margin:0 auto 8px;display:none}
+    .avatar-drop .ad-icon{font-size:30px;margin-bottom:6px}
+    .ad-text{font-size:13px;color:var(--g600)}
+    .ad-hint{font-size:11px;color:var(--g400);margin-top:3px}
+    .pass-bar{height:3px;border-radius:100px;background:var(--g200);margin-top:6px;overflow:hidden}
+    .pass-fill{height:100%;border-radius:100px;transition:all .3s;width:0}
+    .submit-btn{width:100%;background:var(--teal);color:white;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Inter',sans-serif;margin-top:8px}
+    .submit-btn:hover{background:#0e6280;transform:translateY(-1px)}
+    .submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+    .alert{padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:16px;display:none;align-items:center;gap:8px}
+    .alert.show{display:flex}
+    .alert.err{background:#fee2e2;color:var(--red);border:1px solid #fecaca}
+    .alert.ok{background:#dcfce7;color:var(--green);border:1px solid #bbf7d0}
+    .terms{font-size:12px;color:var(--g400);text-align:center;margin-top:14px;line-height:1.7}
+    .terms a{color:var(--teal);text-decoration:none}
+    .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:768px){.left{display:none}.right{padding:24px 16px}}
+  </style>
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+<div class="left">
+  <a class="lp-logo" href="/"><img src="/images/logo-nav.png" alt="EduVault" style="height:38px;width:auto;filter:brightness(0) invert(1)"/></a>
+  <div class="lp-content">
+    <div class="lp-icon">🧑‍🏫</div>
+    <h1>Teach.<br>Upload.<br><em>Inspire.</em></h1>
+    <p class="lp-sub">Join EduVault's growing network of Nigerian educators. Share your expertise with thousands of students preparing for WAEC, JAMB, and NECO.</p>
+    <div class="perks">
+      <div class="perk"><div class="perk-ic">📚</div>Upload study notes, textbooks, and past questions</div>
+      <div class="perk"><div class="perk-ic">🎬</div>Share video lessons with your own style</div>
+      <div class="perk"><div class="perk-ic">✅</div>All content reviewed and published by our team</div>
+      <div class="perk"><div class="perk-ic">💰</div>Earn from your uploaded materials</div>
+      <div class="perk"><div class="perk-ic">🏆</div>Get a verified Teacher badge on your profile</div>
+    </div>
+  </div>
+  <div class="lp-footer">© 2025 EduVault · Powered by <a href="#">ZAI NOVA LTD</a></div>
+</div>
+
+<div class="right">
+  <div class="auth-box">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('signup')">Create Account</button>
+      <button class="tab-btn" onclick="switchTab('login')">Sign In</button>
+    </div>
+
+    <!-- SIGN UP -->
+    <div class="form-panel active" id="signupPanel">
+      <div class="form-title">Join as a Teacher 🧑‍🏫</div>
+      <div class="form-sub">Create your free teacher account to start uploading content.</div>
+      <div class="alert" id="signupAlert"></div>
+
+      <div class="section-label">👤 Personal Information</div>
+      <div class="fg-row">
+        <div class="fg"><label>Full Name *</label><input type="text" id="su_name" placeholder="e.g. Mr. Adeyemi Oladele"/></div>
+        <div class="fg"><label>Phone Number</label><input type="tel" id="su_phone" placeholder="08012345678"/></div>
+      </div>
+      <div class="fg"><label>Email Address *</label><input type="email" id="su_email" placeholder="your@email.com"/></div>
+      <div class="fg">
+        <label>Password *</label>
+        <input type="password" id="su_pass" placeholder="Min. 6 characters" oninput="checkStrength(this.value)"/>
+        <div class="pass-bar"><div class="pass-fill" id="passFill"></div></div>
+      </div>
+
+      <div class="section-label">🎓 Professional Details</div>
+      <div class="fg-row">
+        <div class="fg">
+          <label>Highest Qualification</label>
+          <select id="su_qual">
+            <option value="">Select…</option>
+            <option>B.Ed / B.Sc (Ed)</option>
+            <option>PGDE / NCE</option>
+            <option>M.Sc / M.Ed</option>
+            <option>Ph.D</option>
+            <option>HND</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Years of Experience</label>
+          <select id="su_exp">
+            <option value="">Select…</option>
+            <option>Less than 1 year</option>
+            <option>1–3 years</option>
+            <option>3–5 years</option>
+            <option>5–10 years</option>
+            <option>10+ years</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Subjects You Teach (select all that apply)</label>
+        <div class="subjects-grid" id="subjectsGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Short Bio</label>
+        <textarea id="su_bio" placeholder="Tell students about your teaching background and what makes your materials unique…"></textarea>
+      </div>
+
+      <div class="section-label">📷 Profile Photo (optional)</div>
+      <div class="avatar-drop" id="avatarDrop" onclick="document.getElementById('avatarFile').click()">
+        <img class="avatar-preview" id="avatarPreview"/>
+        <div class="ad-icon" id="avatarIcon">👤</div>
+        <div class="ad-text">Click to upload your profile photo</div>
+        <div class="ad-hint">JPG or PNG · Max 5MB</div>
+      </div>
+      <input type="file" id="avatarFile" accept="image/*" style="display:none" onchange="previewAvatar(this)"/>
+
+      <button class="submit-btn" id="signupBtn" onclick="doSignup()">Create Teacher Account →</button>
+      <div class="terms">By signing up you agree to our <a href="#">Terms</a> and commit to uploading original, accurate content.<br>Already have an account? <a href="#" onclick="switchTab('login')">Sign in here</a></div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="form-panel" id="loginPanel">
+      <div class="form-title">Welcome back 👋</div>
+      <div class="form-sub">Sign in to your teacher account to manage your uploads.</div>
+      <div class="alert" id="loginAlert"></div>
+      <div class="fg"><label>Email Address</label><input type="email" id="lg_email" placeholder="your@email.com"/></div>
+      <div class="fg"><label>Password</label><input type="password" id="lg_pass" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+      <button class="submit-btn" id="loginBtn" onclick="doLogin()">Sign In →</button>
+      <div class="terms">Don't have an account? <a href="#" onclick="switchTab('signup')">Create one free</a><br><a href="/">← Back to EduVault Store</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SUBJECTS = ['Mathematics','English Language','Physics','Chemistry','Biology','Further Maths','Economics','Government','Geography','History','Commerce','Accounting','Agricultural Science','Literature','French','Civic Education','Social Studies','Basic Science','Basic Technology','Computer Science','Fine Art','Music'];
+  let selectedSubjects = [];
+
+  // Build subject chips
+  document.getElementById('subjectsGrid').innerHTML = SUBJECTS.map(s =>
+    `<div class="subj-chip" onclick="toggleSubject(this,'${s}')">${s}</div>`
+  ).join('');
+
+  function toggleSubject(el, subj) {
+    if (selectedSubjects.includes(subj)) {
+      selectedSubjects = selectedSubjects.filter(s => s !== subj);
+      el.classList.remove('selected');
+    } else {
+      selectedSubjects.push(subj);
+      el.classList.add('selected');
+    }
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', (tab==='signup'?i===0:i===1)));
+    document.getElementById('signupPanel').classList.toggle('active', tab==='signup');
+    document.getElementById('loginPanel').classList.toggle('active', tab==='login');
+  }
+
+  function checkStrength(val) {
+    const fill = document.getElementById('passFill');
+    let score = 0;
+    if (val.length >= 6) score++;
+    if (val.length >= 10) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^a-zA-Z0-9]/.test(val)) score++;
+    const w = ['0%','20%','40%','60%','80%','100%'][score];
+    const c = ['#dc2626','#dc2626','#f59e0b','#f59e0b','#16a34a','#16a34a'][score];
+    fill.style.width = w; fill.style.background = c;
+  }
+
+  function previewAvatar(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = document.getElementById('avatarPreview');
+      img.src = e.target.result;
+      img.style.display = 'block';
+      document.getElementById('avatarIcon').style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function showAlert(id, msg, type) { const el = document.getElementById(id); el.textContent = msg; el.className = `alert show ${type}`; }
+  function hideAlert(id) { document.getElementById(id).className = 'alert'; }
+
+  async function doSignup() {
+    const name = document.getElementById('su_name').value.trim();
+    const email = document.getElementById('su_email').value.trim();
+    const pass = document.getElementById('su_pass').value;
+    if (!name || !email || !pass) { showAlert('signupAlert','Please fill in all required fields.','err'); return; }
+    if (pass.length < 6) { showAlert('signupAlert','Password must be at least 6 characters.','err'); return; }
+    const btn = document.getElementById('signupBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Creating account…';
+    hideAlert('signupAlert');
+    try {
+      const fd = new FormData();
+      fd.append('name', name);
+      fd.append('email', email);
+      fd.append('password', pass);
+      fd.append('phone', document.getElementById('su_phone').value.trim());
+      fd.append('qualification', document.getElementById('su_qual').value);
+      fd.append('experience', document.getElementById('su_exp').value);
+      fd.append('subjects', selectedSubjects.join(','));
+      fd.append('bio', document.getElementById('su_bio').value.trim());
+      const avatarFile = document.getElementById('avatarFile').files[0];
+      if (avatarFile) fd.append('avatar', avatarFile);
+
+      const r = await fetch('/api/teacher/signup', { method: 'POST', body: fd });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Signup failed');
+      localStorage.setItem('teacherToken', data.token);
+      localStorage.setItem('teacherData', JSON.stringify(data.teacher));
+      showAlert('signupAlert','🎉 Account created! Redirecting to your dashboard…','ok');
+      setTimeout(() => window.location.href = '/teacher-dashboard.html', 1200);
+    } catch(err) {
+      showAlert('signupAlert', err.message || 'Signup failed. Please try again.', 'err');
+      btn.disabled = false; btn.innerHTML = 'Create Teacher Account →';
+    }
+  }
+
+  async function doLogin() {
+    const email = document.getElementById('lg_email').value.trim();
+    const pass = document.getElementById('lg_pass').value;
+    if (!email || !pass) { showAlert('loginAlert','Please fill in all fields.','err'); return; }
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Signing in…';
+    hideAlert('loginAlert');
+    try {
+      const r = await fetch('/api/teacher/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email, password: pass }) });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Login failed');
+      localStorage.setItem('teacherToken', data.token);
+      localStorage.setItem('teacherData', JSON.stringify(data.teacher));
+      showAlert('loginAlert','✅ Signed in! Redirecting…','ok');
+      setTimeout(() => window.location.href = '/teacher-dashboard.html', 800);
+    } catch(err) {
+      showAlert('loginAlert', err.message || 'Login failed.', 'err');
+      btn.disabled = false; btn.innerHTML = 'Sign In →';
+    }
+  }
+
+  // Auto-redirect if already logged in
+  if (localStorage.getItem('teacherToken')) window.location.href = '/teacher-dashboard.html';
+</script>
+</body>
+</html>

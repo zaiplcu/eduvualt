@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Confirmed — EduVault Marketplace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/js/theme.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--b9:#0a1628;--b7:#1a3a6e;--b6:#1d4ed8;--b5:#2563eb;--b1:#dbeafe;--b0:#eff6ff;--w:#fff;--g50:#f8fafc;--g200:#e2e8f0;--g400:#94a3b8;--g600:#475569;--g800:#1e293b;--green:#16a34a;--shadow:0 4px 16px rgba(30,41,59,.1)}
+    body{background:var(--g50);color:var(--g800);font-family:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+    nav{position:fixed;top:0;left:0;right:0;height:60px;background:var(--w);border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;padding:0 32px;z-index:50;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+    .card{background:var(--w);border-radius:18px;padding:44px 36px;max-width:520px;width:100%;text-align:center;box-shadow:var(--shadow);border:1px solid var(--g200);margin-top:80px}
+    .check{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#22c55e);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 8px 24px rgba(34,197,94,.3);animation:popIn .5s ease}
+    @keyframes popIn{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+    h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:var(--b9);margin-bottom:10px}
+    .sub{font-size:15px;color:var(--g600);line-height:1.7;margin-bottom:24px}
+    .ref{background:var(--b0);border:1px solid var(--b1);border-radius:10px;padding:14px 18px;font-size:13px;color:var(--b7);margin-bottom:24px}
+    .ref strong{font-size:15px;letter-spacing:.05em}
+    .type-note{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px 18px;font-size:13px;color:#166534;margin-bottom:24px;display:none}
+    .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .btn{padding:12px 24px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s;border:none;font-family:'Inter',sans-serif}
+    .btn-primary{background:var(--b6);color:white}
+    .btn-primary:hover{background:var(--b7)}
+    .btn-outline{background:transparent;color:var(--b6);border:1.5px solid var(--b1)}
+    .btn-outline:hover{background:var(--b0)}
+    .whatsapp{margin-top:16px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:600;color:#166534;text-decoration:none;transition:all .2s}
+    .whatsapp:hover{background:#dcfce7}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/"><img src="/images/logo-nav.png" alt="EduVault" style="height:38px;width:auto"/></a>
+  <a href="/shop.html" style="font-size:13px;color:var(--g600);text-decoration:none;font-weight:500">← Continue Shopping</a>
+</nav>
+<div class="card">
+  <div class="check">✓</div>
+  <h1>Order Confirmed!</h1>
+  <p class="sub">Thank you for your purchase. Your order has been received and is being processed.</p>
+  <div class="ref">
+    <div style="color:var(--g400);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px">Order Reference</div>
+    <strong id="refNum">—</strong>
+  </div>
+  <!-- Type-specific message -->
+  <div class="type-note" id="typeNote"></div>
+  <div class="btns">
+    <a href="/shop.html" class="btn btn-primary">🛒 Continue Shopping</a>
+    <a href="/" class="btn btn-outline">🏠 Home</a>
+  </div>
+  <a href="https://wa.me/2348104037766" target="_blank" class="whatsapp">
+    <span style="font-size:20px">💬</span> Track your order on WhatsApp
+  </a>
+</div>
+<script>
+  const params=new URLSearchParams(location.search);
+  const ref=params.get('ref')||'';
+  const type=params.get('type')||'physical';
+  const product=decodeURIComponent(params.get('product')||'');
+  if(ref) document.getElementById('refNum').textContent=ref;
+  const note=document.getElementById('typeNote');
+  if(type==='digital'||type==='service'){
+    note.style.display='block';
+    note.innerHTML=type==='digital'
+      ?'⚡ Your download link has been sent to your email. Check your inbox (and spam folder).'
+      :'📅 We will contact you within 24 hours to schedule your service session.';
+  } else {
+    note.style.display='block';
+    note.innerHTML='🚚 Your physical order will be dispatched within 24–48 hours. You will receive a tracking update via WhatsApp.';
+  }
+  // Clear cart after successful order
+  try{localStorage.removeItem('ev_cart');}catch{}
+</script>
+</body>
+</html>

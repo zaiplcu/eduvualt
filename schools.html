@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>School Past Questions — EduVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--b9:#0a1628;--b7:#1a3a6e;--b6:#1d4ed8;--b5:#2563eb;--b4:#3b82f6;--b3:#93c5fd;--b1:#dbeafe;--b0:#eff6ff;--w:#fff;--g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;--g400:#94a3b8;--g600:#475569;--g800:#1e293b;--shadow:0 4px 16px rgba(30,41,59,.1)}
+    body{background:var(--g50);color:var(--g800);font-family:'Inter',sans-serif}
+    nav{height:60px;background:var(--w);border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:50;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+    .logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--b9);text-decoration:none}.logo span{color:var(--b5)}
+    .nav-back{font-size:14px;color:var(--g600);text-decoration:none;font-weight:500}
+    .hero{background:linear-gradient(155deg,var(--b9) 0%,var(--b7) 100%);padding:48px 32px;text-align:center}
+    .hero-eye{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--b3);background:rgba(255,255,255,.08);padding:5px 14px;border-radius:100px;border:1px solid rgba(255,255,255,.12);margin-bottom:14px}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,46px);font-weight:800;color:white;margin-bottom:12px}
+    .hero p{color:rgba(255,255,255,.7);font-size:15px;max-width:480px;margin:0 auto 28px}
+    .search-bar{max-width:500px;margin:0 auto;position:relative}
+    .search-bar input{width:100%;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2);color:white;padding:13px 48px 13px 18px;border-radius:10px;font-size:14px;outline:none;transition:all .2s;font-family:'Inter',sans-serif}
+    .search-bar input::placeholder{color:rgba(255,255,255,.5)}
+    .search-bar input:focus{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4)}
+    .search-bar .si{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px;color:rgba(255,255,255,.6)}
+    .section{max-width:1200px;margin:0 auto;padding:40px 24px}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;align-items:center}
+    .filter-label{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g400);margin-right:4px}
+    .pill{padding:7px 16px;border:1.5px solid var(--g200);border-radius:100px;font-size:13px;color:var(--g600);cursor:pointer;background:white;font-family:'Inter',sans-serif;font-weight:500;transition:all .2s}
+    .pill:hover,.pill.active{background:var(--b6);color:white;border-color:var(--b6)}
+    .schools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+    .school-card{background:var(--w);border:1.5px solid var(--g200);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .25s;box-shadow:var(--shadow)}
+    .school-card:hover{border-color:var(--b4);transform:translateY(-4px);box-shadow:0 16px 48px rgba(30,41,59,.14)}
+    .sc-banner{height:100px;background:linear-gradient(135deg,var(--b7) 0%,var(--b5) 100%);display:flex;align-items:center;justify-content:center;font-size:42px;position:relative}
+    .sc-logo{width:60px;height:60px;border-radius:50%;background:white;border:3px solid rgba(255,255,255,.3);object-fit:cover;position:absolute;bottom:-20px;left:20px;box-shadow:var(--shadow)}
+    .sc-logo-fallback{width:60px;height:60px;border-radius:50%;background:var(--b6);border:3px solid white;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:white;position:absolute;bottom:-20px;left:20px;box-shadow:var(--shadow)}
+    .sc-body{padding:28px 18px 18px}
+    .sc-type{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--b5);background:var(--b0);padding:3px 9px;border-radius:4px;display:inline-block;margin-bottom:8px}
+    .sc-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--b9);margin-bottom:4px}
+    .sc-state{font-size:13px;color:var(--g400);margin-bottom:12px;display:flex;align-items:center;gap:5px}
+    .sc-meta{display:flex;align-items:center;justify-content:space-between}
+    .sc-papers{font-size:13px;font-weight:600;color:var(--b7)}
+    .sc-btn{background:var(--b6);color:white;border:none;padding:8px 18px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+    .sc-btn:hover{background:var(--b7)}
+    .empty{text-align:center;padding:80px 20px;color:var(--g400)}
+    .empty-icon{font-size:56px;margin-bottom:16px}
+    .empty h3{font-size:18px;color:var(--g600);margin-bottom:8px}
+    .loading{text-align:center;padding:60px;color:var(--g400)}
+    .spinner{display:inline-block;width:24px;height:24px;border:2px solid var(--g200);border-top-color:var(--b5);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* SCHOOL DETAIL MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.7);backdrop-filter:blur(6px);align-items:flex-start;justify-content:center;padding:32px 20px;overflow-y:auto}
+    .modal-overlay.active{display:flex}
+    .modal{background:var(--w);border-radius:16px;max-width:700px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    .m-banner{height:120px;background:linear-gradient(135deg,var(--b9) 0%,var(--b7) 100%);border-radius:16px 16px 0 0;position:relative;display:flex;align-items:center;justify-content:center;font-size:48px}
+    .m-logo{width:72px;height:72px;border-radius:50%;background:var(--b6);border:4px solid white;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:white;position:absolute;bottom:-24px;left:24px;box-shadow:var(--shadow)}
+    .m-logo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+    .m-head{padding:36px 24px 20px;border-bottom:1px solid var(--g200);display:flex;align-items:flex-start;justify-content:space-between}
+    .m-school-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--b9)}
+    .m-school-meta{font-size:13px;color:var(--g400);margin-top:4px}
+    .close-btn{background:var(--g100);border:none;width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--g600);flex-shrink:0}
+    .m-body{padding:24px}
+    .papers-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+    .papers-grid{display:flex;flex-direction:column;gap:10px}
+    .paper-row{display:flex;align-items:center;gap:14px;background:var(--g50);border:1px solid var(--g200);border-radius:10px;padding:14px 16px;transition:all .2s}
+    .paper-row:hover{border-color:var(--b3);background:var(--b0)}
+    .paper-icon{font-size:28px;flex-shrink:0}
+    .paper-info{flex:1}
+    .paper-title{font-size:14px;font-weight:600;color:var(--b9)}
+    .paper-meta{font-size:12px;color:var(--g400);margin-top:3px}
+    .paper-price{font-weight:700;color:var(--b7);font-size:15px;flex-shrink:0}
+    .paper-free{color:var(--green, #16a34a);font-weight:700;font-size:13px}
+    .dl-btn{background:var(--b6);color:white;border:none;padding:8px 16px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .2s}
+    .dl-btn:hover{background:var(--b7)}
+    .no-papers{text-align:center;padding:40px;color:var(--g400);font-size:14px}
+    @media(max-width:640px){nav{padding:0 16px}.hero,.section{padding-left:16px;padding-right:16px}}
+  </style>
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/"><img src="/images/logo-nav.png" alt="EduVault" style="height:40px;width:auto;display:block"/></a>
+  <div style="font-size:14px;font-weight:600;color:var(--b9)">🏫 School Past Questions</div>
+  <a class="nav-back" href="/">← Back</a>
+</nav>
+
+<div class="hero">
+  <span class="hero-eye">🏫 School Library</span>
+  <h1>Find Your School's<br>Past Questions</h1>
+  <p>Browse past question papers from hundreds of Nigerian secondary schools and universities — organized by subject and year.</p>
+  <div class="search-bar">
+    <input type="text" id="schoolSearch" placeholder="Search schools by name or state…" oninput="filterSchools()"/>
+    <span class="si">🔍</span>
+  </div>
+</div>
+
+<div class="section">
+  <div class="filters">
+    <span class="filter-label">Type:</span>
+    <button class="pill active" onclick="setTypeFilter('all',this)">All Schools</button>
+    <button class="pill" onclick="setTypeFilter('secondary',this)">Secondary</button>
+    <button class="pill" onclick="setTypeFilter('university',this)">University</button>
+    <button class="pill" onclick="setTypeFilter('polytechnic',this)">Polytechnic</button>
+    <button class="pill" onclick="setTypeFilter('college',this)">College</button>
+  </div>
+  <div id="schoolsGrid" class="schools-grid">
+    <div class="loading"><span class="spinner"></span>Loading schools…</div>
+  </div>
+</div>
+
+<!-- SCHOOL DETAIL MODAL -->
+<div class="modal-overlay" id="schoolModal">
+  <div class="modal">
+    <div class="m-banner" id="modalBanner">
+      🏫
+      <div class="m-logo" id="modalLogo"></div>
+    </div>
+    <div class="m-head">
+      <div>
+        <div class="m-school-name" id="modalName">School Name</div>
+        <div class="m-school-meta" id="modalMeta">State · Type</div>
+      </div>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    <div class="m-body">
+      <p id="modalDesc" style="font-size:14px;color:var(--g600);margin-bottom:20px"></p>
+      <div class="papers-filters" id="papersFilters"></div>
+      <div class="papers-grid" id="papersGrid">
+        <div class="no-papers">Loading papers…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let allSchools = [], typeFilter = 'all';
+  const SUBJECT_ICONS = {Mathematics:'📐',English:'📝','English Language':'📝',Physics:'⚛️',Chemistry:'🧪',Biology:'🧬',Economics:'📊',Government:'🏛',History:'📜',Geography:'🌍',default:'📄'};
+  const getIcon = sub => SUBJECT_ICONS[sub] || SUBJECT_ICONS.default;
+
+  async function loadSchools() {
+    try {
+      const r = await fetch('/api/schools');
+      allSchools = await r.json();
+      renderSchools(allSchools);
+    } catch {
+      document.getElementById('schoolsGrid').innerHTML = `
+        <div class="empty"><div class="empty-icon">🏫</div><h3>No schools added yet</h3><p style="font-size:13px;margin-top:8px">Schools are added by the admin. Check back soon!</p></div>`;
+    }
+  }
+
+  function setTypeFilter(type, el) {
+    typeFilter = type;
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    filterSchools();
+  }
+
+  function filterSchools() {
+    const q = document.getElementById('schoolSearch').value.toLowerCase();
+    let list = allSchools;
+    if (typeFilter !== 'all') list = list.filter(s => s.type === typeFilter);
+    if (q) list = list.filter(s => s.name.toLowerCase().includes(q) || (s.state||'').toLowerCase().includes(q));
+    renderSchools(list);
+  }
+
+  function renderSchools(list) {
+    const grid = document.getElementById('schoolsGrid');
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔍</div><h3>No schools found</h3><p style="font-size:13px;margin-top:8px">Try a different search or filter</p></div>`;
+      return;
+    }
+    grid.innerHTML = list.map(s => `
+      <div class="school-card" onclick="openSchool('${s.id}')">
+        <div class="sc-banner">
+          ${s.logo ? `<img class="sc-logo" src="${s.logo}" alt="${s.name}" onerror="this.style.display='none'"/>` : `<div class="sc-logo-fallback">${s.name.charAt(0)}</div>`}
+        </div>
+        <div class="sc-body">
+          <span class="sc-type">${s.type || 'Secondary'}</span>
+          <div class="sc-name">${s.name}</div>
+          <div class="sc-state">📍 ${s.state || 'Nigeria'}</div>
+          <div class="sc-meta">
+            <span class="sc-papers">📄 ${s.paperCount || 0} papers</span>
+            <button class="sc-btn">View Papers</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  async function openSchool(id) {
+    const school = allSchools.find(s => s.id === id);
+    if (!school) return;
+
+    document.getElementById('modalName').textContent = school.name;
+    document.getElementById('modalMeta').textContent = `${school.state || ''} · ${school.type || 'Secondary School'}`;
+    document.getElementById('modalDesc').textContent = school.description || '';
+    const logo = document.getElementById('modalLogo');
+    if (school.logo) { logo.innerHTML = `<img src="${school.logo}" alt="${school.name}" onerror="this.parentElement.textContent='${school.name.charAt(0)}'" style="width:100%;height:100%;border-radius:50%;object-fit:cover"/>`; }
+    else { logo.textContent = school.name.charAt(0); }
+
+    document.getElementById('papersGrid').innerHTML = '<div class="no-papers"><span class="spinner" style="display:inline-block;width:20px;height:20px;border:2px solid #e2e8f0;border-top-color:#1d4ed8;border-radius:50%;animation:spin .7s linear infinite"></span></div>';
+    document.getElementById('schoolModal').classList.add('active');
+
+    try {
+      const r = await fetch(`/api/schools/${id}`);
+      const data = await r.json();
+      renderPapers(data.papers || []);
+    } catch {
+      document.getElementById('papersGrid').innerHTML = '<div class="no-papers">Could not load papers.</div>';
+    }
+  }
+
+  function renderPapers(papers) {
+    const grid = document.getElementById('papersGrid');
+    if (!papers.length) {
+      grid.innerHTML = '<div class="no-papers">📄 No past question papers uploaded for this school yet.</div>';
+      return;
+    }
+    // Build subject filters
+    const subjects = [...new Set(papers.map(p => p.subject))];
+    document.getElementById('papersFilters').innerHTML = subjects.map(s =>
+      `<button class="pill active" onclick="filterPapers(event,'${s}',this)">${s}</button>`).join('');
+
+    grid.innerHTML = papers.map(p => `
+      <div class="paper-row" data-subject="${p.subject}">
+        <span class="paper-icon">${getIcon(p.subject)}</span>
+        <div class="paper-info">
+          <div class="paper-title">${p.subject} — ${p.examType} ${p.year}</div>
+          <div class="paper-meta">${p.class ? p.class + ' · ' : ''}${(p.fileSize/1024/1024).toFixed(1)} MB${p.description ? ' · ' + p.description : ''}</div>
+        </div>
+        ${p.price > 0 ? `<span class="paper-price">₦${p.price.toLocaleString()}</span>` : '<span class="paper-free">FREE</span>'}
+        <button class="dl-btn" onclick="downloadPaper('${p.id}',${p.price})">${p.price > 0 ? '🛒 Buy' : '⬇ Download'}</button>
+      </div>`).join('');
+  }
+
+  function filterPapers(e, subject, el) {
+    document.querySelectorAll('#papersFilters .pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.paper-row').forEach(r => {
+      r.style.display = r.dataset.subject === subject ? '' : 'none';
+    });
+  }
+
+  function downloadPaper(id, price) {
+    const token = localStorage.getItem('edutoken');
+    if (!token) {
+      window.location.href = `/auth.html?redirect=${encodeURIComponent(window.location.pathname)}`;
+      return;
+    }
+    if (price > 0) { alert('Purchase functionality — connect to Paystack to enable paid paper downloads.'); return; }
+    const url = `/api/papers/${id}/download`;
+    const viewParams = new URLSearchParams({ url, title: 'School Past Questions', dl: url });
+    window.open(`/viewer.html?${viewParams}`, '_blank');
+  }
+
+  function closeModal() { document.getElementById('schoolModal').classList.remove('active'); }
+  document.getElementById('schoolModal').addEventListener('click', e => { if (e.target.id==='schoolModal') closeModal(); });
+
+  loadSchools();
+</script>
+</body>
+</html>

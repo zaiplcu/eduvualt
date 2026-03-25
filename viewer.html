@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document Viewer — EduVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <script>
+    // Configure security BEFORE security.js loads
+    window.EDUVAULT_SECURITY = {
+      blurOnRecord: true,
+      blurOnHidden: false,   // don't blur on tab-switch (too aggressive for normal browsing)
+      protectKeys: true,
+      overlayMessage: 'Screen recording detected. Content is protected.',
+      blurDelay: 300,
+      unblurDelay: 800,
+    };
+  </script>
+  <script src="/js/security.js"></script>
+  <script src="/js/theme.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--b9:#0a1628;--b7:#1a3a6e;--b6:#1d4ed8;--b5:#2563eb;--b3:#93c5fd;--b1:#dbeafe;--b0:#eff6ff;--w:#fff;--g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;--g400:#94a3b8;--g600:#475569;--g800:#1e293b;--shadow:0 4px 16px rgba(30,41,59,.12)}
+    body{background:var(--g100);color:var(--g800);font-family:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+
+    /* ── TOP BAR ── */
+    .viewer-bar{height:52px;background:var(--b9);display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0;position:sticky;top:0;z-index:50}
+    .vb-back{background:rgba(255,255,255,.1);border:none;color:rgba(255,255,255,.8);padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:none;display:flex;align-items:center;gap:5px;transition:all .2s}
+    .vb-back:hover{background:rgba(255,255,255,.2)}
+    .vb-title{color:white;font-size:13px;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .vb-actions{display:flex;align-items:center;gap:8px}
+    .vb-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:white;padding:6px 12px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:5px}
+    .vb-btn:hover{background:rgba(255,255,255,.22)}
+    .vb-btn:disabled{opacity:.4;cursor:not-allowed}
+    .vb-sep{width:1px;height:28px;background:rgba(255,255,255,.15)}
+    .page-info{color:rgba(255,255,255,.7);font-size:12px;white-space:nowrap}
+
+    /* ── PDF CONTROLS ── */
+    .pdf-controls{background:var(--b7);padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-shrink:0}
+    .pc-label{color:rgba(255,255,255,.6);font-size:12px}
+    .pc-zoom{display:flex;align-items:center;gap:6px}
+    .zoom-btn{background:rgba(255,255,255,.12);border:none;color:white;width:28px;height:28px;border-radius:6px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+    .zoom-btn:hover{background:rgba(255,255,255,.25)}
+    .zoom-val{color:white;font-size:12px;font-weight:600;min-width:38px;text-align:center}
+    .pc-page{display:flex;align-items:center;gap:6px}
+    .page-input{width:44px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:white;text-align:center;padding:4px 6px;border-radius:5px;font-size:13px;font-family:'Inter',sans-serif}
+    .page-input:focus{outline:none;background:rgba(255,255,255,.2)}
+    .pc-sep{width:1px;height:22px;background:rgba(255,255,255,.15)}
+    .thumb-btn{background:rgba(255,255,255,.12);border:none;color:white;padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
+    .thumb-btn:hover{background:rgba(255,255,255,.22)}
+    .thumb-btn.active{background:rgba(255,255,255,.3)}
+    .search-box{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:white;padding:5px 10px;border-radius:6px;font-size:12px;font-family:'Inter',sans-serif;min-width:160px}
+    .search-box::placeholder{color:rgba(255,255,255,.45)}
+    .search-box:focus{outline:none;background:rgba(255,255,255,.2)}
+    .pc-spacer{flex:1}
+
+    /* ── MAIN CONTENT ── */
+    .viewer-body{flex:1;display:flex;overflow:hidden}
+
+    /* ── THUMBNAILS SIDEBAR ── */
+    .thumb-sidebar{width:160px;background:var(--g200);overflow-y:auto;flex-shrink:0;padding:12px 8px;display:none}
+    .thumb-sidebar.visible{display:block}
+    .thumb-item{width:100%;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;margin-bottom:8px;transition:all .2s;background:var(--w)}
+    .thumb-item:hover{border-color:var(--b4)}
+    .thumb-item.active{border-color:var(--b6);box-shadow:0 0 0 3px var(--b1)}
+    .thumb-item canvas{width:100%;display:block}
+    .thumb-num{text-align:center;font-size:10px;color:var(--g600);padding:3px 0;background:var(--g100)}
+
+    /* ── PDF CANVAS AREA ── */
+    .pdf-area{flex:1;overflow:auto;background:var(--g200);padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px}
+    .pdf-area.ev-protected canvas{pointer-events:none;-webkit-user-select:none;user-select:none}
+    .page-wrapper{position:relative;background:var(--w);box-shadow:var(--shadow);border-radius:2px;overflow:hidden;display:inline-block}
+    .page-wrapper canvas{display:block}
+    .page-num-label{position:absolute;bottom:6px;right:8px;background:rgba(0,0,0,.35);color:white;font-size:10px;padding:2px 8px;border-radius:100px}
+    /* Watermark stamp overlay on each page */
+    .ev-stamp{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:rgba(29,78,216,.18);letter-spacing:.12em;text-transform:uppercase;pointer-events:none;white-space:nowrap;font-family:'Inter',sans-serif}
+
+    /* ── IMAGE VIEWER ── */
+    .img-viewer{flex:1;overflow:auto;background:var(--g200);padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .img-viewer img{max-width:100%;background:white;box-shadow:var(--shadow);border-radius:4px;display:block}
+
+    /* ── UNSUPPORTED ── */
+    .unsupported{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px}
+    .us-inner{max-width:400px}
+    .us-icon{font-size:64px;margin-bottom:16px}
+    .us-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--b9);margin-bottom:10px}
+    .us-sub{font-size:14px;color:var(--g600);line-height:1.7;margin-bottom:24px}
+    .us-btn{background:var(--b6);color:white;border:none;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;text-decoration:none;display:inline-block}
+    .us-btn:hover{background:var(--b7);transform:translateY(-1px)}
+
+    /* ── LOADING ── */
+    .load-overlay{position:fixed;inset:0;background:rgba(10,22,40,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;gap:16px}
+    .load-overlay.hidden{display:none}
+    .load-ring{width:52px;height:52px;border:3px solid rgba(147,197,253,.2);border-top-color:var(--b3);border-radius:50%;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .load-text{color:rgba(255,255,255,.8);font-size:14px;font-weight:500}
+    .load-prog{color:rgba(255,255,255,.5);font-size:12px}
+
+    /* ── SEARCH HIGHLIGHT ── */
+    .pdf-area .highlight{background:rgba(255,230,0,.55);border-radius:2px}
+
+    @media(max-width:640px){
+      .thumb-sidebar{width:100px}.pdf-controls{padding:6px 10px;gap:6px}
+      .search-box{min-width:120px}.vb-title{font-size:12px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div class="load-overlay" id="loadOverlay">
+  <div class="load-ring"></div>
+  <div class="load-text" id="loadText">Loading document…</div>
+  <div class="load-prog" id="loadProg"></div>
+</div>
+
+<!-- TOP BAR -->
+<div class="viewer-bar">
+  <a class="vb-back" href="javascript:history.back()">← Back</a>
+  <div class="vb-sep"></div>
+  <div class="vb-title" id="docTitle">Loading…</div>
+  <div class="vb-actions">
+    <span class="page-info" id="topPageInfo"></span>
+    <div class="vb-sep"></div>
+    <button class="vb-btn" id="dlBtn" onclick="downloadDoc()">⬇ Download</button>
+    <button class="vb-btn" onclick="printDoc()">🖨 Print</button>
+    <a class="vb-btn" href="/"><img src="/images/logo-icon.png" alt="" style="height:22px;width:auto;filter:brightness(0) invert(1)"/></a>
+  </div>
+</div>
+
+<!-- PDF CONTROLS (shown for PDFs only) -->
+<div class="pdf-controls" id="pdfControls" style="display:none">
+  <div class="pc-zoom">
+    <button class="zoom-btn" onclick="zoomOut()" title="Zoom out">−</button>
+    <span class="zoom-val" id="zoomVal">100%</span>
+    <button class="zoom-btn" onclick="zoomIn()" title="Zoom in">+</button>
+    <button class="zoom-btn" onclick="zoomFit()" title="Fit to width" style="font-size:13px;padding:0 8px;width:auto">⊡ Fit</button>
+  </div>
+  <div class="pc-sep"></div>
+  <button class="zoom-btn" onclick="prevPage()" title="Previous page">◀</button>
+  <div class="pc-page">
+    <input class="page-input" type="number" id="pageInput" value="1" min="1" onchange="goToPage(parseInt(this.value))"/>
+    <span class="page-info" id="pageCount" style="color:rgba(255,255,255,.6);font-size:12px">/ 1</span>
+  </div>
+  <button class="zoom-btn" onclick="nextPage()" title="Next page">▶</button>
+  <div class="pc-sep"></div>
+  <button class="thumb-btn" id="thumbToggle" onclick="toggleThumbs()">🗂 Pages</button>
+  <div class="pc-spacer"></div>
+  <input class="search-box" type="text" id="searchBox" placeholder="🔍 Search text in document…" oninput="searchInDoc(this.value)"/>
+</div>
+
+<!-- VIEWER BODY -->
+<div class="viewer-body" id="viewerBody">
+  <!-- Thumbnails sidebar -->
+  <div class="thumb-sidebar" id="thumbSidebar"></div>
+
+  <!-- Content area (PDF canvases / image / unsupported) -->
+  <div class="pdf-area ev-protected" id="pdfArea" style="display:none"></div>
+  <div class="img-viewer ev-protected" id="imgViewer" style="display:none"></div>
+  <div class="unsupported" id="unsupportedView" style="display:none">
+    <div class="us-inner">
+      <div class="us-icon">📄</div>
+      <div class="us-title">Preview Not Available</div>
+      <div class="us-sub">This file type cannot be previewed in the browser, but you can download it to view on your device.</div>
+      <a class="us-btn" id="unsupportedDlBtn" href="#">⬇ Download File</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs" type="module"></script>
+<script type="module">
+  // Import PDF.js
+  import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
+
+  // ── URL Params ──────────────────────────────────────────────────
+  const params = new URLSearchParams(location.search);
+  const fileUrl  = params.get('url');
+  const fileType = params.get('type') || '';
+  const docTitle = decodeURIComponent(params.get('title') || 'Document');
+  const dlUrl    = params.get('dl') || fileUrl;
+  const noDownload = params.get('nodownload') === '1';   // disable download button
+  const stampText  = decodeURIComponent(params.get('stamp') || '');  // watermark text
+
+  document.getElementById('docTitle').textContent = docTitle;
+  document.title = docTitle + ' — EduVault Viewer';
+  window._dlUrl = dlUrl;
+
+  // Hide download button if nodownload flag set
+  if (noDownload) {
+    const dlBtn = document.getElementById('dlBtn');
+    if (dlBtn) dlBtn.style.display = 'none';
+    // Also mark as protected
+    document.body.classList.add('ev-protected');
+  }
+
+  const loading = document.getElementById('loadOverlay');
+  const loadText = document.getElementById('loadText');
+  const loadProg = document.getElementById('loadProg');
+
+  // ── Detect file type ────────────────────────────────────────────
+  function getType(url, hint) {
+    if (hint) return hint.toLowerCase();
+    const ext = (url || '').split('?')[0].split('.').pop().toLowerCase();
+    if (['pdf'].includes(ext)) return 'pdf';
+    if (['png','jpg','jpeg','webp','gif','svg','bmp'].includes(ext)) return 'image';
+    if (['mp4','webm','mov','avi'].includes(ext)) return 'video';
+    if (['mp3','wav','ogg','m4a'].includes(ext)) return 'audio';
+    return 'other';
+  }
+
+  const type = getType(fileUrl, fileType);
+
+  // ── Main ────────────────────────────────────────────────────────
+  async function init() {
+    if (!fileUrl) {
+      showUnsupported('No file URL provided.'); return;
+    }
+    if (type === 'pdf') {
+      document.getElementById('pdfControls').style.display = 'flex';
+      await loadPDF(fileUrl);
+    } else if (type === 'image') {
+      await loadImage(fileUrl);
+    } else if (type === 'video') {
+      loadVideo(fileUrl);
+    } else if (type === 'audio') {
+      loadAudio(fileUrl);
+    } else {
+      showUnsupported();
+    }
+  }
+
+  // ─────────────────────────────────────────────────────────────────
+  // PDF VIEWER
+  // ─────────────────────────────────────────────────────────────────
+  let pdfDoc = null, currentPage = 1, scale = 1.4, thumbsVisible = false;
+
+  async function loadPDF(url) {
+    loadText.textContent = 'Loading PDF…';
+    try {
+      const loadingTask = pdfjsLib.getDocument({ url, verbosity: 0 });
+      loadingTask.onProgress = ({ loaded, total }) => {
+        if (total) {
+          const pct = Math.round(loaded/total*100);
+          loadProg.textContent = `${pct}% loaded (${Math.round(loaded/1024)}KB)`;
+        }
+      };
+      pdfDoc = await loadingTask.promise;
+      loading.classList.add('hidden');
+      document.getElementById('pageCount').textContent = `/ ${pdfDoc.numPages}`;
+      document.getElementById('pageInput').max = pdfDoc.numPages;
+      document.getElementById('topPageInfo').textContent = `${pdfDoc.numPages} page${pdfDoc.numPages !== 1 ? 's' : ''}`;
+      document.getElementById('pdfArea').style.display = 'flex';
+      await renderAllPages();
+      generateThumbnails();
+    } catch(err) {
+      loading.classList.add('hidden');
+      document.getElementById('pdfArea').style.display = 'flex';
+      document.getElementById('pdfArea').innerHTML = `
+        <div style="text-align:center;padding:60px 20px;color:var(--g400)">
+          <div style="font-size:48px;margin-bottom:14px">⚠️</div>
+          <div style="font-size:16px;color:var(--g600);margin-bottom:8px">Could not load PDF</div>
+          <div style="font-size:13px;margin-bottom:20px">The file may not be accessible or the URL is incorrect.</div>
+          <a href="${dlUrl}" style="background:var(--b6);color:white;padding:10px 22px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600">Try Downloading Instead</a>
+        </div>`;
+    }
+  }
+
+  async function renderAllPages() {
+    const area = document.getElementById('pdfArea');
+    area.innerHTML = '';
+    for (let i = 1; i <= pdfDoc.numPages; i++) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'page-wrapper';
+      wrapper.id = `page-${i}`;
+      area.appendChild(wrapper);
+      await renderPage(i, wrapper);
+      const label = document.createElement('div');
+      label.className = 'page-num-label';
+      label.textContent = `Page ${i}`;
+      wrapper.appendChild(label);
+    }
+  }
+
+  async function renderPage(num, container) {
+    const page = await pdfDoc.getPage(num);
+    const viewport = page.getViewport({ scale });
+    const canvas = document.createElement('canvas');
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    container.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    await page.render({ canvasContext: ctx, viewport }).promise;
+
+    // Stamp / watermark
+    if (stampText) {
+      ctx.save();
+      ctx.font = `bold ${Math.max(14, viewport.width * 0.022)}px Inter, Arial`;
+      ctx.fillStyle = 'rgba(29,78,216,0.12)';
+      ctx.textAlign = 'center';
+      // Diagonal stamp across page
+      ctx.translate(viewport.width / 2, viewport.height / 2);
+      ctx.rotate(-Math.PI / 6);
+      const text = stampText.toUpperCase();
+      const step = viewport.height * 0.22;
+      for (let y = -viewport.height; y < viewport.height; y += step) {
+        ctx.fillText(text, 0, y);
+        ctx.fillText(text, -viewport.width * 0.4, y + step / 2);
+        ctx.fillText(text, viewport.width * 0.4, y + step / 2);
+      }
+      ctx.restore();
+      // Also add a bottom label
+      const stamp = document.createElement('div');
+      stamp.className = 'ev-stamp';
+      stamp.textContent = stampText;
+      container.appendChild(stamp);
+    }
+
+    // Text layer for copy/search
+    try {
+      const textContent = await page.getTextContent();
+      const textLayer = document.createElement('div');
+      textLayer.style.cssText = `position:absolute;top:0;left:0;width:${viewport.width}px;height:${viewport.height}px;overflow:hidden;opacity:.25;line-height:1;pointer-events:none`;
+      container.style.position = 'relative';
+      container.appendChild(textLayer);
+    } catch {}
+  }
+
+  async function generateThumbnails() {
+    const sidebar = document.getElementById('thumbSidebar');
+    sidebar.innerHTML = '';
+    for (let i = 1; i <= pdfDoc.numPages; i++) {
+      const page = await pdfDoc.getPage(i);
+      const vp = page.getViewport({ scale: 0.18 });
+      const canvas = document.createElement('canvas');
+      canvas.width = vp.width; canvas.height = vp.height;
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+      const item = document.createElement('div');
+      item.className = `thumb-item${i === 1 ? ' active' : ''}`;
+      item.onclick = () => goToPage(i);
+      item.appendChild(canvas);
+      const num = document.createElement('div');
+      num.className = 'thumb-num';
+      num.textContent = i;
+      item.appendChild(num);
+      sidebar.appendChild(item);
+    }
+  }
+
+  window.prevPage = () => { if (currentPage > 1) goToPage(currentPage - 1); };
+  window.nextPage = () => { if (pdfDoc && currentPage < pdfDoc.numPages) goToPage(currentPage + 1); };
+
+  window.goToPage = (n) => {
+    if (!pdfDoc) return;
+    n = Math.max(1, Math.min(n, pdfDoc.numPages));
+    currentPage = n;
+    document.getElementById('pageInput').value = n;
+    const el = document.getElementById(`page-${n}`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.thumb-item').forEach((t, i) => t.classList.toggle('active', i === n - 1));
+  };
+
+  window.zoomIn = async () => { scale = Math.min(scale + 0.2, 3.0); await rerenderPDF(); };
+  window.zoomOut = async () => { scale = Math.max(scale - 0.2, 0.4); await rerenderPDF(); };
+  window.zoomFit = async () => {
+    const area = document.getElementById('pdfArea');
+    if (pdfDoc) {
+      const page = await pdfDoc.getPage(1);
+      const vp = page.getViewport({ scale: 1 });
+      scale = (area.clientWidth - 40) / vp.width;
+      await rerenderPDF();
+    }
+  };
+
+  async function rerenderPDF() {
+    document.getElementById('zoomVal').textContent = Math.round(scale * 100 / 1.4) + '%';
+    await renderAllPages();
+  }
+
+  window.toggleThumbs = () => {
+    thumbsVisible = !thumbsVisible;
+    document.getElementById('thumbSidebar').classList.toggle('visible', thumbsVisible);
+    document.getElementById('thumbToggle').classList.toggle('active', thumbsVisible);
+    if (thumbsVisible && document.getElementById('thumbSidebar').children.length === 0) {
+      generateThumbnails();
+    }
+  };
+
+  // Track page on scroll
+  const pdfArea = document.getElementById('pdfArea');
+  pdfArea.addEventListener('scroll', () => {
+    if (!pdfDoc) return;
+    for (let i = 1; i <= pdfDoc.numPages; i++) {
+      const el = document.getElementById(`page-${i}`);
+      if (!el) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.top >= 0 && rect.top < window.innerHeight * 0.5) {
+        currentPage = i;
+        document.getElementById('pageInput').value = i;
+        document.querySelectorAll('.thumb-item').forEach((t, j) => t.classList.toggle('active', j === i - 1));
+        break;
+      }
+    }
+  }, { passive: true });
+
+  window.searchInDoc = async (query) => {
+    if (!query || !pdfDoc) return;
+    // Simple scroll-to-first-match via text layer
+  };
+
+  // ─────────────────────────────────────────────────────────────────
+  // IMAGE VIEWER
+  // ─────────────────────────────────────────────────────────────────
+  async function loadImage(url) {
+    loading.classList.add('hidden');
+    document.getElementById('imgViewer').style.display = 'flex';
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = docTitle;
+    img.style.maxWidth = '900px';
+    img.onload = () => {
+      document.getElementById('topPageInfo').textContent = `${img.naturalWidth} × ${img.naturalHeight}px`;
+    };
+    img.onerror = () => { img.alt = '⚠ Image could not be loaded'; };
+    document.getElementById('imgViewer').appendChild(img);
+  }
+
+  // ─────────────────────────────────────────────────────────────────
+  // VIDEO VIEWER
+  // ─────────────────────────────────────────────────────────────────
+  function loadVideo(url) {
+    loading.classList.add('hidden');
+    const area = document.getElementById('pdfArea');
+    area.style.display = 'flex';
+    area.style.alignItems = 'center';
+    area.style.justifyContent = 'center';
+    area.innerHTML = `<video controls style="max-width:900px;width:100%;background:black;border-radius:8px;box-shadow:var(--shadow)"><source src="${url}"/>Your browser does not support video playback.</video>`;
+  }
+
+  // ─────────────────────────────────────────────────────────────────
+  // AUDIO VIEWER
+  // ─────────────────────────────────────────────────────────────────
+  function loadAudio(url) {
+    loading.classList.add('hidden');
+    const area = document.getElementById('pdfArea');
+    area.style.display = 'flex';
+    area.style.alignItems = 'center';
+    area.style.justifyContent = 'center';
+    area.innerHTML = `
+      <div style="background:white;border-radius:16px;padding:40px;text-align:center;box-shadow:var(--shadow);max-width:500px;width:100%">
+        <div style="font-size:60px;margin-bottom:16px">🎵</div>
+        <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--b9);margin-bottom:16px">${docTitle}</div>
+        <audio controls style="width:100%"><source src="${url}"/>Your browser does not support audio.</audio>
+      </div>`;
+  }
+
+  // ─────────────────────────────────────────────────────────────────
+  // UNSUPPORTED
+  // ─────────────────────────────────────────────────────────────────
+  function showUnsupported(msg) {
+    loading.classList.add('hidden');
+    document.getElementById('unsupportedView').style.display = 'flex';
+    if (msg) document.querySelector('.us-sub').textContent = msg;
+    if (dlUrl) document.getElementById('unsupportedDlBtn').href = dlUrl;
+  }
+
+  // ── Download / Print ────────────────────────────────────────────
+  window.downloadDoc = () => {
+    const url = window._dlUrl;
+    if (!url) { alert('No download URL available.'); return; }
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = docTitle;
+    a.click();
+  };
+
+  window.printDoc = () => {
+    if (type === 'pdf') window.print();
+    else if (type === 'image') {
+      const w = window.open('');
+      w.document.write(`<img src="${fileUrl}" style="max-width:100%"/>`);
+      w.print();
+    }
+  };
+
+  // ── Start ───────────────────────────────────────────────────────
+  init();
+</script>
+</body>
+</html>

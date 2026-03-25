@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teacher Dashboard — EduVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--b9:#0a1628;--b7:#1a3a6e;--b6:#1d4ed8;--b5:#2563eb;--b4:#3b82f6;--b3:#93c5fd;--b1:#dbeafe;--b0:#eff6ff;--w:#fff;--g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;--g400:#94a3b8;--g600:#475569;--g800:#1e293b;--teal:#0e7490;--teal-l:#cffafe;--green:#16a34a;--red:#dc2626;--amber:#d97706;--shadow:0 4px 16px rgba(30,41,59,.1)}
+    body{background:var(--g50);color:var(--g800);font-family:'Inter',sans-serif;min-height:100vh}
+    nav{height:60px;background:linear-gradient(135deg,var(--b9),#0e4a5c);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+    .n-logo{text-decoration:none;display:flex;align-items:center;gap:10px}
+    .n-badge{background:rgba(167,243,252,.15);border:1px solid rgba(167,243,252,.25);color:#a5f3fc;font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;letter-spacing:.06em}
+    .n-teacher{display:flex;align-items:center;gap:10px;color:white;font-size:14px;font-weight:600}
+    .n-av{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.25)}
+    .n-av-text{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:white;border:2px solid rgba(255,255,255,.2)}
+    .n-out{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);padding:6px 14px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+    .n-out:hover{background:rgba(255,255,255,.2)}
+
+    .wrap{display:grid;grid-template-columns:230px 1fr;max-width:1160px;margin:28px auto;padding:0 22px;gap:22px;align-items:start}
+    @media(max-width:768px){.wrap{grid-template-columns:1fr}}
+
+    .sidebar{background:var(--w);border:1px solid var(--g200);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+    .sb-head{padding:18px;border-bottom:1px solid var(--g200);display:flex;align-items:center;gap:12px}
+    .sb-av-big{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--b5));color:white;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0;overflow:hidden}
+    .sb-av-big img{width:100%;height:100%;object-fit:cover}
+    .sb-name{font-size:14px;font-weight:700;color:var(--b9)}
+    .sb-role{font-size:11px;color:var(--g400);margin-top:2px}
+    .sb-verified{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;background:var(--teal-l);color:var(--teal);padding:2px 8px;border-radius:100px;margin-top:4px}
+    .sbn-list{padding:8px}
+    .sbn{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:9px;color:var(--g600);font-size:13px;font-weight:500;transition:all .2s;cursor:pointer;border:none;background:none;width:100%;font-family:'Inter',sans-serif}
+    .sbn:hover{background:var(--teal-l);color:var(--teal)}
+    .sbn.active{background:var(--teal);color:white;font-weight:600}
+    .sbn .ic{font-size:16px;width:22px;text-align:center;flex-shrink:0}
+    .sbn .nb{font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px;background:rgba(255,255,255,.25);margin-left:auto}
+    .sbn.nb-red .nb{background:#fee2e2;color:var(--red)}
+    .sb-div{height:1px;background:var(--g200);margin:6px 6px}
+    .sbn.danger:hover{background:#fee2e2;color:var(--red)}
+
+    .tab-panel{display:none}.tab-panel.active{display:block}
+    .pcard{background:var(--w);border:1px solid var(--g200);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:18px}
+    .pch{padding:16px 20px;border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between}
+    .pct{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--b9)}
+    .pcb{padding:20px}
+
+    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+    @media(max-width:500px){.stats-row{grid-template-columns:1fr 1fr}}
+    .stat-b{background:var(--teal-l);border:1px solid rgba(14,116,144,.2);border-radius:10px;padding:14px;text-align:center}
+    .stat-b .sn{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--teal)}
+    .stat-b .sl{font-size:11px;color:var(--g600);margin-top:2px}
+
+    .status-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 11px;border-radius:100px;letter-spacing:.04em}
+    .status-pending{background:#fef3c7;color:var(--amber);border:1px solid #fde68a}
+    .status-approved{background:#dcfce7;color:var(--green);border:1px solid #bbf7d0}
+    .status-rejected{background:#fee2e2;color:var(--red);border:1px solid #fecaca}
+    .sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+    .sdot.pending{background:var(--amber)}
+    .sdot.approved{background:var(--green);animation:pulse-dot 1.5s infinite}
+    .sdot.rejected{background:var(--red)}
+    @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+
+    .upload-form{display:flex;flex-direction:column;gap:14px}
+    .fg{margin-bottom:0}
+    .fg label{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g600);margin-bottom:6px}
+    .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .fg input,.fg textarea,.fg select{width:100%;border:1.5px solid var(--g200);border-radius:9px;padding:10px 14px;font-size:14px;color:var(--g800);outline:none;transition:all .2s;font-family:'Inter',sans-serif;background:var(--w)}
+    .fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-l)}
+    .fg textarea{resize:vertical;min-height:80px;line-height:1.6}
+    .file-drop{border:2px dashed var(--g200);border-radius:10px;padding:28px;text-align:center;cursor:pointer;transition:all .2s;background:var(--g50)}
+    .file-drop:hover,.file-drop.drag{border-color:var(--teal);background:var(--teal-l)}
+    .file-drop .fd-icon{font-size:36px;margin-bottom:8px}
+    .file-drop .fd-txt{font-size:13px;color:var(--g600);font-weight:500}
+    .file-drop .fd-hint{font-size:11px;color:var(--g400);margin-top:4px}
+    .file-drop .fd-name{font-size:13px;font-weight:600;color:var(--teal);margin-top:8px;display:none}
+    .prog-bar{height:6px;background:var(--g200);border-radius:100px;overflow:hidden;margin-top:8px;display:none}
+    .prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--b5));border-radius:100px;width:0;transition:width .3s}
+    .submit-btn{background:var(--teal);color:white;border:none;padding:13px 28px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start}
+    .submit-btn:hover{background:#0e6280;transform:translateY(-1px)}
+    .submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+    .sub-list{display:flex;flex-direction:column;gap:10px}
+    .sub-row{border:1.5px solid var(--g200);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;transition:all .2s}
+    .sub-row:hover{border-color:rgba(14,116,144,.3);background:var(--teal-l)}
+    .sub-icon{width:44px;height:44px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+    .sub-icon.mat{background:var(--b0)}
+    .sub-icon.vid{background:#fef3c7}
+    .sub-info{flex:1}
+    .sub-title{font-size:14px;font-weight:700;color:var(--b9);margin-bottom:3px}
+    .sub-meta{font-size:12px;color:var(--g400);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .sub-actions{display:flex;gap:7px;flex-shrink:0;flex-wrap:wrap;align-items:flex-start}
+    .act-btn{font-size:12px;font-weight:600;padding:6px 12px;border-radius:7px;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+    .act-view{background:var(--b0);color:var(--b6)}
+    .act-view:hover{background:var(--b1)}
+    .act-del{background:#fee2e2;color:var(--red)}
+    .act-del:hover{filter:brightness(.95)}
+    .admin-note{background:#fff7ed;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;font-size:12px;color:var(--amber);margin-top:8px;display:flex;align-items:flex-start;gap:7px}
+
+    .alert{padding:11px 16px;border-radius:8px;font-size:13px;margin-bottom:14px;display:none;align-items:center;gap:8px}
+    .alert.show{display:flex}
+    .alert.err{background:#fee2e2;color:var(--red);border:1px solid #fecaca}
+    .alert.ok{background:#dcfce7;color:var(--green);border:1px solid #bbf7d0}
+    .empty{text-align:center;padding:48px 20px;color:var(--g400)}
+    .ei{font-size:44px;margin-bottom:10px}
+    .empty h3{font-size:16px;color:var(--g600);margin-bottom:6px}
+    .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:640px){.wrap{padding:0 14px;margin:14px auto}.stats-row{grid-template-columns:1fr 1fr}.fg-row{grid-template-columns:1fr}nav{padding:0 16px}}
+  </style>
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+
+<nav>
+  <div class="n-logo">
+    <a href="/"><img src="/images/logo-nav.png" alt="EduVault" style="height:36px;width:auto;filter:brightness(0) invert(1)"/></a>
+    <span class="n-badge">Teacher Portal</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="n-teacher">
+      <div class="n-av-text" id="navAv">T</div>
+      <span id="navName">Teacher</span>
+    </div>
+    <button class="n-out" onclick="logout()">Sign Out</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-head">
+      <div class="sb-av-big" id="sbAv"><span id="sbInitials">T</span></div>
+      <div>
+        <div class="sb-name" id="sbName">Teacher</div>
+        <div class="sb-role">Content Creator</div>
+        <div class="sb-verified" id="sbVerified" style="display:none">✓ Verified Teacher</div>
+      </div>
+    </div>
+    <div class="sbn-list">
+      <button class="sbn active" onclick="showTab('dashboard',this)"><span class="ic">🏠</span>Dashboard</button>
+      <button class="sbn" onclick="showTab('upload-material',this)"><span class="ic">📤</span>Upload Material</button>
+      <button class="sbn" onclick="showTab('upload-video',this)"><span class="ic">🎬</span>Upload Video</button>
+      <button class="sbn" onclick="showTab('my-uploads',this)" id="uploadsTabBtn"><span class="ic">📁</span>My Uploads</button>
+      <button class="sbn" onclick="showTab('profile',this)"><span class="ic">👤</span>My Profile</button>
+      <div class="sb-div"></div>
+      <a class="sbn" href="/"><span class="ic">🏪</span>Visit Store</a>
+      <button class="sbn danger" onclick="logout()"><span class="ic">🚪</span>Sign Out</button>
+    </div>
+  </div>
+
+  <!-- PANELS -->
+  <div>
+
+    <!-- DASHBOARD -->
+    <div class="tab-panel active" id="panel-dashboard">
+      <div class="pcard" style="background:linear-gradient(135deg,var(--b9),#0e4a5c);border:none">
+        <div class="pcb">
+          <div style="color:rgba(255,255,255,.6);font-size:12px;margin-bottom:6px">Welcome back,</div>
+          <div style="font-family:'Playfair Display',serif;font-size:22px;color:white;font-weight:700;margin-bottom:8px" id="welcomeName">Teacher</div>
+          <div style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.7">Upload your study materials and video lessons. Our admin team reviews everything before it goes live to students.</div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pch"><div class="pct">📊 Your Statistics</div></div>
+        <div class="pcb">
+          <div class="stats-row">
+            <div class="stat-b"><div class="sn" id="stTotal">0</div><div class="sl">Total Uploads</div></div>
+            <div class="stat-b"><div class="sn" id="stPending">0</div><div class="sl">Pending Review</div></div>
+            <div class="stat-b"><div class="sn" id="stApproved">0</div><div class="sl">Approved & Live</div></div>
+            <div class="stat-b"><div class="sn" id="stRejected">0</div><div class="sl">Rejected</div></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="submit-btn" onclick="showTab('upload-material',document.querySelector('[onclick*=upload-material]'))">📤 Upload Material</button>
+            <button class="submit-btn" style="background:var(--amber)" onclick="showTab('upload-video',document.querySelector('[onclick*=upload-video]'))">🎬 Upload Video</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pch"><div class="pct">⏳ Recent Submissions</div><button class="submit-btn" style="padding:7px 14px;font-size:12px" onclick="showTab('my-uploads',document.querySelector('[onclick*=my-uploads]'))">View All</button></div>
+        <div class="pcb">
+          <div id="recentSubs"><div class="empty"><div class="ei">📭</div><h3>No uploads yet</h3><p style="font-size:13px;margin-top:4px">Use the Upload buttons above to get started.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPLOAD MATERIAL -->
+    <div class="tab-panel" id="panel-upload-material">
+      <div class="pcard">
+        <div class="pch"><div class="pct">📤 Upload Study Material</div></div>
+        <div class="pcb">
+          <div style="background:var(--teal-l);border:1px solid rgba(14,116,144,.2);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--teal);margin-bottom:20px">
+            ✅ <strong>All formats accepted:</strong> PDF, Word (DOC/DOCX), PowerPoint (PPT/PPTX), Excel, Images (PNG/JPG), and more.<br>
+            <span style="opacity:.75;font-size:12px;margin-top:3px;display:block">Materials are reviewed by our admin team before going live. Usually within 24–48 hours.</span>
+          </div>
+          <div class="alert" id="matAlert"></div>
+          <div class="upload-form">
+            <div class="fg"><label>Title *</label><input type="text" id="m_title" placeholder="e.g. SSS 2 Mathematics — Calculus Notes (2nd Term)"/></div>
+            <div class="fg-row">
+              <div class="fg"><label>Level</label>
+                <select id="m_level" onchange="updateClassOpts()">
+                  <option value="jss">JSS — Junior Secondary</option>
+                  <option value="sss" selected>SSS — Senior Secondary</option>
+                </select>
+              </div>
+              <div class="fg"><label>Class</label>
+                <select id="m_class">
+                  <option>SSS 1</option><option>SSS 2</option><option>SSS 3</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg-row">
+              <div class="fg"><label>Subject</label>
+                <select id="m_subject">
+                  <option>Mathematics</option><option>English Language</option><option>Physics</option>
+                  <option>Chemistry</option><option>Biology</option><option>Economics</option>
+                  <option>Government</option><option>Geography</option><option>History</option>
+                  <option>Commerce</option><option>Accounting</option><option>Further Mathematics</option>
+                  <option>Agricultural Science</option><option>Literature</option><option>Computer Science</option>
+                  <option>Basic Science</option><option>Basic Technology</option><option>Other</option>
+                </select>
+              </div>
+              <div class="fg"><label>Material Type</label>
+                <select id="m_type">
+                  <option value="notes">📝 Study Notes</option>
+                  <option value="textbook">📖 Textbook</option>
+                  <option value="past_questions">📋 Past Questions</option>
+                  <option value="workbook">✏️ Workbook</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg-row">
+              <div class="fg"><label>Term</label>
+                <select id="m_term">
+                  <option>All Terms</option><option>1st Term</option><option>2nd Term</option><option>3rd Term</option><option>Revision</option>
+                </select>
+              </div>
+              <div class="fg"><label>Suggested Price (₦) — 0 = FREE</label><input type="number" id="m_price" value="0" min="0"/></div>
+            </div>
+            <div class="fg"><label>Description</label><textarea id="m_desc" placeholder="What does this material cover? Who is it ideal for?"></textarea></div>
+            <div class="fg"><label>Tags (comma-separated)</label><input type="text" id="m_tags" placeholder="e.g. SSS 2, Calculus, Integration, WAEC"/></div>
+            <div class="fg">
+              <label>File Upload *</label>
+              <div class="file-drop" id="matFileDrop" onclick="document.getElementById('matFile').click()" ondragover="onDrag(event,'matFileDrop',true)" ondragleave="onDrag(event,'matFileDrop',false)" ondrop="onDrop(event,'matFile','matFileDrop','matFileName')">
+                <div class="fd-icon">📄</div>
+                <div class="fd-txt">Click to upload or drag & drop</div>
+                <div class="fd-hint">PDF, DOC, DOCX, PPT, PPTX, XLS, PNG, JPG — Max 100MB</div>
+                <div class="fd-name" id="matFileName"></div>
+              </div>
+              <input type="file" id="matFile" style="display:none" onchange="showFileName(this,'matFileName','matFileDrop')"/>
+              <div class="prog-bar" id="matProg"><div class="prog-fill" id="matProgFill"></div></div>
+            </div>
+            <button class="submit-btn" id="matSubmitBtn" onclick="submitMaterial()">📤 Submit for Review</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPLOAD VIDEO -->
+    <div class="tab-panel" id="panel-upload-video">
+      <div class="pcard">
+        <div class="pch"><div class="pct">🎬 Upload Video Lesson</div></div>
+        <div class="pcb">
+          <div style="background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:12px 16px;font-size:13px;color:var(--amber);margin-bottom:20px">
+            🎬 <strong>Two ways to share videos:</strong> Upload an MP4/MOV file directly, or paste a YouTube/Google Drive link.<br>
+            <span style="opacity:.75;font-size:12px;margin-top:3px;display:block">Videos are reviewed before going live. Large files may take a few minutes to upload.</span>
+          </div>
+          <div class="alert" id="vidAlert"></div>
+          <div class="upload-form">
+            <div class="fg"><label>Video Title *</label><input type="text" id="v_title" placeholder="e.g. WAEC Mathematics — Integration (Full Tutorial)"/></div>
+            <div class="fg-row">
+              <div class="fg"><label>Subject</label>
+                <select id="v_subject">
+                  <option>Mathematics</option><option>English Language</option><option>Physics</option>
+                  <option>Chemistry</option><option>Biology</option><option>Economics</option>
+                  <option>Government</option><option>Geography</option><option>Other</option>
+                </select>
+              </div>
+              <div class="fg"><label>Duration</label><input type="text" id="v_duration" placeholder="e.g. 45 minutes"/></div>
+            </div>
+            <div class="fg"><label>Description</label><textarea id="v_desc" placeholder="What does this lesson cover? What will students learn?"></textarea></div>
+
+            <!-- Source toggle -->
+            <div style="display:flex;gap:0;background:var(--g100);border-radius:9px;padding:3px;margin-bottom:4px">
+              <button id="srcUploadBtn" onclick="setVideoSource('upload')" style="flex:1;padding:9px;border:none;background:var(--w);border-radius:7px;font-size:13px;font-weight:600;color:var(--b9);cursor:pointer;font-family:Inter,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.07);transition:all .2s">📁 Upload File</button>
+              <button id="srcLinkBtn" onclick="setVideoSource('link')" style="flex:1;padding:9px;border:none;background:none;border-radius:7px;font-size:13px;font-weight:600;color:var(--g400);cursor:pointer;font-family:Inter,sans-serif;transition:all .2s">🔗 YouTube / Drive Link</button>
+            </div>
+            <div id="vidUploadSection" class="fg">
+              <label>Video File (MP4, MOV, AVI, WEBM)</label>
+              <div class="file-drop" id="vidFileDrop" onclick="document.getElementById('vidFile').click()" ondragover="onDrag(event,'vidFileDrop',true)" ondragleave="onDrag(event,'vidFileDrop',false)" ondrop="onDrop(event,'vidFile','vidFileDrop','vidFileName')">
+                <div class="fd-icon">🎥</div>
+                <div class="fd-txt">Click to upload your video file</div>
+                <div class="fd-hint">MP4, MOV, AVI, WEBM — Max 100MB</div>
+                <div class="fd-name" id="vidFileName"></div>
+              </div>
+              <input type="file" id="vidFile" accept="video/*" style="display:none" onchange="showFileName(this,'vidFileName','vidFileDrop')"/>
+            </div>
+            <div id="vidLinkSection" class="fg" style="display:none">
+              <label>YouTube or Google Drive URL</label>
+              <input type="url" id="v_youtube" placeholder="https://youtube.com/watch?v=...  or  https://drive.google.com/..."/>
+              <div style="font-size:11px;color:var(--g400);margin-top:5px">Paste the full YouTube or Google Drive sharing URL. Make sure the video is publicly accessible.</div>
+            </div>
+            <div class="fg">
+              <label>Thumbnail Image (optional)</label>
+              <div class="file-drop" style="padding:16px" id="thumbDrop" onclick="document.getElementById('thumbFile').click()">
+                <div class="fd-icon" id="thumbIcon">🖼</div>
+                <div class="fd-txt">Add a thumbnail image</div>
+                <div class="fd-hint">JPG or PNG · Recommended 1280×720px</div>
+                <div class="fd-name" id="thumbFileName"></div>
+              </div>
+              <input type="file" id="thumbFile" accept="image/*" style="display:none" onchange="showFileName(this,'thumbFileName','thumbDrop');previewThumb(this)"/>
+            </div>
+            <button class="submit-btn" style="background:var(--amber)" id="vidSubmitBtn" onclick="submitVideo()">🎬 Submit Video for Review</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY UPLOADS -->
+    <div class="tab-panel" id="panel-my-uploads">
+      <div class="pcard">
+        <div class="pch">
+          <div class="pct">📁 My Uploads</div>
+          <div style="display:flex;gap:8px">
+            <button onclick="filterSubs('all',this)" style="padding:6px 12px;border:1.5px solid var(--g200);border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;background:var(--teal);color:white;border-color:var(--teal);font-family:Inter,sans-serif" id="fAll">All</button>
+            <button onclick="filterSubs('pending',this)" style="padding:6px 12px;border:1.5px solid var(--g200);border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;background:white;color:var(--g600);font-family:Inter,sans-serif" id="fPending">Pending</button>
+            <button onclick="filterSubs('approved',this)" style="padding:6px 12px;border:1.5px solid var(--g200);border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;background:white;color:var(--g600);font-family:Inter,sans-serif" id="fApproved">Approved</button>
+            <button onclick="filterSubs('rejected',this)" style="padding:6px 12px;border:1.5px solid var(--g200);border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;background:white;color:var(--g600);font-family:Inter,sans-serif" id="fRejected">Rejected</button>
+          </div>
+        </div>
+        <div class="pcb">
+          <div id="allSubsList"><div class="empty"><div class="ei">📭</div><h3>No uploads yet</h3></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="tab-panel" id="panel-profile">
+      <div class="pcard">
+        <div class="pch"><div class="pct">👤 My Profile</div></div>
+        <div class="pcb">
+          <div class="fg-row">
+            <div class="fg"><label>Full Name</label><input type="text" id="pf_name"/></div>
+            <div class="fg"><label>Phone</label><input type="tel" id="pf_phone"/></div>
+          </div>
+          <div class="fg"><label>Email (read-only)</label><input type="email" id="pf_email" readonly style="background:var(--g50);color:var(--g400)"/></div>
+          <div class="fg"><label>Short Bio</label><textarea id="pf_bio"></textarea></div>
+          <button class="submit-btn" onclick="saveProfile()">💾 Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ── Auth gate ──────────────────────────────────────────────────
+  const token = localStorage.getItem('teacherToken');
+  const teacherRaw = localStorage.getItem('teacherData');
+  if (!token || !teacherRaw) { window.location.href = '/teacher-auth.html'; }
+  let teacher = JSON.parse(teacherRaw || '{}');
+  const initials = (teacher.name||'T').split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+
+  // ── Populate UI ────────────────────────────────────────────────
+  document.getElementById('navAv').textContent = initials;
+  document.getElementById('navName').textContent = teacher.name?.split(' ')[0] || 'Teacher';
+  document.getElementById('sbInitials').textContent = initials;
+  document.getElementById('sbName').textContent = teacher.name || 'Teacher';
+  document.getElementById('welcomeName').textContent = teacher.name?.split(' ')[0] || 'Teacher';
+  if (teacher.avatar) {
+    const av = document.getElementById('sbAv');
+    av.innerHTML = `<img src="${teacher.avatar}" style="width:100%;height:100%;object-fit:cover"/>`;
+  }
+  if (teacher.verified) document.getElementById('sbVerified').style.display = 'inline-flex';
+  document.getElementById('pf_name').value = teacher.name || '';
+  document.getElementById('pf_phone').value = teacher.phone || '';
+  document.getElementById('pf_email').value = teacher.email || '';
+  document.getElementById('pf_bio').value = teacher.bio || '';
+
+  let allSubs = [], subFilter = 'all';
+
+  // ── Load data ──────────────────────────────────────────────────
+  async function loadSubmissions() {
+    try {
+      const r = await fetch('/api/teacher/submissions', { headers:{ Authorization: `Bearer ${token}` } });
+      allSubs = await r.json();
+      const total = allSubs.length;
+      const pending = allSubs.filter(s=>s.status==='pending').length;
+      const approved = allSubs.filter(s=>s.status==='approved').length;
+      const rejected = allSubs.filter(s=>s.status==='rejected').length;
+      document.getElementById('stTotal').textContent = total;
+      document.getElementById('stPending').textContent = pending;
+      document.getElementById('stApproved').textContent = approved;
+      document.getElementById('stRejected').textContent = rejected;
+      if (pending > 0) {
+        const btn = document.getElementById('uploadsTabBtn');
+        btn.innerHTML = `<span class="ic">📁</span>My Uploads<span class="nb">${pending}</span>`;
+        btn.classList.add('nb-red');
+      }
+      renderRecent(allSubs.slice(0,4));
+      renderAllSubs(allSubs);
+    } catch {}
+  }
+
+  function renderSubRow(s) {
+    const icons = { material:'📄', video:'🎬' };
+    const statusMap = { pending:'Pending Review', approved:'Live ✓', rejected:'Rejected' };
+    const note = s.adminNote && s.status !== 'approved' ? `<div class="admin-note">💬 <span><strong>Admin note:</strong> ${s.adminNote}</span></div>` : '';
+    return `<div class="sub-row">
+      <div class="sub-icon ${s.kind}">${icons[s.kind]||'📄'}</div>
+      <div class="sub-info">
+        <div class="sub-title">${s.title}</div>
+        <div class="sub-meta">
+          <span class="status-badge status-${s.status}"><span class="sdot ${s.status}"></span>${statusMap[s.status]||s.status}</span>
+          <span>${s.subject || ''}</span><span>${s.kind === 'material' ? (s.type||'') : 'Video Lesson'}</span>
+          <span style="opacity:.6">${new Date(s.submittedAt).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'})}</span>
+        </div>
+        ${note}
+      </div>
+      <div class="sub-actions">
+        ${s.filePath ? `<a href="/viewer.html?url=/api/submissions/${s.id}/view&title=${encodeURIComponent(s.title)}&dl=/api/submissions/${s.id}/view" target="_blank" class="act-btn act-view">👁 Preview</a>` : ''}
+        ${s.youtubeUrl ? `<a href="${s.youtubeUrl}" target="_blank" class="act-btn act-view">▶ Watch</a>` : ''}
+        ${s.status === 'pending' ? `<button class="act-btn act-del" onclick="deleteSub('${s.id}')">🗑 Delete</button>` : ''}
+      </div>
+    </div>`;
+  }
+
+  function renderRecent(subs) {
+    const el = document.getElementById('recentSubs');
+    if (!subs.length) { el.innerHTML = `<div class="empty"><div class="ei">📭</div><h3>No uploads yet</h3><p style="font-size:13px;margin-top:4px">Start by uploading a study material or video.</p></div>`; return; }
+    el.innerHTML = `<div class="sub-list">${subs.map(renderSubRow).join('')}</div>`;
+  }
+
+  function renderAllSubs(subs) {
+    const el = document.getElementById('allSubsList');
+    const filtered = subFilter === 'all' ? subs : subs.filter(s=>s.status===subFilter);
+    if (!filtered.length) { el.innerHTML = `<div class="empty"><div class="ei">📭</div><h3>No ${subFilter} uploads</h3></div>`; return; }
+    el.innerHTML = `<div class="sub-list">${filtered.map(renderSubRow).join('')}</div>`;
+  }
+
+  function filterSubs(f, el) {
+    subFilter = f;
+    document.querySelectorAll('#panel-my-uploads .pch button').forEach(b => { b.style.background='white'; b.style.color='var(--g600)'; b.style.borderColor='var(--g200)'; });
+    el.style.background='var(--teal)'; el.style.color='white'; el.style.borderColor='var(--teal)';
+    renderAllSubs(allSubs);
+  }
+
+  async function deleteSub(id) {
+    if (!confirm('Delete this submission? This cannot be undone.')) return;
+    try {
+      const r = await fetch(`/api/teacher/submissions/${id}`, { method:'DELETE', headers:{ Authorization:`Bearer ${token}` } });
+      if (r.ok) { loadSubmissions(); }
+      else { const d = await r.json(); alert(d.error || 'Delete failed.'); }
+    } catch { alert('Error deleting submission.'); }
+  }
+
+  // ── Tab navigation ─────────────────────────────────────────────
+  function showTab(name, el) {
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.sbn').forEach(i=>i.classList.remove('active'));
+    document.getElementById('panel-'+name).classList.add('active');
+    if (el) el.classList.add('active');
+  }
+
+  // ── Upload helpers ─────────────────────────────────────────────
+  function updateClassOpts() {
+    const lvl = document.getElementById('m_level').value;
+    const classes = lvl==='jss' ? ['JSS 1','JSS 2','JSS 3'] : ['SSS 1','SSS 2','SSS 3'];
+    document.getElementById('m_class').innerHTML = classes.map(c=>`<option>${c}</option>`).join('');
+  }
+
+  function onDrag(e, dropId, active) { e.preventDefault(); document.getElementById(dropId).classList.toggle('drag', active); }
+  function onDrop(e, inputId, dropId, nameId) {
+    e.preventDefault(); onDrag(e, dropId, false);
+    const file = e.dataTransfer.files[0];
+    if (!file) return;
+    const dt = new DataTransfer(); dt.items.add(file);
+    const input = document.getElementById(inputId);
+    input.files = dt.files;
+    showFileName(input, nameId, dropId);
+  }
+  function showFileName(input, nameId, dropId) {
+    const file = input.files[0];
+    if (!file) return;
+    const nameEl = document.getElementById(nameId);
+    nameEl.textContent = '✓ ' + file.name + ' (' + (file.size/1024/1024).toFixed(1) + 'MB)';
+    nameEl.style.display = 'block';
+    if (dropId) document.getElementById(dropId).style.borderColor = 'var(--teal)';
+  }
+
+  function setVideoSource(src) {
+    const isUpload = src === 'upload';
+    document.getElementById('vidUploadSection').style.display = isUpload ? 'block' : 'none';
+    document.getElementById('vidLinkSection').style.display = isUpload ? 'none' : 'block';
+    document.getElementById('srcUploadBtn').style.background = isUpload ? 'var(--w)' : 'none';
+    document.getElementById('srcUploadBtn').style.color = isUpload ? 'var(--b9)' : 'var(--g400)';
+    document.getElementById('srcUploadBtn').style.boxShadow = isUpload ? '0 2px 6px rgba(0,0,0,.07)' : 'none';
+    document.getElementById('srcLinkBtn').style.background = isUpload ? 'none' : 'var(--w)';
+    document.getElementById('srcLinkBtn').style.color = isUpload ? 'var(--g400)' : 'var(--b9)';
+    document.getElementById('srcLinkBtn').style.boxShadow = isUpload ? 'none' : '0 2px 6px rgba(0,0,0,.07)';
+  }
+
+  function previewThumb(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => { document.getElementById('thumbIcon').textContent = ''; document.getElementById('thumbDrop').style.backgroundImage = `url(${e.target.result})`; document.getElementById('thumbDrop').style.backgroundSize = 'cover'; };
+    reader.readAsDataURL(file);
+  }
+
+  function showAlert(id, msg, type) { const el = document.getElementById(id); el.textContent = msg; el.className = `alert show ${type}`; setTimeout(() => el.className = 'alert', 5000); }
+
+  // ── Submit material ────────────────────────────────────────────
+  async function submitMaterial() {
+    const title = document.getElementById('m_title').value.trim();
+    const file = document.getElementById('matFile').files[0];
+    if (!title) { showAlert('matAlert','Please enter a title.','err'); return; }
+    if (!file) { showAlert('matAlert','Please upload a file.','err'); return; }
+    const btn = document.getElementById('matSubmitBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Uploading…';
+    const fd = new FormData();
+    fd.append('title', title);
+    fd.append('level', document.getElementById('m_level').value);
+    fd.append('class', document.getElementById('m_class').value);
+    fd.append('subject', document.getElementById('m_subject').value);
+    fd.append('type', document.getElementById('m_type').value);
+    fd.append('term', document.getElementById('m_term').value);
+    fd.append('price', document.getElementById('m_price').value);
+    fd.append('description', document.getElementById('m_desc').value);
+    fd.append('tags', document.getElementById('m_tags').value);
+    fd.append('file', file);
+    try {
+      const r = await fetch('/api/teacher/submit/material', { method:'POST', headers:{ Authorization:`Bearer ${token}` }, body: fd });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Upload failed');
+      showAlert('matAlert','✅ Material submitted for review! You\'ll be notified once approved.','ok');
+      document.getElementById('m_title').value = '';
+      document.getElementById('m_desc').value = '';
+      document.getElementById('m_tags').value = '';
+      document.getElementById('matFile').value = '';
+      document.getElementById('matFileName').style.display = 'none';
+      document.getElementById('matFileDrop').style.borderColor = '';
+      loadSubmissions();
+    } catch(err) { showAlert('matAlert', err.message || 'Upload failed.','err'); }
+    btn.disabled = false; btn.innerHTML = '📤 Submit for Review';
+  }
+
+  // ── Submit video ───────────────────────────────────────────────
+  async function submitVideo() {
+    const title = document.getElementById('v_title').value.trim();
+    const youtubeUrl = document.getElementById('v_youtube').value.trim();
+    const vidFile = document.getElementById('vidFile').files[0];
+    if (!title) { showAlert('vidAlert','Please enter a title.','err'); return; }
+    if (!vidFile && !youtubeUrl) { showAlert('vidAlert','Please upload a video file or paste a YouTube/Drive URL.','err'); return; }
+    const btn = document.getElementById('vidSubmitBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Uploading…';
+    const fd = new FormData();
+    fd.append('title', title);
+    fd.append('subject', document.getElementById('v_subject').value);
+    fd.append('duration', document.getElementById('v_duration').value);
+    fd.append('description', document.getElementById('v_desc').value);
+    if (youtubeUrl) fd.append('youtubeUrl', youtubeUrl);
+    if (vidFile) fd.append('video', vidFile);
+    const thumbFile = document.getElementById('thumbFile').files[0];
+    if (thumbFile) fd.append('thumbnail', thumbFile);
+    try {
+      const r = await fetch('/api/teacher/submit/video', { method:'POST', headers:{ Authorization:`Bearer ${token}` }, body: fd });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Upload failed');
+      showAlert('vidAlert','✅ Video submitted for review! Usually approved within 48 hours.','ok');
+      document.getElementById('v_title').value = '';
+      document.getElementById('v_desc').value = '';
+      document.getElementById('v_youtube').value = '';
+      document.getElementById('vidFile').value = '';
+      document.getElementById('vidFileName').style.display = 'none';
+      loadSubmissions();
+    } catch(err) { showAlert('vidAlert', err.message || 'Upload failed.','err'); }
+    btn.disabled = false; btn.innerHTML = '🎬 Submit Video for Review';
+  }
+
+  // ── Profile save ───────────────────────────────────────────────
+  function saveProfile() {
+    teacher.name = document.getElementById('pf_name').value.trim() || teacher.name;
+    teacher.phone = document.getElementById('pf_phone').value.trim();
+    teacher.bio = document.getElementById('pf_bio').value.trim();
+    localStorage.setItem('teacherData', JSON.stringify(teacher));
+    document.getElementById('sbName').textContent = teacher.name;
+    alert('Profile saved!');
+  }
+
+  function logout() { localStorage.removeItem('teacherToken'); localStorage.removeItem('teacherData'); window.location.href = '/teacher-auth.html'; }
+
+  loadSubmissions();
+</script>
+</body>
+</html>

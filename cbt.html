@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CBT Practice — EduVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --b9:#0a1628;--b8:#0f2044;--b7:#1a3a6e;--b6:#1d4ed8;--b5:#2563eb;
+      --b4:#3b82f6;--b3:#93c5fd;--b1:#dbeafe;--b0:#eff6ff;
+      --w:#fff;--g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;
+      --g400:#94a3b8;--g600:#475569;--g800:#1e293b;
+      --green:#16a34a;--red:#dc2626;
+      --shadow:0 4px 16px rgba(30,41,59,.1);
+    }
+    body{background:var(--g50);color:var(--g800);font-family:'Inter',sans-serif;min-height:100vh}
+
+    /* NAV */
+    nav{height:60px;background:var(--w);border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:50;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+    .logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--b9);text-decoration:none}
+    .logo span{color:var(--b5)}
+    .nav-back{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--g600);text-decoration:none;font-weight:500;transition:color .2s}
+    .nav-back:hover{color:var(--b6)}
+    .nav-title{font-size:14px;font-weight:600;color:var(--b9);display:flex;align-items:center;gap:8px}
+
+    /* HERO */
+    .cbt-hero{background:linear-gradient(155deg,var(--b9) 0%,var(--b7) 100%);padding:40px 32px;text-align:center}
+    .cbt-hero h1{font-family:'Playfair Display',serif;font-size:36px;font-weight:800;color:white;margin-bottom:10px}
+    .cbt-hero p{color:rgba(255,255,255,.7);font-size:15px;margin-bottom:24px}
+
+    /* SUBJECT SELECTION */
+    .select-screen{max-width:900px;margin:0 auto;padding:32px 20px}
+    .select-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--b9);margin-bottom:6px}
+    .select-sub{font-size:13px;color:var(--g400);margin-bottom:24px}
+    .subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:28px}
+    .subject-card{background:var(--w);border:2px solid var(--g200);border-radius:12px;padding:20px 16px;cursor:pointer;transition:all .2s;text-align:center;position:relative}
+    .subject-card:hover,.subject-card.selected{border-color:var(--b5);background:var(--b0);box-shadow:var(--shadow)}
+    .subject-card.selected::after{content:'✓';position:absolute;top:8px;right:10px;color:var(--b5);font-weight:700;font-size:14px}
+    .sc-icon{font-size:36px;margin-bottom:10px}
+    .sc-name{font-size:14px;font-weight:600;color:var(--b9)}
+    .sc-count{font-size:11px;color:var(--g400);margin-top:3px}
+
+    /* EXAM CONFIG */
+    .config-bar{background:var(--w);border:1px solid var(--g200);border-radius:12px;padding:20px 24px;margin-bottom:24px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+    .config-item{display:flex;flex-direction:column;gap:5px}
+    .config-label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g400)}
+    .config-select{border:1.5px solid var(--g200);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--g800);outline:none;background:white;cursor:pointer;transition:border-color .2s}
+    .config-select:focus{border-color:var(--b5)}
+    .start-btn{background:var(--b6);color:white;border:none;padding:12px 28px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;margin-left:auto;transition:all .2s;display:flex;align-items:center;gap:8px}
+    .start-btn:hover{background:var(--b7);transform:translateY(-1px)}
+    .start-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+    /* QUIZ SCREEN */
+    #quizScreen{display:none;max-width:900px;margin:0 auto;padding:24px 20px}
+    .quiz-header{background:var(--b9);border-radius:14px 14px 0 0;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+    .quiz-info{display:flex;align-items:center;gap:20px}
+    .quiz-subject{color:white;font-weight:700;font-size:15px}
+    .quiz-prog{color:rgba(255,255,255,.6);font-size:13px}
+    .timer{background:rgba(255,255,255,.1);color:white;font-size:18px;font-weight:700;padding:6px 16px;border-radius:8px;font-family:monospace;min-width:80px;text-align:center;transition:background .3s}
+    .timer.urgent{background:rgba(220,38,38,.4);animation:pulse .8s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+    .progress-bar{height:4px;background:rgba(255,255,255,.15);position:relative}
+    .progress-fill{height:100%;background:var(--b4);transition:width .4s}
+    .quiz-body{background:var(--w);border-radius:0 0 14px 14px;padding:28px 32px;box-shadow:var(--shadow)}
+    .q-number{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g400);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+    .q-year-tag{font-size:10px;font-weight:700;background:var(--b0);color:var(--b6);padding:3px 10px;border-radius:100px;border:1px solid var(--b1);letter-spacing:.05em}
+    .q-subj-tag{font-size:10px;font-weight:700;background:#f0fdf4;color:#16a34a;padding:3px 10px;border-radius:100px;border:1px solid #bbf7d0}
+    .q-text{font-size:16px;font-weight:600;color:var(--b9);line-height:1.6;margin-bottom:16px}
+    .q-diagram{background:var(--g50);border:1px solid var(--g200);border-radius:10px;padding:14px;margin-bottom:18px;text-align:center;display:none}
+    .q-diagram img{max-width:100%;max-height:200px;object-fit:contain;display:block;margin:0 auto;border-radius:6px}
+    .q-diagram svg{max-width:100%;height:auto;display:block;margin:0 auto}
+    .options{display:flex;flex-direction:column;gap:10px}
+    .option{border:2px solid var(--g200);border-radius:10px;padding:13px 16px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--g800);background:var(--w)}
+    .option:hover{border-color:var(--b4);background:var(--b0)}
+    .option.selected{border-color:var(--b5);background:var(--b0);color:var(--b7);font-weight:500}
+    .option.correct{border-color:var(--green);background:#dcfce7;color:var(--green);font-weight:600}
+    .option.wrong{border-color:var(--red);background:#fee2e2;color:var(--red)}
+    .opt-label{width:28px;height:28px;border-radius:50%;background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;transition:all .2s}
+    .option.selected .opt-label{background:var(--b5);color:white}
+    .option.correct .opt-label{background:var(--green);color:white}
+    .option.wrong .opt-label{background:var(--red);color:white}
+    .explanation{background:var(--b0);border:1px solid var(--b1);border-radius:10px;padding:14px 16px;margin-top:16px;font-size:13px;color:var(--b7);line-height:1.7;display:none}
+    .explanation strong{color:var(--b9)}
+    .quiz-nav{display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding-top:20px;border-top:1px solid var(--g200)}
+    .q-dots{display:flex;gap:5px;flex-wrap:wrap;flex:1;margin:0 16px}
+    .q-dot{width:10px;height:10px;border-radius:50%;background:var(--g200);cursor:pointer;transition:all .2s;flex-shrink:0}
+    .q-dot.done{background:var(--b4)}
+    .q-dot.current{background:var(--b6);transform:scale(1.3)}
+    .q-dot.correct-dot{background:var(--green)}
+    .q-dot.wrong-dot{background:var(--red)}
+    .nav-btn{border:1.5px solid var(--g200);background:var(--w);color:var(--g600);padding:9px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+    .nav-btn:hover{border-color:var(--b4);color:var(--b6)}
+    .nav-btn.next-btn{background:var(--b6);color:white;border-color:var(--b6)}
+    .nav-btn.next-btn:hover{background:var(--b7)}
+
+    /* RESULTS */
+    #resultsScreen{display:none;max-width:700px;margin:0 auto;padding:32px 20px;text-align:center}
+    .results-card{background:var(--w);border-radius:16px;padding:44px 36px;box-shadow:var(--shadow);border:1px solid var(--g200)}
+    .score-ring{width:130px;height:130px;margin:0 auto 24px;position:relative;display:flex;align-items:center;justify-content:center}
+    .score-ring svg{position:absolute;top:0;left:0;transform:rotate(-90deg)}
+    .score-num{font-family:'Playfair Display',serif;font-size:38px;font-weight:800;color:var(--b7)}
+    .score-pct{font-size:13px;color:var(--g400);margin-top:-2px}
+    .grade-badge{display:inline-block;padding:6px 20px;border-radius:100px;font-size:13px;font-weight:700;letter-spacing:.05em;margin:12px 0 20px}
+    .grade-A{background:#dcfce7;color:#16a34a}
+    .grade-B{background:#dbeafe;color:#1d4ed8}
+    .grade-C{background:#fef3c7;color:#d97706}
+    .grade-D{background:#fee2e2;color:#dc2626}
+    .results-h{font-family:'Playfair Display',serif;font-size:24px;color:var(--b9);margin-bottom:8px}
+    .results-sub{font-size:14px;color:var(--g400);margin-bottom:28px}
+    .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+    .stat-b{background:var(--g50);border:1px solid var(--g200);border-radius:10px;padding:14px}
+    .stat-b .sn{font-size:24px;font-weight:700;color:var(--b7)}
+    .stat-b .sl{font-size:11px;color:var(--g400);margin-top:3px}
+    .res-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .r-btn{padding:11px 22px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+    .r-btn.primary{background:var(--b6);color:white}
+    .r-btn.primary:hover{background:var(--b7)}
+    .r-btn.outline{background:transparent;color:var(--b6);border:1.5px solid var(--b1)}
+    .r-btn.outline:hover{background:var(--b0)}
+  </style>
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/"><img src="/images/logo-nav.png" alt="EduVault" style="height:40px;width:auto;display:block"/></a>
+  <div class="nav-title">🖥 CBT Practice</div>
+  <a class="nav-back" href="/">← Back to Store</a>
+</nav>
+
+<div class="cbt-hero">
+  <h1>CBT Practice Zone</h1>
+  <p>Simulate real exam conditions. Timed, scored, with instant feedback.</p>
+</div>
+
+<!-- SELECTION SCREEN -->
+<div class="select-screen" id="selectScreen">
+  <div class="select-title">Choose a Subject</div>
+  <div class="select-sub">Select the subject you want to practice, then configure your test below.</div>
+
+  <div class="subject-grid" id="subjectGrid"></div>
+
+  <div class="config-bar">
+    <div class="config-item">
+      <span class="config-label">Exam Type</span>
+      <select class="config-select" id="examType">
+        <option value="JAMB">JAMB CBT</option>
+        <option value="WAEC">WAEC</option>
+        <option value="NECO">NECO</option>
+        <option value="MIXED">Mixed</option>
+      </select>
+    </div>
+    <div class="config-item">
+      <span class="config-label">No. of Questions</span>
+      <select class="config-select" id="questionCount">
+        <option value="10">10 Questions</option>
+        <option value="20" selected>20 Questions</option>
+        <option value="40">40 Questions</option>
+        <option value="60">60 Questions</option>
+      </select>
+    </div>
+    <div class="config-item">
+      <span class="config-label">Time Limit</span>
+      <select class="config-select" id="timeLimit">
+        <option value="0">No Limit</option>
+        <option value="15">15 Minutes</option>
+        <option value="30" selected>30 Minutes</option>
+        <option value="45">45 Minutes</option>
+        <option value="60">60 Minutes</option>
+      </select>
+    </div>
+    <button class="start-btn" id="startBtn" onclick="startQuiz()" disabled>
+      ▶ Start Test
+    </button>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quizScreen">
+  <div class="quiz-header">
+    <div class="quiz-info">
+      <span class="quiz-subject" id="quizSubjectLabel">Mathematics</span>
+      <span class="quiz-prog" id="quizProg">Q 1 of 20</span>
+    </div>
+    <div class="timer" id="timer">30:00</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <div class="quiz-body">
+    <div class="q-number" id="qNumber">
+      <span id="qNumLabel">QUESTION 1</span>
+      <span style="display:flex;gap:6px">
+        <span class="q-subj-tag" id="qSubjTag" style="display:none"></span>
+        <span class="q-year-tag" id="qYearTag" style="display:none"></span>
+      </span>
+    </div>
+    <div class="q-text" id="qText">Loading question…</div>
+    <div class="q-diagram" id="qDiagram"></div>
+    <div class="options" id="optionsContainer"></div>
+    <div class="explanation" id="explanation"></div>
+    <div class="quiz-nav">
+      <button class="nav-btn" onclick="prevQ()">← Previous</button>
+      <div class="q-dots" id="qDots"></div>
+      <button class="nav-btn next-btn" id="nextBtn" onclick="nextQ()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div id="resultsScreen">
+  <div class="results-card">
+    <div class="score-ring">
+      <svg width="130" height="130" viewBox="0 0 130 130">
+        <circle cx="65" cy="65" r="56" fill="none" stroke="#e2e8f0" stroke-width="8"/>
+        <circle cx="65" cy="65" r="56" fill="none" stroke="#1d4ed8" stroke-width="8"
+          stroke-dasharray="351.86" id="scoreCircle" stroke-dashoffset="351.86" stroke-linecap="round"
+          style="transition:stroke-dashoffset 1.2s ease"/>
+      </svg>
+      <div><div class="score-num" id="scoreNum">0</div><div class="score-pct">out of 100</div></div>
+    </div>
+    <div class="grade-badge" id="gradeBadge">Grade A</div>
+    <div class="results-h" id="resultsHeading">Excellent Work!</div>
+    <div class="results-sub" id="resultsSub">You answered 18 of 20 questions correctly.</div>
+    <div class="stats-row">
+      <div class="stat-b"><div class="sn" id="resCorrect">0</div><div class="sl">Correct</div></div>
+      <div class="stat-b"><div class="sn" id="resWrong">0</div><div class="sl">Wrong</div></div>
+      <div class="stat-b"><div class="sn" id="resTime">0:00</div><div class="sl">Time Taken</div></div>
+    </div>
+    <div class="res-btns">
+      <button class="r-btn primary" onclick="retryQuiz()">🔄 Try Again</button>
+      <a class="r-btn outline" href="/cbt.html">📋 New Subject</a>
+      <a class="r-btn outline" href="/">🏠 Home</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Question Bank (Sample Questions) ──────────────────────────
+  const QUESTIONS = {
+    Mathematics: [
+      { q: 'If 3x + 7 = 22, what is the value of x?', opts: ['3', '5', '6', '4'], ans: 1, exp: '3x = 22 - 7 = 15, so x = 15/3 = 5.', year:'WAEC 2023', subj:'Algebra' },
+      { q: 'Find the sum of the first 10 terms of the arithmetic sequence: 2, 5, 8, 11, ...', opts: ['145', '155', '165', '175'], ans: 1, exp: 'a=2, d=3, n=10. S = n/2(2a + (n-1)d) = 10/2(4+27) = 155.', year:'JAMB 2022', subj:'Sequences' },
+      { q: 'A car travels 120 km in 2 hours. What is its speed in km/h?', opts: ['40 km/h', '60 km/h', '80 km/h', '100 km/h'], ans: 1, exp: 'Speed = Distance/Time = 120/2 = 60 km/h.', year:'WAEC 2022', subj:'Speed' },
+      { q: 'Simplify: (x² - 4) / (x - 2)', opts: ['x + 2', 'x - 2', 'x²', 'x'], ans: 0, exp: 'x² - 4 = (x+2)(x-2), so dividing by (x-2) gives (x+2).', year:'JAMB 2023', subj:'Algebra' },
+      { q: 'What is 25% of 360?', opts: ['75', '80', '90', '95'], ans: 2, exp: '25% × 360 = 0.25 × 360 = 90.', year:'WAEC 2021', subj:'Percentages' },
+      { q: 'Find the area of the circle shown. (π = 22/7)', opts: ['44 cm²', '154 cm²', '22 cm²', '308 cm²'], ans: 1, exp: 'Area = πr² = 22/7 × 7 × 7 = 154 cm².', year:'WAEC 2022', subj:'Circles',
+        img:'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="75" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/><line x1="100" y1="100" x2="175" y2="100" stroke="#dc2626" stroke-width="2" stroke-dasharray="5"/><text x="138" y="93" text-anchor="middle" fill="#dc2626" font-size="14" font-family="Inter,Arial" font-weight="600">r = 7 cm</text><circle cx="100" cy="100" r="4" fill="#3b82f6"/></svg>' },
+      { q: 'Find x if log₂(x) = 4', opts: ['8', '12', '16', '32'], ans: 2, exp: 'log₂(x) = 4 means x = 2⁴ = 16.', year:'JAMB 2021', subj:'Logarithms' },
+      { q: 'If sin θ = 0.6, find cos θ (θ is acute)', opts: ['0.6', '0.7', '0.8', '0.9'], ans: 2, exp: 'sin²θ + cos²θ = 1 → cos²θ = 0.64 → cos θ = 0.8.', year:'WAEC 2023', subj:'Trigonometry' },
+      { q: 'Solve: 2x - 3 > 7', opts: ['x > 2', 'x > 5', 'x < 5', 'x > 10'], ans: 1, exp: '2x > 10, so x > 5.', year:'JAMB 2022', subj:'Inequalities' },
+      { q: 'A rectangle has length 8 cm and width 5 cm. Find its diagonal.', opts: ['√89 cm', '√13 cm', '13 cm', '√41 cm'], ans: 0, exp: 'By Pythagoras: d = √(8² + 5²) = √89 cm.', year:'WAEC 2021', subj:'Pythagoras',
+        img:'<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="220" height="100" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5" rx="2"/><line x1="20" y1="20" x2="240" y2="120" stroke="#dc2626" stroke-width="2" stroke-dasharray="6"/><text x="130" y="14" text-anchor="middle" fill="#1d4ed8" font-size="12" font-family="Inter,Arial">8 cm</text><text x="247" y="75" fill="#1d4ed8" font-size="12" font-family="Inter,Arial">5 cm</text><text x="120" y="85" fill="#dc2626" font-size="12" font-family="Inter,Arial" font-weight="600">d = ?</text></svg>' },
+      { q: 'The mean of 5, 8, 10, x, and 12 is 9. Find x.', opts: ['9', '10', '11', '12'], ans: 1, exp: '(5+8+10+x+12)/5 = 9 → 35+x = 45 → x = 10.', year:'WAEC 2020', subj:'Statistics' },
+      { q: 'Express 0.000452 in standard form.', opts: ['4.52 × 10⁻⁴', '4.52 × 10⁻³', '45.2 × 10⁻³', '0.452 × 10⁻³'], ans: 0, exp: 'Move decimal 4 places right: 4.52 × 10⁻⁴.', year:'JAMB 2021', subj:'Standard Form' },
+      { q: 'How many sides does a nonagon have?', opts: ['7', '8', '9', '10'], ans: 2, exp: 'A nonagon has 9 sides.', year:'WAEC 2020', subj:'Geometry' },
+      { q: 'What is the angle in a semicircle?', opts: ['45°', '60°', '90°', '180°'], ans: 2, exp: 'The angle subtended by a diameter at the circumference is always 90°.', year:'WAEC 2022', subj:'Circle Theorems',
+        img:'<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><path d="M 20 100 A 90 90 0 0 1 200 100" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/><line x1="20" y1="100" x2="200" y2="100" stroke="#3b82f6" stroke-width="2.5"/><line x1="20" y1="100" x2="110" y2="20" stroke="#475569" stroke-width="1.5"/><line x1="200" y1="100" x2="110" y2="20" stroke="#475569" stroke-width="1.5"/><circle cx="110" cy="20" r="4" fill="#dc2626"/><text x="100" y="16" fill="#dc2626" font-size="12" font-family="Inter,Arial">θ = ?</text></svg>' },
+      { q: 'Evaluate: ⁵P₂', opts: ['10', '15', '20', '25'], ans: 2, exp: '⁵P₂ = 5!/(5-2)! = 5×4 = 20.', year:'JAMB 2023', subj:'Permutations' },
+    ],
+    'English Language': [
+      { q: 'Choose the word that best completes: "The scientist made a remarkable _____ in her research."', opts: ['discover', 'discovery', 'discovered', 'discovering'], ans: 1, exp: 'A noun is needed here. "Discovery" is the correct noun form.', year:'WAEC 2023', subj:'Vocabulary' },
+      { q: 'Identify the figure of speech: "The wind whispered through the trees."', opts: ['Simile', 'Hyperbole', 'Personification', 'Metaphor'], ans: 2, exp: 'Personification — giving the wind a human action (whispering).', year:'JAMB 2022', subj:'Figures of Speech' },
+      { q: 'Which word is a synonym of "benevolent"?', opts: ['Cruel', 'Generous', 'Selfish', 'Timid'], ans: 1, exp: 'Benevolent means kind and generous. "Generous" is the closest synonym.', year:'WAEC 2021', subj:'Synonyms' },
+      { q: 'The plural of "criterion" is:', opts: ['Criterions', 'Criteria', 'Criterias', 'Criterium'], ans: 1, exp: '"Criteria" is the correct plural — Greek-origin word.', year:'JAMB 2023', subj:'Grammar' },
+      { q: '"She is as brave as a lion." This is an example of a:', opts: ['Metaphor', 'Hyperbole', 'Simile', 'Alliteration'], ans: 2, exp: 'A simile uses "as ... as" or "like" to compare two things.', year:'WAEC 2022', subj:'Figures of Speech' },
+      { q: 'Choose the correctly punctuated sentence:', opts: ["Its a long way.", "It's a long way.", "Its' a long way.", "It is a long' way."], ans: 1, exp: '"It\'s" is the contraction of "It is".', year:'NECO 2022', subj:'Punctuation' },
+      { q: 'Which sentence is grammatically correct?', opts: ["He don't know the answer.", 'She have gone to school.', 'They were playing football.', 'I goes to church daily.'], ans: 2, exp: '"They were playing football" is correct — proper subject-verb agreement.', year:'JAMB 2021', subj:'Grammar' },
+      { q: 'The antonym of "verbose" is:', opts: ['Wordy', 'Concise', 'Eloquent', 'Fluent'], ans: 1, exp: 'Verbose = using too many words. Antonym = concise.', year:'WAEC 2020', subj:'Antonyms' },
+      { q: 'Identify the type of clause: "Although it was raining, he went out."', opts: ['Noun clause', 'Adjective clause', 'Adverbial clause', 'Relative clause'], ans: 2, exp: '"Although it was raining" modifies the verb — it is an adverbial clause.', year:'WAEC 2023', subj:'Clauses' },
+      { q: 'Which word correctly fills the blank: "Neither the boys nor the girl ___ to blame."', opts: ['are', 'is', 'were', 'have'], ans: 1, exp: 'Verb agrees with nearer subject "girl" (singular) → "is".', year:'JAMB 2022', subj:'Concord' },
+    ],
+    Physics: [
+      { q: 'What is the unit of electric current?', opts: ['Volt', 'Ohm', 'Ampere', 'Watt'], ans: 2, exp: 'Electric current is measured in Amperes (A).', year:'WAEC 2023', subj:'Electricity' },
+      { q: 'A body thrown vertically upward — at its maximum height, its velocity is:', opts: ['Maximum', 'Minimum', 'Zero', 'Equal to g'], ans: 2, exp: 'At the highest point, velocity is zero before the body falls back.', year:'JAMB 2022', subj:'Motion' },
+      { q: 'Which of the following is a vector quantity?', opts: ['Speed', 'Mass', 'Temperature', 'Velocity'], ans: 3, exp: 'Velocity has both magnitude and direction — it is a vector.', year:'WAEC 2021', subj:'Scalars & Vectors' },
+      { q: 'Refractive index of glass = 1.5. Speed of light in glass? (c = 3×10⁸ m/s)', opts: ['4.5×10⁸ m/s', '2×10⁸ m/s', '1.5×10⁸ m/s', '3×10⁸ m/s'], ans: 1, exp: 'v = c/n = (3×10⁸)/1.5 = 2×10⁸ m/s.', year:'JAMB 2023', subj:'Refraction' },
+      { q: "Newton's first law of motion is also called the law of:", opts: ['Acceleration', 'Action-Reaction', 'Inertia', 'Gravity'], ans: 2, exp: "A body stays at rest or in motion unless acted upon by a force — inertia.", year:'WAEC 2022', subj:'Newton\'s Laws' },
+      { q: 'A transformer has 200 primary turns and 1000 secondary turns. If input = 50V, output voltage is:', opts: ['10V', '100V', '250V', '500V'], ans: 2, exp: 'Vs/Vp = Ns/Np → Vs = 50 × (1000/200) = 250V.', year:'NECO 2022', subj:'Transformers' },
+      { q: 'Which phenomenon explains why a straw appears bent in water?', opts: ['Reflection', 'Refraction', 'Diffraction', 'Interference'], ans: 1, exp: 'Refraction — light bends as it passes from water to air.', year:'WAEC 2021', subj:'Optics' },
+      { q: 'What is the SI unit of pressure?', opts: ['Newton', 'Pascal', 'Joule', 'Watt'], ans: 1, exp: 'Pressure is measured in Pascals (Pa). 1 Pa = 1 N/m².', year:'JAMB 2021', subj:'Pressure' },
+      { q: 'A 12Ω wire is cut into 3 equal pieces and connected in parallel. Total resistance is:', opts: ['4Ω', '1.33Ω', '36Ω', '3Ω'], ans: 1, exp: 'Each piece = 4Ω. Parallel: 1/R = 3/4, R = 4/3 ≈ 1.33Ω.', year:'WAEC 2023', subj:'Electricity' },
+      { q: 'Half-life of a substance is 20 years. Fraction remaining after 60 years?', opts: ['1/2', '1/4', '1/8', '1/16'], ans: 2, exp: '60 years = 3 half-lives. (1/2)³ = 1/8.', year:'JAMB 2020', subj:'Radioactivity' },
+    ],
+    Chemistry: [
+      { q: 'What is the atomic number of Carbon?', opts: ['4', '6', '8', '12'], ans: 1, exp: 'Carbon (C) has 6 protons — atomic number 6.', year:'WAEC 2023', subj:'Atomic Structure' },
+      { q: 'Which of the following is a noble gas?', opts: ['Chlorine', 'Nitrogen', 'Argon', 'Hydrogen'], ans: 2, exp: 'Argon (Ar) has a full outer electron shell — very unreactive.', year:'JAMB 2022', subj:'Periodic Table' },
+      { q: 'The pH of a neutral solution at 25°C is:', opts: ['0', '7', '10', '14'], ans: 1, exp: 'Neutral solution: equal H⁺ and OH⁻ concentrations → pH = 7.', year:'WAEC 2021', subj:'Acids & Bases' },
+      { q: 'What type of bond is formed between Na and Cl in NaCl?', opts: ['Covalent bond', 'Metallic bond', 'Ionic bond', 'Hydrogen bond'], ans: 2, exp: 'Na donates an electron to Cl → ionic bond via electrostatic attraction.', year:'JAMB 2023', subj:'Chemical Bonding' },
+      { q: 'Which gas is produced when zinc reacts with hydrochloric acid?', opts: ['Oxygen', 'Carbon dioxide', 'Hydrogen', 'Nitrogen'], ans: 2, exp: 'Zn + 2HCl → ZnCl₂ + H₂↑. Hydrogen gas is produced.', year:'WAEC 2022', subj:'Reactions' },
+      { q: 'Isotopes of an element have the same number of:', opts: ['Neutrons', 'Mass number', 'Protons', 'Electrons and neutrons'], ans: 2, exp: 'Isotopes have the same proton number (atomic number) but different neutron numbers.', year:'NECO 2021', subj:'Isotopes' },
+      { q: 'Product of the reaction between an acid and a base?', opts: ['Oxide and water', 'Salt and water', 'Acid and hydrogen', 'Base and salt'], ans: 1, exp: 'Acid + Base → Salt + Water (neutralisation).', year:'WAEC 2020', subj:'Neutralisation' },
+      { q: 'Molar mass of water (H₂O) is approximately:', opts: ['16 g/mol', '18 g/mol', '20 g/mol', '22 g/mol'], ans: 1, exp: 'H = 1×2 = 2, O = 16. Total = 18 g/mol.', year:'JAMB 2021', subj:'Moles' },
+    ],
+    Biology: [
+      { q: 'The powerhouse of the cell is the:', opts: ['Nucleus', 'Ribosome', 'Mitochondria', 'Chloroplast'], ans: 2, exp: 'Mitochondria produce ATP through cellular respiration.', year:'WAEC 2023', subj:'Cell Biology' },
+      { q: 'Which blood group is the universal donor?', opts: ['A', 'B', 'AB', 'O'], ans: 3, exp: 'Blood group O negative has no A, B or Rh antigens.', year:'JAMB 2022', subj:'Blood' },
+      { q: 'The process by which plants make food using sunlight is:', opts: ['Respiration', 'Transpiration', 'Photosynthesis', 'Osmosis'], ans: 2, exp: 'Photosynthesis: CO₂ + H₂O + light → glucose + O₂.', year:'WAEC 2021', subj:'Photosynthesis' },
+      { q: 'The diagram shows a plant cell. What does X represent?', opts: ['Cell membrane', 'Chloroplast', 'Cell wall', 'Nucleus'], ans: 2, exp: 'The thick outer rigid layer of a plant cell is the cell wall.', year:'NECO 2022', subj:'Cell Structure',
+        img:'<svg viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="10" width="240" height="160" rx="10" fill="#f0fdf4" stroke="#4ade80" stroke-width="3"/><ellipse cx="140" cy="90" rx="55" ry="38" fill="#dcfce7" stroke="#4ade80" stroke-width="2"/><text x="140" y="95" text-anchor="middle" fill="#166534" font-size="12" font-family="Inter,Arial" font-weight="600">Nucleus</text><ellipse cx="80" cy="55" rx="20" ry="13" fill="#bbf7d0" stroke="#4ade80" stroke-width="1.5"/><ellipse cx="195" cy="130" rx="20" ry="13" fill="#bbf7d0" stroke="#4ade80" stroke-width="1.5"/><text x="80" y="52" text-anchor="middle" fill="#166534" font-size="10" font-family="Inter,Arial">Chloroplast</text><text x="2" y="95" fill="#dc2626" font-size="13" font-family="Inter,Arial" font-weight="700">X→</text></svg>' },
+      { q: 'Which organelle is responsible for protein synthesis?', opts: ['Golgi body', 'Ribosome', 'Vacuole', 'Lysosome'], ans: 1, exp: 'Ribosomes translate mRNA into protein chains.', year:'WAEC 2022', subj:'Cell Organelles' },
+      { q: 'The primary function of red blood cells is to:', opts: ['Fight infection', 'Transport oxygen', 'Form blood clots', 'Digest food'], ans: 1, exp: 'Red blood cells contain haemoglobin which binds and transports oxygen.', year:'JAMB 2021', subj:'Blood' },
+      { q: 'Which hormone regulates blood sugar levels?', opts: ['Adrenaline', 'Thyroxine', 'Insulin', 'Oestrogen'], ans: 2, exp: 'Insulin (from pancreas) lowers blood glucose by stimulating glucose uptake.', year:'WAEC 2020', subj:'Hormones' },
+      { q: 'The smallest structural and functional unit of life is:', opts: ['Tissue', 'Organ', 'Cell', 'Organelle'], ans: 2, exp: 'The cell is the fundamental unit of all living organisms.', year:'NECO 2023', subj:'Cell Theory' },
+    ],
+  };
+
+  const SUBJECTS = [
+    { name: 'Mathematics', icon: '📐', count: 15 },
+    { name: 'English Language', icon: '📝', count: 10 },
+    { name: 'Physics', icon: '⚛️', count: 10 },
+    { name: 'Chemistry', icon: '🧪', count: 8 },
+    { name: 'Biology', icon: '🧬', count: 8 },
+    { name: 'Economics', icon: '📊', count: 0 },
+    { name: 'Government', icon: '🏛', count: 0 },
+    { name: 'Literature', icon: '📖', count: 0 },
+  ];
+
+  let selectedSubject = null, questions = [], current = 0;
+  let answers = [], timerInterval = null, startTime = null;
+  let totalSeconds = 0, secondsLeft = 0;
+
+  // Render subject cards
+  function renderSubjects() {
+    document.getElementById('subjectGrid').innerHTML = SUBJECTS.map(s => `
+      <div class="subject-card ${!QUESTIONS[s.name] ? 'coming-soon' : ''}"
+           onclick="${QUESTIONS[s.name] ? `selectSubject('${s.name}')` : ''}">
+        <div class="sc-icon">${s.icon}</div>
+        <div class="sc-name">${s.name}</div>
+        <div class="sc-count">${s.count ? s.count + ' questions' : 'Coming soon'}</div>
+      </div>`).join('');
+  }
+
+  function selectSubject(name) {
+    selectedSubject = name;
+    document.querySelectorAll('.subject-card').forEach(c => c.classList.remove('selected'));
+    event.currentTarget.classList.add('selected');
+    document.getElementById('startBtn').disabled = false;
+  }
+
+  function startQuiz() {
+    if (!selectedSubject) return;
+    const bank = QUESTIONS[selectedSubject];
+    if (!bank?.length) { alert('Coming soon! Add questions in the admin panel.'); return; }
+    const count = Math.min(parseInt(document.getElementById('questionCount').value), bank.length);
+    questions = shuffle([...bank]).slice(0, count);
+    answers = new Array(questions.length).fill(null);
+    current = 0;
+
+    const mins = parseInt(document.getElementById('timeLimit').value);
+    totalSeconds = mins * 60;
+    secondsLeft = totalSeconds;
+    startTime = Date.now();
+
+    document.getElementById('selectScreen').style.display = 'none';
+    document.getElementById('quizScreen').style.display = 'block';
+    document.getElementById('quizSubjectLabel').textContent = `${selectedSubject} — ${document.getElementById('examType').value}`;
+
+    renderQuestion();
+    renderDots();
+    if (totalSeconds > 0) startTimer();
+    else document.getElementById('timer').style.display = 'none';
+  }
+
+  function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+
+  function startTimer() {
+    document.getElementById('timer').style.display = 'block';
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      updateTimerDisplay();
+      if (secondsLeft <= 0) { clearInterval(timerInterval); showResults(); }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const m = Math.floor(secondsLeft/60), s = secondsLeft%60;
+    document.getElementById('timer').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+    document.getElementById('timer').className = `timer${secondsLeft <= 60 ? ' urgent' : ''}`;
+  }
+
+  function renderQuestion() {
+    const q = questions[current];
+    document.getElementById('qNumLabel').textContent = `QUESTION ${current+1}`;
+    document.getElementById('qText').textContent = q.q;
+    document.getElementById('quizProg').textContent = `Q ${current+1} of ${questions.length}`;
+    document.getElementById('progressFill').style.width = `${((current+1)/questions.length)*100}%`;
+
+    // Year badge
+    const yt = document.getElementById('qYearTag');
+    if (q.year) { yt.textContent = q.year; yt.style.display = 'inline-flex'; }
+    else yt.style.display = 'none';
+
+    // Subject badge
+    const st = document.getElementById('qSubjTag');
+    if (q.subj) { st.textContent = q.subj; st.style.display = 'inline-flex'; }
+    else st.style.display = 'none';
+
+    // Diagram / image
+    const dg = document.getElementById('qDiagram');
+    if (q.img) {
+      if (q.img.trim().startsWith('<svg') || q.img.trim().startsWith('<SVG')) {
+        dg.innerHTML = q.img;
+      } else {
+        dg.innerHTML = `<img src="${q.img}" alt="Question diagram"/>`;
+      }
+      dg.style.display = 'block';
+    } else {
+      dg.innerHTML = ''; dg.style.display = 'none';
+    }
+
+    const opts = document.getElementById('optionsContainer');
+    const labels = ['A','B','C','D'];
+    const selected = answers[current];
+    const revealed = selected !== null;
+
+    opts.innerHTML = q.opts.map((o,i) => {
+      let cls = 'option';
+      if (revealed && i === selected) cls += i === q.ans ? ' correct' : ' wrong';
+      if (revealed && i === q.ans && i !== selected) cls += ' correct';
+      if (!revealed && i === selected) cls += ' selected';
+      return `<button class="${cls}" onclick="selectAnswer(${i})" ${revealed ? 'disabled' : ''}>
+        <span class="opt-label">${labels[i]}</span>${o}
+      </button>`;
+    }).join('');
+
+    const exp = document.getElementById('explanation');
+    if (revealed) { exp.innerHTML = `<strong>Explanation:</strong> ${q.exp}`; exp.style.display = 'block'; }
+    else { exp.style.display = 'none'; }
+
+    document.getElementById('nextBtn').textContent = current === questions.length-1 ? 'Finish ✓' : 'Next →';
+    updateDots();
+  }
+
+  function selectAnswer(i) {
+    if (answers[current] !== null) return;
+    answers[current] = i;
+    renderQuestion();
+  }
+
+  function prevQ() { if (current > 0) { current--; renderQuestion(); } }
+  function nextQ() {
+    if (current < questions.length - 1) { current++; renderQuestion(); }
+    else showResults();
+  }
+
+  function renderDots() {
+    document.getElementById('qDots').innerHTML = questions.map((_,i) =>
+      `<div class="q-dot ${i===current?'current':''}" onclick="jumpTo(${i})"></div>`).join('');
+  }
+  function updateDots() {
+    document.querySelectorAll('.q-dot').forEach((d,i) => {
+      d.className = 'q-dot';
+      if (i === current) d.classList.add('current');
+      else if (answers[i] !== null) d.classList.add(answers[i] === questions[i].ans ? 'correct-dot' : 'wrong-dot');
+      else d.classList.add('done');
+    });
+  }
+  function jumpTo(i) { current = i; renderQuestion(); }
+
+  function showResults() {
+    clearInterval(timerInterval);
+    document.getElementById('quizScreen').style.display = 'none';
+    document.getElementById('resultsScreen').style.display = 'block';
+
+    const correct = answers.filter((a,i) => a === questions[i].ans).length;
+    const wrong = answers.filter(a => a !== null).length - correct;
+    const score = Math.round((correct/questions.length)*100);
+    const elapsed = totalSeconds > 0 ? totalSeconds - secondsLeft : Math.floor((Date.now()-startTime)/1000);
+    const m = Math.floor(elapsed/60), s = elapsed%60;
+
+    document.getElementById('scoreNum').textContent = score;
+    document.getElementById('resCorrect').textContent = correct;
+    document.getElementById('resWrong').textContent = wrong;
+    document.getElementById('resTime').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+
+    let grade, msg, cls;
+    if (score >= 75) { grade='A'; msg='Excellent Work! 🎉'; cls='grade-A'; }
+    else if (score >= 60) { grade='B'; msg='Good Performance! 👍'; cls='grade-B'; }
+    else if (score >= 50) { grade='C'; msg='Keep Practising! 💪'; cls='grade-C'; }
+    else { grade='D'; msg='More Practice Needed'; cls='grade-D'; }
+
+    document.getElementById('gradeBadge').textContent = `Grade ${grade}`;
+    document.getElementById('gradeBadge').className = `grade-badge ${cls}`;
+    document.getElementById('resultsHeading').textContent = msg;
+    document.getElementById('resultsSub').textContent = `You answered ${correct} of ${questions.length} questions correctly.`;
+
+    // Animate circle
+    const circumference = 351.86;
+    setTimeout(() => {
+      document.getElementById('scoreCircle').style.strokeDashoffset = circumference - (score/100)*circumference;
+      document.getElementById('scoreCircle').style.stroke = score>=75?'#16a34a':score>=60?'#1d4ed8':score>=50?'#d97706':'#dc2626';
+    }, 200);
+  }
+
+  function retryQuiz() {
+    clearInterval(timerInterval);
+    document.getElementById('resultsScreen').style.display = 'none';
+    startQuiz();
+  }
+
+  renderSubjects();
+</script>
+</body>
+</html>

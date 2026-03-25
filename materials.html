@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>School Materials — JSS & SSS | EduVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --b9:#0a1628;--b8:#0f2044;--b7:#1a3a6e;--b6:#1d4ed8;--b5:#2563eb;
+      --b4:#3b82f6;--b3:#93c5fd;--b1:#dbeafe;--b0:#eff6ff;
+      --w:#fff;--g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;
+      --g400:#94a3b8;--g600:#475569;--g800:#1e293b;
+      --jss:#0e7490;--jss-l:#cffafe;--jss-mid:#0891b2;
+      --sss:#7c3aed;--sss-l:#ede9fe;--sss-mid:#6d28d9;
+      --green:#16a34a;--amber:#d97706;
+      --shadow:0 2px 8px rgba(30,41,59,.08);--shadow-md:0 4px 16px rgba(30,41,59,.12);--shadow-lg:0 16px 48px rgba(30,41,59,.16);
+    }
+    body{background:var(--g50);color:var(--g800);font-family:'Inter',sans-serif;min-height:100vh}
+
+    /* NAV */
+    nav{height:60px;background:var(--w);border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:60;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+    .logo{text-decoration:none;display:flex;align-items:center}
+    .nav-back{font-size:14px;color:var(--g600);text-decoration:none;font-weight:500;transition:color .2s;display:flex;align-items:center;gap:5px}
+    .nav-back:hover{color:var(--b6)}
+
+    /* HERO */
+    .hero{background:linear-gradient(155deg,var(--b9) 0%,var(--b8) 40%,#12294e 100%);padding:52px 32px 0;overflow:hidden;position:relative}
+    .hero::before{content:'';position:absolute;top:-60px;right:-60px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.12) 0%,transparent 70%)}
+    .hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--b3);background:rgba(255,255,255,.08);padding:5px 14px;border-radius:100px;border:1px solid rgba(255,255,255,.12);margin-bottom:16px}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(30px,4.5vw,52px);font-weight:800;color:white;line-height:1.1;margin-bottom:12px}
+    .hero h1 em{font-style:italic;color:var(--b3)}
+    .hero p{color:rgba(255,255,255,.68);font-size:15px;line-height:1.8;max-width:560px;margin-bottom:0}
+
+    /* LEVEL SWITCHER TABS */
+    .level-tabs{display:flex;gap:0;margin-top:28px;position:relative}
+    .level-tab{flex:1;max-width:220px;padding:14px 24px;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:700;transition:all .25s;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:9px;position:relative;z-index:1}
+    .level-tab.jss{background:rgba(255,255,255,.06);color:rgba(255,255,255,.5)}
+    .level-tab.jss.active{background:#0e7490;color:white;box-shadow:0 -4px 16px rgba(14,116,144,.3)}
+    .level-tab.jss:hover:not(.active){background:rgba(14,116,144,.25);color:white}
+    .level-tab.sss{background:rgba(255,255,255,.06);color:rgba(255,255,255,.5)}
+    .level-tab.sss.active{background:#7c3aed;color:white;box-shadow:0 -4px 16px rgba(124,58,237,.3)}
+    .level-tab.sss:hover:not(.active){background:rgba(124,58,237,.25);color:white}
+    .level-tab .tab-count{font-size:11px;font-weight:800;padding:2px 8px;border-radius:100px;background:rgba(255,255,255,.15)}
+
+    /* CLASS NAV STRIP */
+    .class-nav{padding:0 32px;border-bottom:1px solid var(--g200);position:sticky;top:60px;z-index:50;transition:background .3s}
+    .class-nav.jss-mode{background:#0e7490}
+    .class-nav.sss-mode{background:#7c3aed}
+    .class-nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none}
+    .class-nav-inner::-webkit-scrollbar{display:none}
+    .class-pill{padding:12px 20px;border:none;background:none;color:rgba(255,255,255,.65);font-size:13px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;font-family:'Inter',sans-serif}
+    .class-pill:hover{color:white;border-bottom-color:rgba(255,255,255,.4)}
+    .class-pill.active{color:white;border-bottom-color:white}
+
+    /* SEARCH + FILTERS BAR */
+    .filters-bar{background:var(--w);border-bottom:1px solid var(--g200);padding:14px 32px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .search-wrap{position:relative;flex:1;min-width:200px;max-width:340px}
+    .search-input{width:100%;border:1.5px solid var(--g200);border-radius:9px;padding:9px 14px 9px 38px;font-size:14px;color:var(--g800);outline:none;font-family:'Inter',sans-serif;transition:all .2s;background:var(--g50)}
+    .search-input:focus{border-color:var(--b5);background:white;box-shadow:0 0 0 3px var(--b1)}
+    .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--g400)}
+    .filter-pills{display:flex;gap:8px;flex-wrap:wrap}
+    .fpill{padding:7px 15px;border:1.5px solid var(--g200);border-radius:100px;font-size:12px;color:var(--g600);cursor:pointer;background:white;font-family:'Inter',sans-serif;font-weight:600;transition:all .2s}
+    .fpill:hover{border-color:var(--b4);color:var(--b6);background:var(--b0)}
+    .fpill.active{background:var(--b6);color:white;border-color:var(--b6)}
+    .results-count{margin-left:auto;font-size:13px;color:var(--g400);white-space:nowrap}
+
+    /* MAIN LAYOUT */
+    .main-wrap{max-width:1200px;margin:0 auto;padding:28px 24px 80px}
+
+    /* CLASS SECTION HEADER */
+    .class-section{margin-bottom:40px}
+    .cs-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--g200)}
+    .cs-badge{padding:6px 16px;border-radius:8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    .cs-badge.jss{background:var(--jss-l);color:var(--jss)}
+    .cs-badge.sss{background:var(--sss-l);color:var(--sss)}
+    .cs-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--b9)}
+    .cs-count{margin-left:auto;font-size:13px;color:var(--g400)}
+
+    /* MATERIALS GRID */
+    .mat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+    .mat-card{background:var(--w);border:1.5px solid var(--g200);border-radius:12px;overflow:hidden;transition:all .25s;cursor:pointer;box-shadow:var(--shadow)}
+    .mat-card:hover{border-color:var(--b3);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+    .mc-cover{height:120px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+    .mc-cover.jss-cover{background:linear-gradient(135deg,#ecfeff 0%,#cffafe 100%)}
+    .mc-cover.sss-cover{background:linear-gradient(135deg,#f5f3ff 0%,#ede9fe 100%)}
+    .mc-type-chip{position:absolute;bottom:8px;right:8px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:4px;text-transform:uppercase;letter-spacing:.05em}
+    .chip-textbook{background:#dbeafe;color:#1d4ed8}
+    .chip-notes{background:#dcfce7;color:#16a34a}
+    .chip-past_questions{background:#fef3c7;color:#d97706}
+    .chip-workbook{background:#ede9fe;color:#7c3aed}
+    .mc-body{padding:14px 16px}
+    .mc-class{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+    .mc-class.jss{color:var(--jss)}
+    .mc-class.sss{color:var(--sss)}
+    .mc-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--b9);line-height:1.4;margin-bottom:6px}
+    .mc-desc{font-size:12.5px;color:var(--g600);line-height:1.6;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .mc-foot{display:flex;align-items:center;justify-content:space-between}
+    .mc-price{font-size:18px;font-weight:700;color:var(--b7)}
+    .mc-price.free{color:var(--green)}
+    .mc-price small{font-size:12px;font-weight:400}
+    .mc-meta{font-size:11px;color:var(--g400);display:flex;align-items:center;gap:6px}
+    .mc-btn{width:100%;margin-top:10px;background:var(--b6);color:white;border:none;padding:9px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+    .mc-btn:hover{background:var(--b7)}
+    .mc-btn.free-btn{background:var(--green)}
+    .mc-btn.free-btn:hover{filter:brightness(1.1)}
+
+    /* EMPTY STATE */
+    .empty{text-align:center;padding:56px 20px;color:var(--g400)}
+    .empty-icon{font-size:52px;margin-bottom:14px}
+    .empty h3{font-size:17px;color:var(--g600);margin-bottom:6px}
+    .loading{text-align:center;padding:56px;color:var(--g400)}
+    .spinner{display:inline-block;width:22px;height:22px;border:2px solid var(--g200);border-top-color:var(--b5);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .fade-in{opacity:0;transform:translateY(12px);animation:fadeUp .4s ease forwards}
+    @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+    /* DETAIL MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.72);backdrop-filter:blur(6px);overflow-y:auto;padding:24px 16px;align-items:flex-start;justify-content:center}
+    .modal-overlay.active{display:flex}
+    .modal{background:var(--w);border-radius:20px;max-width:580px;width:100%;box-shadow:var(--shadow-lg);animation:popIn .3s ease}
+    @keyframes popIn{from{opacity:0;transform:scale(.95) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    .m-top{padding:28px 28px 22px;border-bottom:1px solid var(--g200)}
+    .m-top-inner{display:flex;gap:16px;align-items:flex-start}
+    .m-icon{width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0}
+    .m-icon.jss{background:var(--jss-l)}
+    .m-icon.sss{background:var(--sss-l)}
+    .m-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--b9);margin-bottom:5px}
+    .m-sub{font-size:13px;color:var(--g400);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .m-chip{font-size:10px;font-weight:700;padding:3px 9px;border-radius:100px}
+    .close-x{background:var(--g100);border:none;color:var(--g600);width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+    .close-x:hover{background:var(--g200)}
+    .m-body{padding:22px 28px}
+    .m-desc{font-size:14px;color:var(--g600);line-height:1.8;margin-bottom:20px}
+    .m-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+    .m-info-box{background:var(--g50);border:1px solid var(--g200);border-radius:10px;padding:12px 14px}
+    .m-info-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g400);margin-bottom:3px}
+    .m-info-val{font-size:14px;font-weight:600;color:var(--b9)}
+    .m-price-row{display:flex;align-items:center;justify-content:space-between;background:var(--b0);border:1px solid var(--b1);border-radius:12px;padding:16px 20px;margin-bottom:16px}
+    .m-price-big{font-family:'Playfair Display',serif;font-size:30px;font-weight:800;color:var(--b7)}
+    .m-price-big.free{color:var(--green)}
+    .m-buy-btn{background:var(--b6);color:white;border:none;padding:13px 32px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+    .m-buy-btn:hover{background:var(--b7);transform:translateY(-1px)}
+    .m-buy-btn.free-dl{background:var(--green)}
+    .m-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+    .m-tag{background:var(--b0);color:var(--b7);font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;border:1px solid var(--b1)}
+
+    /* PAYMENT MODAL */
+    .pay-modal{display:none;position:fixed;inset:0;z-index:300;background:rgba(15,23,42,.8);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}
+    .pay-modal.active{display:flex}
+    .pay-box{background:var(--w);border-radius:16px;max-width:440px;width:100%;padding:0;box-shadow:var(--shadow-lg);overflow:hidden}
+    .pay-head{background:linear-gradient(135deg,var(--b9) 0%,var(--b7) 100%);padding:20px 22px;display:flex;align-items:center;justify-content:space-between}
+    .pay-head h3{font-family:'Playfair Display',serif;font-size:18px;color:white}
+    .pay-body{padding:22px}
+    .pay-item-info{background:var(--b0);border:1px solid var(--b1);border-radius:10px;padding:14px 18px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between}
+    .pay-item-title{font-size:13px;font-weight:600;color:var(--b9)}
+    .pay-item-price{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--b7)}
+    .fg{margin-bottom:16px}
+    .fg label{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g600);margin-bottom:6px}
+    .fg input{width:100%;border:1.5px solid var(--g200);border-radius:9px;padding:11px 14px;font-size:14px;outline:none;transition:all .2s;font-family:'Inter',sans-serif}
+    .fg input:focus{border-color:var(--b5);box-shadow:0 0 0 3px var(--b1)}
+    .pay-btn-full{width:100%;background:var(--b6);color:white;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Inter',sans-serif}
+    .pay-btn-full:hover{background:var(--b7)}
+    .pay-btn-full:disabled{opacity:.5;cursor:not-allowed}
+    .pay-secure{text-align:center;font-size:12px;color:var(--g400);margin-top:12px}
+    .spinner-sm{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}
+
+    @media(max-width:640px){
+      nav{padding:0 16px}.hero,.filters-bar,.class-nav,.main-wrap{padding-left:16px;padding-right:16px}
+      .level-tab{font-size:13px;padding:12px 16px}.modal{border-radius:14px}
+      .m-top{padding:20px 18px 16px}.m-body{padding:16px 18px}
+      .m-info-grid{grid-template-columns:1fr}.pay-body{padding:18px}
+    }
+  </style>
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/"><img src="/images/logo-nav.png" alt="EduVault" style="height:40px;width:auto"/></a>
+  <div style="font-size:14px;font-weight:700;color:var(--b9)">📚 School Materials</div>
+  <a class="nav-back" href="/">← Back</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">📚 Library</span>
+    <h1>Junior & Senior<br><em>Secondary Materials</em></h1>
+    <p>Textbooks, study notes, past questions and workbooks for every class — from JSS 1 to SSS 3. All materials follow the Nigerian curriculum.</p>
+  </div>
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="level-tabs">
+      <button class="level-tab jss active" id="jssTab" onclick="setLevel('jss')">
+        📘 Junior Secondary <span class="tab-count" id="jssCount">…</span>
+      </button>
+      <button class="level-tab sss" id="sssTab" onclick="setLevel('sss')">
+        📗 Senior Secondary <span class="tab-count" id="sssCount">…</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS NAV STRIP -->
+<div class="class-nav jss-mode" id="classNav">
+  <div class="class-nav-inner" id="classNavInner">
+    <button class="class-pill active" onclick="setClass('all',this)">All Classes</button>
+  </div>
+</div>
+
+<!-- FILTERS BAR -->
+<div class="filters-bar">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" type="text" id="searchInput" placeholder="Search subject, topic, keyword…" oninput="applyFilters()"/>
+  </div>
+  <div class="filter-pills">
+    <button class="fpill active" onclick="setType('all',this)">All Types</button>
+    <button class="fpill" onclick="setType('textbook',this)">📖 Textbooks</button>
+    <button class="fpill" onclick="setType('notes',this)">📝 Study Notes</button>
+    <button class="fpill" onclick="setType('past_questions',this)">📋 Past Questions</button>
+    <button class="fpill" onclick="setType('workbook',this)">✏️ Workbooks</button>
+  </div>
+  <div class="results-count" id="resultsCount"></div>
+</div>
+
+<!-- MATERIALS CONTENT -->
+<div class="main-wrap" id="mainContent">
+  <div class="loading"><span class="spinner"></span>Loading materials…</div>
+</div>
+
+<!-- MATERIAL DETAIL MODAL -->
+<div class="modal-overlay" id="matModal">
+  <div class="modal">
+    <div class="m-top">
+      <div class="m-top-inner">
+        <div class="m-icon" id="mIcon">📘</div>
+        <div style="flex:1">
+          <div class="m-title" id="mTitle"></div>
+          <div class="m-sub" id="mSub"></div>
+        </div>
+        <button class="close-x" onclick="closeModal()">×</button>
+      </div>
+    </div>
+    <div class="m-body">
+      <div class="m-desc" id="mDesc"></div>
+      <div class="m-info-grid" id="mInfoGrid"></div>
+      <div class="m-price-row">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g400);margin-bottom:3px">Price</div>
+          <div class="m-price-big" id="mPriceBig"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+          <button class="m-buy-btn" id="mBuyBtn" onclick="handleBuy()">Get This Material →</button>
+          <button onclick="if(currentMat) openViewer(currentMat)" style="background:transparent;border:1.5px solid var(--b3);color:var(--b6);padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;white-space:nowrap" onmouseover="this.style.background='var(--b0)'" onmouseout="this.style.background='transparent'">👁 Preview Online</button>
+        </div>
+      </div>
+      <div class="m-tags" id="mTags"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="pay-modal" id="payModal">
+  <div class="pay-box">
+    <div class="pay-head">
+      <h3>Complete Purchase</h3>
+      <button onclick="closePayModal()" style="background:rgba(255,255,255,.12);border:none;color:white;width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center">×</button>
+    </div>
+    <div class="pay-body">
+      <div class="pay-item-info">
+        <div><div class="pay-item-title" id="payItemTitle"></div><div style="font-size:12px;color:var(--g400);margin-top:2px" id="payItemClass"></div></div>
+        <div class="pay-item-price" id="payItemPrice"></div>
+      </div>
+      <div class="fg"><label>Full Name</label><input type="text" id="payName" placeholder="Enter your full name"/></div>
+      <div class="fg"><label>Email Address</label><input type="email" id="payEmail" placeholder="Download link sent here"/></div>
+      <button class="pay-btn-full" id="payBtn" onclick="initiatePayment()">🔒 Pay Securely with Paystack</button>
+      <div class="pay-secure">🛡 Secured by Paystack · We never store card details</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let allMaterials = [], level = 'jss', classFilter = 'all', typeFilter = 'all', currentMat = null;
+
+  const SUBJECT_ICONS = {
+    Mathematics:'📐', English:'📝', 'English Language':'📝', Physics:'⚛️', Chemistry:'🧪', Biology:'🧬',
+    Economics:'📊', Government:'🏛', History:'📜', Geography:'🌍', 'Basic Science':'🔬',
+    'Basic Technology':'🔧', Commerce:'💼', Accounting:'🧮', Literature:'📚',
+    'Agricultural Science':'🌾', 'Fine Art':'🎨', Music:'🎵', default:'📄'
+  };
+  const TYPE_ICONS = { textbook:'📖', notes:'📝', past_questions:'📋', workbook:'✏️' };
+  const JSS_CLASSES = ['JSS 1', 'JSS 2', 'JSS 3'];
+  const SSS_CLASSES = ['SSS 1', 'SSS 2', 'SSS 3'];
+
+  const getIcon = m => SUBJECT_ICONS[m.subject] || SUBJECT_ICONS.default;
+  const fmtPrice = p => p > 0 ? `₦${p.toLocaleString()}` : 'FREE';
+
+  async function loadMaterials() {
+    try {
+      const r = await fetch('/api/materials');
+      allMaterials = await r.json();
+      updateCounts();
+      buildClassNav();
+      applyFilters();
+    } catch {
+      document.getElementById('mainContent').innerHTML = `<div class="empty"><div class="empty-icon">📚</div><h3>Could not load materials</h3><p style="font-size:13px;margin-top:6px">Please refresh or try again later.</p></div>`;
+    }
+  }
+
+  function updateCounts() {
+    document.getElementById('jssCount').textContent = allMaterials.filter(m => m.level === 'jss').length;
+    document.getElementById('sssCount').textContent = allMaterials.filter(m => m.level === 'sss').length;
+  }
+
+  function setLevel(newLevel) {
+    level = newLevel;
+    classFilter = 'all';
+    typeFilter = 'all';
+    document.getElementById('searchInput').value = '';
+    document.querySelectorAll('.fpill').forEach((p, i) => p.classList.toggle('active', i === 0));
+    document.getElementById('jssTab').classList.toggle('active', level === 'jss');
+    document.getElementById('sssTab').classList.toggle('active', level === 'sss');
+    document.getElementById('classNav').className = `class-nav ${level}-mode`;
+    buildClassNav();
+    applyFilters();
+  }
+
+  function buildClassNav() {
+    const classes = level === 'jss' ? JSS_CLASSES : SSS_CLASSES;
+    const inner = document.getElementById('classNavInner');
+    inner.innerHTML = `<button class="class-pill ${classFilter==='all'?'active':''}" onclick="setClass('all',this)">All Classes</button>` +
+      classes.map(c => {
+        const count = allMaterials.filter(m => m.level === level && m.class === c).length;
+        return `<button class="class-pill ${classFilter===c?'active':''}" onclick="setClass('${c}',this)">${c} <span style="opacity:.65;font-size:11px">(${count})</span></button>`;
+      }).join('');
+  }
+
+  function setClass(cls, el) {
+    classFilter = cls;
+    document.querySelectorAll('.class-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    applyFilters();
+  }
+
+  function setType(type, el) {
+    typeFilter = type;
+    document.querySelectorAll('.fpill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const classes = level === 'jss' ? JSS_CLASSES : SSS_CLASSES;
+    let filtered = allMaterials.filter(m => m.level === level);
+    if (classFilter !== 'all') filtered = filtered.filter(m => m.class === classFilter);
+    if (typeFilter !== 'all') filtered = filtered.filter(m => m.type === typeFilter);
+    if (q) filtered = filtered.filter(m => m.title.toLowerCase().includes(q) || m.subject.toLowerCase().includes(q) || m.description.toLowerCase().includes(q) || (m.tags && m.tags.join(' ').toLowerCase().includes(q)));
+
+    document.getElementById('resultsCount').textContent = `${filtered.length} material${filtered.length !== 1 ? 's' : ''}`;
+
+    if (!filtered.length) {
+      document.getElementById('mainContent').innerHTML = `<div class="empty"><div class="empty-icon">🔍</div><h3>No materials found</h3><p style="font-size:13px;margin-top:6px">Try different keywords or clear filters.</p></div>`;
+      return;
+    }
+
+    // Group by class
+    const byClass = classFilter === 'all'
+      ? classes.map(c => ({ cls: c, items: filtered.filter(m => m.class === c) })).filter(g => g.items.length)
+      : [{ cls: classFilter, items: filtered }];
+
+    document.getElementById('mainContent').innerHTML = byClass.map(g => `
+      <div class="class-section">
+        <div class="cs-header">
+          <span class="cs-badge ${level}">${g.cls}</span>
+          <div class="cs-title">${g.cls} Materials</div>
+          <div class="cs-count">${g.items.length} item${g.items.length !== 1 ? 's' : ''}</div>
+        </div>
+        <div class="mat-grid">
+          ${g.items.map((m, i) => `
+            <div class="mat-card fade-in" style="animation-delay:${i*0.04}s" onclick="openModal('${m.id}')">
+              <div class="mc-cover ${level}-cover">
+                ${getIcon(m)}
+                <span class="mc-type-chip chip-${m.type}">${m.type.replace('_',' ')}</span>
+              </div>
+              <div class="mc-body">
+                <div class="mc-class ${level}">${m.class} · ${m.subject}</div>
+                <div class="mc-title">${m.title}</div>
+                <div class="mc-desc">${m.description}</div>
+                <div class="mc-foot">
+                  <div>
+                    <div class="mc-price ${m.price===0?'free':''}">${m.price === 0 ? 'FREE' : `<small>₦</small>${m.price.toLocaleString()}`}</div>
+                    <div class="mc-meta">${m.pages?`📄 ${m.pages} pages`:''} ${m.term?`· ${m.term}`:''}</div>
+                  </div>
+                </div>
+                <button class="mc-btn ${m.price===0?'free-btn':''}" onclick="event.stopPropagation();openModal('${m.id}')">
+                  ${m.price === 0 ? '⬇ Download Free' : `Buy — ₦${m.price.toLocaleString()}`}
+                </button>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>`).join('');
+  }
+
+  function openModal(id) {
+    currentMat = allMaterials.find(m => m.id === id);
+    if (!currentMat) return;
+    const m = currentMat;
+    const lvl = m.level;
+    document.getElementById('mIcon').textContent = getIcon(m);
+    document.getElementById('mIcon').className = `m-icon ${lvl}`;
+    document.getElementById('mTitle').textContent = m.title;
+    document.getElementById('mSub').innerHTML = `
+      <span class="m-chip" style="background:${lvl==='jss'?'var(--jss-l)':'var(--sss-l)'};color:${lvl==='jss'?'var(--jss)':'var(--sss)'}">${m.class}</span>
+      <span>${m.subject}</span>
+      <span class="m-chip chip-${m.type}">${m.type.replace('_',' ')}</span>`;
+    document.getElementById('mDesc').textContent = m.description;
+    document.getElementById('mInfoGrid').innerHTML = [
+      { label:'Type', val: TYPE_ICONS[m.type] + ' ' + (m.type.charAt(0).toUpperCase() + m.type.slice(1)).replace('_',' ') },
+      { label:'Term', val: m.term || 'All Terms' },
+      { label:'Pages', val: m.pages ? m.pages + ' pages' : '—' },
+      { label:'Level', val: m.level === 'jss' ? '📘 Junior Secondary' : '📗 Senior Secondary' }
+    ].map(i => `<div class="m-info-box"><div class="m-info-label">${i.label}</div><div class="m-info-val">${i.val}</div></div>`).join('');
+
+    const isFree = m.price === 0;
+    document.getElementById('mPriceBig').textContent = isFree ? 'FREE' : `₦${m.price.toLocaleString()}`;
+    document.getElementById('mPriceBig').className = `m-price-big${isFree ? ' free' : ''}`;
+    document.getElementById('mBuyBtn').textContent = isFree ? '⬇ Download Free' : 'Buy Now →';
+    document.getElementById('mBuyBtn').className = `m-buy-btn${isFree ? ' free-dl' : ''}`;
+    document.getElementById('mTags').innerHTML = (m.tags || []).map(t => `<span class="m-tag">${t}</span>`).join('');
+    document.getElementById('matModal').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('matModal').classList.remove('active');
+    currentMat = null;
+  }
+  document.getElementById('matModal').addEventListener('click', e => { if (e.target.id === 'matModal') closeModal(); });
+
+  function openViewer(mat) {
+    const url = `/api/materials/${mat.id}/download`;
+    const viewParams = new URLSearchParams({ url, title: mat.title, dl: url });
+    window.open(`/viewer.html?${viewParams}`, '_blank');
+  }
+
+  function handleBuy() {
+    if (!currentMat) return;
+    if (currentMat.price === 0) {
+      openViewer(currentMat);
+      return;
+    }
+    closeModal();
+    document.getElementById('payItemTitle').textContent = currentMat.title;
+    document.getElementById('payItemClass').textContent = `${currentMat.class} · ${currentMat.subject}`;
+    document.getElementById('payItemPrice').textContent = `₦${currentMat.price.toLocaleString()}`;
+    document.getElementById('payModal').classList.add('active');
+  }
+
+  function closePayModal() {
+    document.getElementById('payModal').classList.remove('active');
+    document.getElementById('payName').value = '';
+    document.getElementById('payEmail').value = '';
+    const b = document.getElementById('payBtn');
+    b.disabled = false; b.innerHTML = '🔒 Pay Securely with Paystack';
+  }
+  document.getElementById('payModal').addEventListener('click', e => { if (e.target.id === 'payModal') closePayModal(); });
+
+  async function initiatePayment() {
+    const name = document.getElementById('payName').value.trim();
+    const email = document.getElementById('payEmail').value.trim();
+    if (!name) { alert('Please enter your full name.'); return; }
+    if (!email || !email.includes('@')) { alert('Please enter a valid email.'); return; }
+    if (!currentMat) return;
+    const btn = document.getElementById('payBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="spinner-sm"></span> Initializing…';
+    try {
+      const r = await fetch('/api/payment/initialize', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: currentMat.id, email, name, amount: currentMat.price })
+      });
+      const data = await r.json();
+      if (data.authorizationUrl) window.location.href = data.authorizationUrl;
+      else throw new Error('No payment URL');
+    } catch {
+      alert('Payment failed to initialize. Please try again.');
+      btn.disabled = false; btn.innerHTML = '🔒 Pay Securely with Paystack';
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    // Check if study notes require login
+    try {
+      const s = await fetch('/api/settings').then(r => r.json());
+      if (s.studyNotesRequireLogin && !localStorage.getItem('edutoken')) {
+        document.getElementById('mainContent').innerHTML = `
+          <div style="text-align:center;padding:60px 20px;background:white;border-radius:16px;border:1px solid var(--g200);box-shadow:var(--shadow-md)">
+            <div style="font-size:52px;margin-bottom:16px">🔐</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:26px;color:var(--b9);margin-bottom:10px">Sign In to Access Study Materials</h2>
+            <p style="font-size:15px;color:var(--g600);max-width:400px;margin:0 auto 28px;line-height:1.7">Create a free account to browse and download all JSS & SSS study materials, notes, and past questions.</p>
+            <a href="/auth.html?redirect=/materials.html" style="background:var(--b6);color:white;padding:13px 32px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:700;display:inline-block;transition:all .2s">Sign In / Create Free Account →</a>
+            <p style="font-size:12px;color:var(--g400);margin-top:16px">Already have an account? <a href="/auth.html" style="color:var(--b5)">Sign in here</a></p>
+          </div>`;
+        return;
+      }
+    } catch {}
+    loadMaterials();
+  });
+</script>
+</body>
+</html>

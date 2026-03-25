@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduVault — E-Books & Exam Past Questions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue-900: #0a1628;
+      --blue-800: #0f2044;
+      --blue-700: #1a3a6e;
+      --blue-600: #1d4ed8;
+      --blue-500: #2563eb;
+      --blue-400: #3b82f6;
+      --blue-300: #93c5fd;
+      --blue-100: #dbeafe;
+      --blue-50:  #eff6ff;
+      --white:    #ffffff;
+      --gray-50:  #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-400: #94a3b8;
+      --gray-600: #475569;
+      --gray-800: #1e293b;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(30,41,59,0.10);
+      --shadow-lg: 0 16px 48px rgba(30,41,59,0.14);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--gray-50); color: var(--gray-800); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; background: var(--white);
+      border-bottom: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; color: var(--blue-800); }
+    .logo span { color: var(--blue-500); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { color: var(--gray-600); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--blue-600); }
+    .whatsapp-nav {
+      display: flex; align-items: center; gap: 7px;
+      background: #25D366; color: white; padding: 8px 16px; border-radius: 6px;
+      font-size: 13px; font-weight: 600; text-decoration: none; transition: all .2s;
+    }
+    .whatsapp-nav:hover { background: #20c05a; transform: translateY(-1px); }
+
+    /* TOP BANNER */
+    .banner-top { margin-top: 64px; background: var(--blue-800); }
+    .banner-top-inner { max-width: 1200px; margin: 0 auto; display: block; }
+    .banner-slot-full {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 90px; padding: 16px 32px;
+      text-decoration: none; color: white; transition: opacity .2s;
+    }
+    .banner-slot-full:hover { opacity: .9; }
+    .banner-slot-full img.banner-img {
+      width: 100%; height: 90px; object-fit: cover; display: none;
+    }
+    .banner-slot-full.has-image img.banner-img { display: block; }
+    .banner-slot-full.has-image .banner-text { display: none; }
+    .banner-text { display: flex; flex-direction: column; gap: 4px; }
+    .banner-text .b-tag { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; opacity: .5; }
+    .banner-text .b-title { font-size: 20px; font-weight: 700; font-family: 'Playfair Display', serif; }
+    .banner-text .b-sub { font-size: 13px; opacity: .65; }
+    .banner-cta-pill {
+      background: white; color: var(--blue-700);
+      padding: 10px 24px; border-radius: 6px; font-weight: 700; font-size: 14px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .ad-label-chip {
+      position: absolute; top: 8px; right: 10px;
+      background: rgba(0,0,0,.35); color: rgba(255,255,255,.7);
+      font-size: 9px; padding: 2px 7px; border-radius: 3px; letter-spacing: .08em;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(155deg, var(--blue-900) 0%, var(--blue-700) 55%, #1d5ccc 100%);
+      padding: 56px 48px 64px; position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ''; position: absolute; top: -100px; right: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,.15) 0%, transparent 70%);
+    }
+    .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--blue-300);
+      background: rgba(255,255,255,.08); padding: 5px 14px; border-radius: 100px;
+      border: 1px solid rgba(255,255,255,.12); margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 60px); font-weight: 800; line-height: 1.1;
+      color: white; margin-bottom: 18px;
+    }
+    .hero h1 em { font-style: italic; color: var(--blue-300); }
+    .hero p { font-size: 16px; color: rgba(255,255,255,.7); line-height: 1.8; margin-bottom: 30px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-white { background: white; color: var(--blue-700); padding: 12px 28px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all .2s; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    .btn-ghost { background: rgba(255,255,255,.1); color: white; padding: 12px 28px; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; transition: all .2s; }
+    .btn-ghost:hover { background: rgba(255,255,255,.18); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 36px; }
+    .stat-card { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 14px 18px; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: white; }
+    .stat-label { font-size: 11px; color: rgba(255,255,255,.5); margin-top: 2px; }
+    .hero-visual { display: flex; flex-direction: column; gap: 12px; }
+    .mini-card { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; gap: 14px; opacity: 0; transform: translateX(40px); animation: slideIn .6s ease forwards; }
+    .mini-card:nth-child(1) { animation-delay:.1s; }
+    .mini-card:nth-child(2) { animation-delay:.25s; }
+    .mini-card:nth-child(3) { animation-delay:.4s; }
+    @keyframes slideIn { to { opacity:1; transform:translateX(0); } }
+    .mc-icon { font-size: 28px; }
+    .mc-title { font-size: 13px; font-weight: 600; color: white; }
+    .mc-sub { font-size: 11px; color: rgba(255,255,255,.5); margin-top: 2px; }
+    .mc-price { margin-left: auto; font-weight: 700; color: var(--blue-300); font-size: 14px; }
+
+    /* MID BANNER */
+    .banner-mid { background: white; border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); padding: 20px 48px; }
+    .banner-mid-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ad-card {
+      border-radius: 10px; overflow: hidden; position: relative; display: block;
+      text-decoration: none; min-height: 90px;
+    }
+    .ad-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ad-placeholder {
+      min-height: 90px; width: 100%;
+      display: flex; align-items: center; gap: 14px; padding: 16px 20px;
+      border: 2px dashed var(--gray-200); border-radius: 10px;
+      background: var(--gray-50); transition: all .2s; cursor: pointer;
+    }
+    .ad-placeholder:hover { border-color: var(--blue-300); background: var(--blue-50); }
+    .ap-emoji { font-size: 30px; flex-shrink: 0; }
+    .ap-text h4 { font-size: 14px; font-weight: 600; color: var(--blue-800); }
+    .ap-text p { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+    .ad-chip { position: absolute; top: 6px; right: 8px; background: rgba(0,0,0,.45); color: rgba(255,255,255,.8); font-size: 9px; padding: 2px 6px; border-radius: 3px; letter-spacing: .07em; }
+
+    /* FILTERS */
+    .filters-wrap { padding: 32px 48px 0; max-width: 1296px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .filter-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-400); }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill { padding: 7px 18px; border: 1.5px solid var(--gray-200); border-radius: 100px; font-size: 13px; color: var(--gray-600); cursor: pointer; background: white; font-family: 'Inter', sans-serif; font-weight: 500; transition: all .2s; }
+    .pill:hover { border-color: var(--blue-400); color: var(--blue-600); background: var(--blue-50); }
+    .pill.active { background: var(--blue-600); color: white; border-color: var(--blue-600); font-weight: 600; }
+    .search-wrap { margin-left: auto; position: relative; }
+    .search-input { background: white; border: 1.5px solid var(--gray-200); color: var(--gray-800); padding: 9px 16px 9px 40px; border-radius: 8px; font-size: 14px; width: 260px; outline: none; transition: all .2s; }
+    .search-input::placeholder { color: var(--gray-400); }
+    .search-input:focus { border-color: var(--blue-400); box-shadow: 0 0 0 3px var(--blue-100); }
+    .si { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--gray-400); }
+
+    /* PRODUCTS */
+    .products-section { padding: 28px 48px 80px; max-width: 1296px; margin: 0 auto; }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .sec-title { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--blue-900); font-weight: 700; }
+    .prod-count { font-size: 13px; color: var(--gray-400); }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px,1fr)); gap: 20px; }
+    .product-card { background: white; border: 1.5px solid var(--gray-200); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all .25s; position: relative; box-shadow: var(--shadow-sm); }
+    .product-card:hover { border-color: var(--blue-300); transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .best-badge { position: absolute; top: 12px; left: 12px; background: var(--blue-600); color: white; font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; z-index: 1; }
+    .card-cover { height: 155px; display: flex; align-items: center; justify-content: center; font-size: 52px; position: relative; }
+    .cover-exam { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); }
+    .cover-ebook { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); }
+    .cat-tag { position: absolute; bottom: 9px; right: 9px; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--blue-700); background: rgba(219,234,254,.9); padding: 3px 9px; border-radius: 4px; font-weight: 600; }
+    .card-body { padding: 16px; }
+    .exam-chip { display: inline-flex; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--blue-600); background: var(--blue-50); border: 1px solid var(--blue-100); padding: 3px 9px; border-radius: 4px; margin-bottom: 10px; }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--blue-900); line-height: 1.4; margin-bottom: 7px; font-weight: 600; }
+    .card-desc { font-size: 12.5px; color: var(--gray-600); line-height: 1.65; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; }
+    .card-price { font-size: 20px; font-weight: 700; color: var(--blue-700); }
+    .card-price small { font-size: 13px; }
+    .rating { font-size: 12px; color: var(--gray-400); }
+    .star { color: #f59e0b; }
+    .buy-btn { width: 100%; margin-top: 12px; background: var(--blue-600); color: white; border: none; padding: 11px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; }
+    .buy-btn:hover { background: var(--blue-700); transform: translateY(-1px); }
+
+    /* BOTTOM BANNER */
+    .banner-bottom { background: white; border-top: 1px solid var(--gray-200); padding: 22px 48px; }
+    .banner-bottom-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+    .ad-wide-wrap { display: block; border-radius: 12px; overflow: hidden; position: relative; text-decoration: none; min-height: 120px; }
+    .ad-wide-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ad-wide-default {
+      min-height: 120px; background: linear-gradient(135deg, var(--blue-800) 0%, var(--blue-600) 100%);
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+      padding: 24px 28px; border-radius: 12px; color: white; transition: opacity .2s;
+    }
+    .ad-wide-default:hover { opacity: .92; }
+    .ad-kicker { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; opacity: .55; }
+    .ad-wide-default h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin: 6px 0 4px; }
+    .ad-wide-default p { font-size: 13px; opacity: .7; }
+    .ad-wide-default .ad-btn { margin-top: 14px; background: white; color: var(--blue-700); padding: 8px 18px; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-block; }
+    .ad-side-wrap { display: block; border-radius: 12px; overflow: hidden; position: relative; text-decoration: none; min-height: 120px; }
+    .ad-side-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ad-side-default {
+      min-height: 120px; background: var(--blue-50); border: 2px dashed var(--blue-200);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      border-radius: 12px; padding: 20px; text-align: center; transition: all .2s;
+    }
+    .ad-side-default:hover { border-color: var(--blue-400); background: var(--blue-100); }
+    .ad-side-default .se { font-size: 30px; }
+    .ad-side-default h4 { font-size: 13px; font-weight: 700; color: var(--blue-800); }
+    .ad-side-default p { font-size: 11px; color: var(--gray-400); }
+
+    /* HOW IT WORKS */
+    .how-section { background: white; border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); padding: 56px 48px; }
+    .how-inner { max-width: 960px; margin: 0 auto; }
+    .how-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 28px; color: var(--blue-900); margin-bottom: 40px; }
+    .how-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 28px; }
+    .how-item { text-align: center; }
+    .how-num { width: 48px; height: 48px; border-radius: 50%; background: var(--blue-100); color: var(--blue-700); font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+    .how-item h4 { font-size: 15px; font-weight: 600; color: var(--blue-900); margin-bottom: 6px; }
+    .how-item p { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+
+    /* MODAL */
+    .modal-overlay { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(15,23,42,.65); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.active { display: flex; }
+    .modal { background: white; border-radius: 16px; box-shadow: var(--shadow-lg); max-width: 500px; width: 100%; max-height: 92vh; overflow-y: auto; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px; border-bottom: 1px solid var(--gray-200); }
+    .modal-header h2 { font-size: 18px; font-weight: 700; color: var(--blue-900); }
+    .close-btn { background: var(--gray-100); border: none; color: var(--gray-600); width: 32px; height: 32px; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+    .close-btn:hover { background: var(--gray-200); }
+    .modal-body { padding: 22px; }
+    .modal-prod-info { display: flex; gap: 14px; margin-bottom: 22px; padding: 14px; background: var(--blue-50); border-radius: 10px; border: 1px solid var(--blue-100); }
+    .modal-icon { font-size: 42px; flex-shrink: 0; }
+    .modal-prod-info h3 { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--blue-900); margin-bottom: 5px; }
+    .modal-prod-info p { font-size: 12.5px; color: var(--gray-600); line-height: 1.6; }
+    .modal-price { font-size: 24px; font-weight: 700; color: var(--blue-700); margin-top: 8px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--gray-600); margin-bottom: 6px; }
+    .form-group input { width: 100%; background: white; border: 1.5px solid var(--gray-200); color: var(--gray-800); padding: 11px 14px; border-radius: 8px; font-size: 15px; outline: none; transition: all .2s; }
+    .form-group input:focus { border-color: var(--blue-500); box-shadow: 0 0 0 3px var(--blue-100); }
+    .pay-btn { width: 100%; background: var(--blue-600); color: white; border: none; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all .2s; margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .pay-btn:hover { background: var(--blue-700); }
+    .pay-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .secure-note { text-align: center; font-size: 12px; color: var(--gray-400); margin-top: 12px; }
+
+    /* WHATSAPP FLOAT */
+    .wa-float {
+      position: fixed; bottom: 28px; left: 28px; z-index: 999;
+      width: 56px; height: 56px; border-radius: 50%; background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.45); text-decoration: none;
+      transition: all .3s; animation: pulse-wa 2.5s infinite;
+    }
+    .wa-float:hover { transform: scale(1.12); }
+    @keyframes pulse-wa { 0%,100% { box-shadow:0 4px 20px rgba(37,211,102,.45); } 50% { box-shadow:0 4px 28px rgba(37,211,102,.7), 0 0 0 8px rgba(37,211,102,.1); } }
+    .wa-tooltip {
+      position: absolute; right: 66px; top: 50%; transform: translateY(-50%);
+      background: #1e293b; color: white; font-size: 12px; font-weight: 500;
+      padding: 6px 12px; border-radius: 6px; white-space: nowrap;
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .wa-tooltip::after { content:''; position: absolute; right: -5px; top: 50%; transform: translateY(-50%); border: 5px solid transparent; border-left-color: #1e293b; border-right: none; }
+    .wa-float:hover .wa-tooltip { opacity: 1; }
+
+    /* TOAST */
+    .toast { position: fixed; bottom: 28px; right: 28px; z-index: 998; background: var(--gray-800); color: white; border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; gap: 10px; transform: translateY(120px); opacity: 0; transition: all .4s cubic-bezier(.34,1.56,.64,1); max-width: 320px; box-shadow: var(--shadow-lg); }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast-text { font-size: 13px; }
+
+    /* FOOTER */
+    footer { background: var(--blue-900); padding: 32px 48px; }
+    .footer-top { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: white; font-weight: 800; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,.5); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: white; }
+    .footer-powered { font-size: 12px; color: rgba(255,255,255,.4); display: flex; align-items: center; gap: 5px; }
+    .footer-powered a { color: var(--blue-300); text-decoration: none; font-weight: 700; letter-spacing: .02em; }
+    .footer-powered a:hover { color: white; }
+    .footer-bottom { max-width: 1200px; margin: 20px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.08); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,.3); }
+    .footer-bottom a { color: rgba(255,255,255,.3); text-decoration: none; }
+
+    /* UTILS */
+    .loading { text-align: center; padding: 60px; color: var(--gray-400); font-size: 14px; }
+    .spinner { display: inline-block; width: 22px; height: 22px; border: 2px solid var(--gray-200); border-top-color: var(--blue-500); border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; margin-right: 8px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .fade-in { opacity: 0; transform: translateY(14px); animation: fadeUp .5s ease forwards; }
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+    .fade-in:nth-child(1){animation-delay:.04s} .fade-in:nth-child(2){animation-delay:.09s} .fade-in:nth-child(3){animation-delay:.14s}
+    .fade-in:nth-child(4){animation-delay:.19s} .fade-in:nth-child(5){animation-delay:.24s} .fade-in:nth-child(6){animation-delay:.29s}
+    .fade-in:nth-child(7){animation-delay:.34s} .fade-in:nth-child(8){animation-delay:.39s}
+
+    /* ══════════════════════════════════════════
+       MEGA MENU
+    ══════════════════════════════════════════ */
+    .menu-overlay { display:none;position:fixed;inset:0;z-index:199;background:rgba(15,23,42,.5);backdrop-filter:blur(4px) }
+    .menu-overlay.open { display:block }
+    .mega-menu {
+      position:fixed;top:0;left:-320px;bottom:0;z-index:200;
+      width:300px;background:var(--white);
+      box-shadow:8px 0 32px rgba(0,0,0,.12);
+      display:flex;flex-direction:column;
+      transition:left .3s cubic-bezier(.4,0,.2,1);
+      overflow-y:auto;
+    }
+    .mega-menu.open { left:0 }
+    .menu-head {
+      background:linear-gradient(135deg,var(--blue-900) 0%,var(--blue-700) 100%);
+      padding:24px 20px;
+    }
+    .menu-logo { font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:white }
+    .menu-logo span { color:var(--blue-300) }
+    .menu-tagline { font-size:12px;color:rgba(255,255,255,.55);margin-top:4px }
+    .menu-close {
+      position:absolute;top:14px;right:14px;
+      background:rgba(255,255,255,.12);border:none;color:white;
+      width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;transition:all .2s;
+    }
+    .menu-close:hover { background:rgba(255,255,255,.22) }
+    .menu-user-card {
+      padding:16px 20px;background:var(--blue-50);
+      border-bottom:1px solid var(--gray-200);display:flex;align-items:center;gap:12px;
+    }
+    .muc-avatar {
+      width:42px;height:42px;border-radius:50%;background:var(--blue-600);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:16px;flex-shrink:0;
+    }
+    .muc-name { font-size:14px;font-weight:600;color:var(--blue-900) }
+    .muc-email { font-size:12px;color:var(--gray-400);margin-top:1px }
+    .muc-login-btn {
+      width:100%;background:var(--blue-600);color:white;border:none;
+      padding:10px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;
+      transition:all .2s;font-family:'Inter',sans-serif;text-align:center;text-decoration:none;display:block;
+    }
+    .muc-login-btn:hover { background:var(--blue-700) }
+    .menu-section { padding:16px 20px;border-bottom:1px solid var(--gray-100) }
+    .ms-label { font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-400);margin-bottom:10px }
+    .menu-item {
+      display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;
+      text-decoration:none;color:var(--gray-800);font-size:14px;font-weight:500;
+      transition:all .2s;margin-bottom:2px;
+    }
+    .menu-item:hover { background:var(--blue-50);color:var(--blue-700) }
+    .menu-item.active-item { background:var(--blue-50);color:var(--blue-700);font-weight:600 }
+    .mi-icon { width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0 }
+    .mi-text { flex:1 }
+    .mi-badge { font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;letter-spacing:.05em }
+    .menu-hamburger {
+      background:none;border:none;cursor:pointer;padding:6px;
+      display:flex;flex-direction:column;gap:5px;transition:all .2s;
+    }
+    .mhb { width:22px;height:2px;background:var(--gray-800);border-radius:2px;transition:all .3s }
+    .menu-footer { padding:20px;margin-top:auto;border-top:1px solid var(--gray-100) }
+    .mf-powered { font-size:11px;color:var(--gray-400);text-align:center }
+    .mf-powered a { color:var(--blue-500);font-weight:700;text-decoration:none }
+
+    /* AUTH NAV BUTTON */
+    .nav-auth-btn {
+      display:flex;align-items:center;gap:6px;
+      background:var(--blue-600);color:white;
+      padding:8px 16px;border-radius:8px;
+      font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;
+    }
+    .nav-auth-btn:hover { background:var(--blue-700) }
+    .nav-user-pill {
+      display:flex;align-items:center;gap:8px;
+      background:var(--blue-50);border:1.5px solid var(--blue-200);
+      padding:6px 14px;border-radius:100px;cursor:pointer;
+      font-size:13px;color:var(--blue-700);font-weight:600;transition:all .2s;
+    }
+    .nav-user-pill:hover { background:var(--blue-100) }
+    .nav-avatar { width:28px;height:28px;border-radius:50%;background:var(--blue-600);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0 }
+
+    /* LEFT-EDGE AI FLOAT BUTTON */
+    /* SCROLL UP/DOWN BUTTONS */
+    .scroll-btn {
+      position: fixed; right: 20px; z-index: 148;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--blue-700); color: white;
+      border: none; cursor: pointer; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(29,78,216,.4);
+      transition: all .25s; opacity: 0; pointer-events: none;
+    }
+    .scroll-btn.visible { opacity: 1; pointer-events: all; }
+    .scroll-btn:hover { background: var(--blue-900); transform: scale(1.1); }
+    #scrollUpBtn { bottom: 88px; }
+    #scrollDownBtn { bottom: 40px; }
+    /* AI EDGE BUTTON — fixed on left edge, tab always visible, full button on hover */
+    .ai-edge-btn {
+      position: fixed;
+      left: -110px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      transition: left .3s cubic-bezier(.4,0,.2,1);
+    }
+    .ai-edge-btn:hover { left: 0; }
+    .ai-edge-inner {
+      background: linear-gradient(180deg,#7c3aed 0%,#4f46e5 100%);
+      color: white; writing-mode: vertical-lr; text-orientation: mixed;
+      transform: rotate(180deg);
+      padding: 18px 10px; border-radius: 0 10px 10px 0;
+      font-size: 12px; font-weight: 700; letter-spacing: .08em;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      box-shadow: 3px 0 16px rgba(124,58,237,.35);
+      transition: all .3s; border: none; font-family: 'Inter', sans-serif;
+      width: 110px;
+    }
+    .ai-edge-btn:hover .ai-edge-inner { background: linear-gradient(180deg,#6d28d9 0%,#4338ca 100%); box-shadow: 4px 0 24px rgba(124,58,237,.6); }
+    .ai-edge-tab {
+      position: absolute; right: -24px; top: 50%; transform: translateY(-50%);
+      width: 24px; height: 60px;
+      background: linear-gradient(180deg,#7c3aed 0%,#4f46e5 100%);
+      border-radius: 0 10px 10px 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; box-shadow: 3px 0 10px rgba(124,58,237,.35); transition: all .3s;
+    }
+    .ai-edge-btn:hover .ai-edge-tab { opacity: 0; }
+    .ai-edge-icon { font-size: 20px; transform: rotate(180deg); display: block; writing-mode: horizontal-tb }
+    .ai-edge-pulse { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: aiEdgePulse 2s infinite; transform: rotate(180deg); display: block; writing-mode: horizontal-tb; flex-shrink: 0 }
+    @keyframes aiEdgePulse { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,.4)} 50%{opacity:.7;box-shadow:0 0 0 6px rgba(34,197,94,0)} }
+
+    /* ══════════════════════════════════════════
+       FEATURES NAV BAR
+    ══════════════════════════════════════════ */
+    .features-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 48px;
+      position: sticky; top: 64px; z-index: 90;
+      overflow-x: auto; white-space: nowrap;
+    }
+    .features-nav-inner {
+      display: flex; align-items: center; gap: 0;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .fnav-item {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 14px 22px; border-bottom: 3px solid transparent;
+      font-size: 13px; font-weight: 600; color: var(--gray-400);
+      cursor: pointer; text-decoration: none; transition: all .2s;
+      white-space: nowrap;
+    }
+    .fnav-item:hover { color: var(--blue-600); border-bottom-color: var(--blue-200); }
+    .fnav-item.active { color: var(--blue-600); border-bottom-color: var(--blue-600); }
+
+    /* ══════════════════════════════════════════
+       CBT PRACTICE SECTION
+    ══════════════════════════════════════════ */
+    .cbt-section {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 64px 48px;
+    }
+    .feat-inner { max-width: 1200px; margin: 0 auto; }
+    .feat-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .feat-grid-2.reverse { direction: rtl; }
+    .feat-grid-2.reverse > * { direction: ltr; }
+    .feat-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 100px; margin-bottom: 14px;
+    }
+    .feat-title { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 800; color: var(--blue-900); line-height: 1.15; margin-bottom: 14px; }
+    .feat-desc { font-size: 15px; color: var(--gray-600); line-height: 1.8; margin-bottom: 28px; }
+    .feat-stats { display: flex; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
+    .fs-item { text-align: center; }
+    .fs-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--blue-700); }
+    .fs-label { font-size: 11px; color: var(--gray-400); text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+    .feat-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue-600); color: white;
+      padding: 13px 28px; border-radius: 8px; text-decoration: none;
+      font-size: 14px; font-weight: 600; transition: all .2s; border: none; cursor: pointer;
+    }
+    .feat-btn:hover { background: var(--blue-700); transform: translateY(-1px); }
+    .feat-btn.outline { background: transparent; color: var(--blue-600); border: 1.5px solid var(--blue-200); }
+    .feat-btn.outline:hover { background: var(--blue-50); }
+
+    .cbt-subjects { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .subj-chip {
+      background: var(--blue-50); border: 1px solid var(--blue-100);
+      color: var(--blue-700); font-size: 12px; font-weight: 600;
+      padding: 5px 12px; border-radius: 100px;
+    }
+
+    /* CBT mockup visual */
+    .cbt-mockup {
+      background: var(--blue-900); border-radius: 16px; padding: 24px;
+      box-shadow: 0 24px 60px rgba(10,22,40,.25);
+    }
+    .mock-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .mock-title { color: var(--blue-300); font-size: 13px; font-weight: 700; }
+    .mock-timer { background: rgba(255,255,255,.08); color: white; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 6px; }
+    .mock-q { color: white; font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+    .mock-opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .mock-opt {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 8px; padding: 10px 14px; color: rgba(255,255,255,.8);
+      font-size: 13px; cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 10px;
+    }
+    .mock-opt.selected { background: var(--blue-600); border-color: var(--blue-500); color: white; }
+    .mock-opt .opt-key { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.3); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+    .mock-opt.selected .opt-key { background: white; color: var(--blue-600); border-color: white; }
+    .mock-progress { background: rgba(255,255,255,.1); border-radius: 100px; height: 5px; }
+    .mock-progress-bar { background: var(--blue-400); height: 5px; border-radius: 100px; width: 35%; transition: width .3s; }
+    .mock-meta { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: rgba(255,255,255,.4); }
+
+    /* ══════════════════════════════════════════
+       VIDEO LESSONS SECTION
+    ══════════════════════════════════════════ */
+    .videos-section {
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 64px 48px;
+    }
+    .videos-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; flex-wrap: wrap; gap: 16px; }
+    .video-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+    .video-card {
+      background: white; border: 1.5px solid var(--gray-200); border-radius: 12px; overflow: hidden;
+      transition: all .25s; cursor: pointer;
+    }
+    .video-card:hover { border-color: var(--blue-300); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .vc-thumb {
+      height: 130px; background: linear-gradient(135deg, var(--blue-800) 0%, var(--blue-600) 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; font-size: 48px;
+    }
+    .play-badge {
+      position: absolute; bottom: 10px; right: 10px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: white; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+    .play-badge::after { content: '▶'; font-size: 12px; color: var(--blue-600); margin-left: 2px; }
+    .vc-body { padding: 14px; }
+    .vc-title { font-size: 14px; font-weight: 600; color: var(--blue-900); margin-bottom: 6px; line-height: 1.4; }
+    .vc-meta { display: flex; align-items: center; justify-content: space-between; }
+    .vc-teacher { font-size: 12px; color: var(--gray-400); }
+    .vc-count { font-size: 11px; font-weight: 600; color: var(--blue-600); background: var(--blue-50); border: 1px solid var(--blue-100); padding: 2px 8px; border-radius: 100px; }
+
+    /* ══════════════════════════════════════════
+       STUDY NOTES SECTION
+    ══════════════════════════════════════════ */
+    .notes-section {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 64px 48px;
+    }
+    .notes-feat-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+    .nf-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--blue-50); border: 1px solid var(--blue-100);
+      border-radius: 10px; padding: 14px;
+    }
+    .nf-icon { font-size: 22px; flex-shrink: 0; }
+    .nf-text { font-size: 13px; font-weight: 500; color: var(--blue-800); line-height: 1.4; }
+
+    /* Notes mockup */
+    .notes-mockup {
+      background: white; border: 1.5px solid var(--gray-200); border-radius: 12px;
+      overflow: hidden; box-shadow: var(--shadow-md);
+    }
+    .nm-header { background: var(--blue-700); padding: 14px 18px; display: flex; align-items: center; gap: 10px; }
+    .nm-dots { display: flex; gap: 5px; }
+    .nm-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .nm-title { color: white; font-size: 13px; font-weight: 600; margin-left: 4px; }
+    .nm-body { padding: 18px; }
+    .nm-h1 { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--blue-900); font-weight: 700; margin-bottom: 10px; }
+    .nm-p { font-size: 12px; color: var(--gray-600); line-height: 1.7; margin-bottom: 10px; }
+    .nm-highlight { background: var(--blue-50); border-left: 3px solid var(--blue-500); padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 12px; color: var(--blue-800); font-weight: 500; margin-bottom: 10px; }
+    .nm-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+    .nm-tag { background: var(--blue-100); color: var(--blue-700); font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 100px; letter-spacing: .04em; }
+
+    /* ══════════════════════════════════════════
+       AI STUDY HELPER SECTION
+    ══════════════════════════════════════════ */
+    .ai-section {
+      background: linear-gradient(155deg, var(--blue-900) 0%, var(--blue-800) 50%, #1e3a7e 100%);
+      padding: 64px 48px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .ai-section .feat-title { color: white; }
+    .ai-section .feat-desc { color: rgba(255,255,255,.7); }
+    .ai-caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+    .ai-cap {
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px; padding: 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .ai-cap-icon { font-size: 20px; flex-shrink: 0; }
+    .ai-cap-text { font-size: 13px; color: rgba(255,255,255,.8); font-weight: 500; line-height: 1.4; }
+
+    /* AI chat mockup */
+    .ai-mockup {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px; overflow: hidden;
+    }
+    .aim-header { background: rgba(255,255,255,.08); padding: 14px 18px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .aim-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--blue-600); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .aim-name { color: white; font-size: 14px; font-weight: 600; }
+    .aim-status { font-size: 11px; color: rgba(255,255,255,.45); }
+    .aim-online { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; margin-left: auto; flex-shrink: 0; }
+    .aim-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .aim-msg { max-width: 85%; }
+    .aim-msg.user { align-self: flex-end; }
+    .aim-bubble {
+      padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.6;
+    }
+    .aim-msg.bot .aim-bubble { background: rgba(255,255,255,.1); color: rgba(255,255,255,.9); border-radius: 4px 14px 14px 14px; }
+    .aim-msg.user .aim-bubble { background: var(--blue-600); color: white; border-radius: 14px 14px 4px 14px; }
+    .aim-input-row { margin: 8px 16px 16px; display: flex; gap: 8px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 10px 14px; align-items: center; }
+    .aim-input-placeholder { flex: 1; font-size: 13px; color: rgba(255,255,255,.35); }
+    .aim-send { background: var(--blue-600); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    /* ══════════════════════════════════════════
+       PREMIUM PLAN SECTION
+    ══════════════════════════════════════════ */
+    .premium-section {
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 64px 48px;
+    }
+    .premium-header { text-align: center; margin-bottom: 44px; }
+    .premium-header .feat-title { font-size: 38px; }
+    .premium-header .feat-desc { max-width: 560px; margin: 0 auto 0; }
+    .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 860px; margin: 0 auto 48px; }
+    .plan-card {
+      background: white; border: 2px solid var(--gray-200); border-radius: 16px;
+      padding: 28px 24px; text-align: center; position: relative; transition: all .25s;
+    }
+    .plan-card:hover { border-color: var(--blue-300); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .plan-card.popular { border-color: var(--blue-600); transform: scale(1.04); box-shadow: var(--shadow-lg); }
+    .popular-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--blue-600); color: white; font-size: 11px; font-weight: 700; padding: 4px 16px; border-radius: 100px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+    .plan-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--gray-400); margin-bottom: 6px; }
+    .plan-duration { font-size: 13px; color: var(--blue-600); font-weight: 600; margin-bottom: 16px; }
+    .plan-price { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 800; color: var(--blue-900); line-height: 1; }
+    .plan-price small { font-size: 16px; font-family: 'Inter', sans-serif; color: var(--gray-400); }
+    .plan-btn {
+      display: block; margin-top: 20px; padding: 11px;
+      background: var(--blue-50); color: var(--blue-700); border: 1.5px solid var(--blue-200);
+      border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none;
+      transition: all .2s;
+    }
+    .plan-card.popular .plan-btn { background: var(--blue-600); color: white; border-color: var(--blue-600); }
+    .plan-btn:hover { transform: translateY(-1px); }
+    .plan-card.popular .plan-btn:hover { background: var(--blue-700); }
+
+    .premium-features { max-width: 860px; margin: 0 auto; }
+    .premium-features h3 { text-align: center; font-size: 18px; font-weight: 700; color: var(--blue-900); margin-bottom: 20px; }
+    .pf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .pf-item { display: flex; align-items: center; gap: 10px; background: white; border: 1px solid var(--gray-200); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: var(--gray-700); font-weight: 500; }
+    .pf-check { width: 20px; height: 20px; border-radius: 50%; background: var(--blue-100); color: var(--blue-600); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+    .guarantee { text-align: center; margin-top: 28px; font-size: 13px; color: var(--gray-400); display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+    /* SECTION HIDDEN */
+    .feat-section-hidden { display: none !important; }
+
+    @media (max-width:900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .how-grid { grid-template-columns: repeat(2,1fr); }
+      .banner-mid-grid, .banner-bottom-grid { grid-template-columns: 1fr; }
+      .feat-grid-2 { grid-template-columns: 1fr; gap: 32px; }
+      .feat-grid-2.reverse { direction: ltr; }
+      .plans-grid { grid-template-columns: 1fr; max-width: 360px; }
+      .plan-card.popular { transform: none; }
+      .pf-grid { grid-template-columns: 1fr; }
+      .ai-caps { grid-template-columns: repeat(2,1fr); }
+      .notes-feat-list { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width:640px) {
+      nav { padding: 0 16px; }
+      .nav-links { display: none; }
+      .features-nav { padding: 0 16px; }
+      .hero,.filters-wrap,.products-section,.how-section,.banner-mid,.banner-bottom,.appstore-section,.cbt-section,.videos-section,.notes-section,.ai-section,.premium-section,footer { padding-left: 16px; padding-right: 16px; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .search-wrap { width: 100%; margin-left: 0; }
+      .search-input { width: 100%; }
+      .filters-wrap { flex-direction: column; align-items: flex-start; }
+      .appstore-section h2 { font-size: 26px; }
+      .app-badges { flex-direction: column; align-items: center; }
+      .store-badge { width: 100%; max-width: 280px; justify-content: center; }
+      .ai-caps { grid-template-columns: 1fr; }
+      .notes-feat-list { grid-template-columns: 1fr; }
+      .feat-stats { gap: 16px; }
+    }
+
+    /* LIVE NOTICE TICKER */
+    #liveTicker {
+      background: var(--blue-600);
+      overflow: hidden; position: relative;
+      display: flex; align-items: center;
+      height: 42px; border-bottom: 1px solid rgba(255,255,255,.15);
+      transition: height .4s ease, opacity .3s ease;
+    }
+    #liveTicker.hidden { height: 0; opacity: 0; pointer-events: none; }
+    .ticker-label {
+      flex-shrink: 0; background: var(--blue-900); color: white;
+      font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+      padding: 0 16px; height: 100%; display: flex; align-items: center; gap: 7px;
+      border-right: 1px solid rgba(255,255,255,.15); white-space: nowrap; z-index: 1;
+    }
+    .ticker-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; animation: blink 1.2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .ticker-track-wrap { flex: 1; overflow: hidden; position: relative; height: 100%; }
+    .ticker-track {
+      display: flex; align-items: center; height: 100%;
+      white-space: nowrap; will-change: transform;
+      animation: tickerScroll linear infinite;
+    }
+    @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-item {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 0 40px; color: white; font-size: 13px; font-weight: 500;
+    }
+    .ticker-sep { color: rgba(255,255,255,.35); font-size: 18px; }
+    .ticker-close {
+      flex-shrink: 0; background: none; border: none; color: rgba(255,255,255,.55);
+      font-size: 20px; cursor: pointer; padding: 0 14px; height: 100%;
+      display: flex; align-items: center; transition: color .2s;
+    }
+    .ticker-close:hover { color: white; }
+
+    /* APP STORE SECTION */
+    .appstore-section {
+      background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-800) 100%);
+      padding: 56px 48px; text-align: center;
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+    .appstore-inner { max-width: 700px; margin: 0 auto; }
+    .app-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--blue-300); background: rgba(255,255,255,.07); padding: 5px 14px; border-radius: 100px; border: 1px solid rgba(255,255,255,.12); margin-bottom: 16px; }
+    .appstore-section h2 { font-family: 'Playfair Display', serif; font-size: 32px; color: white; font-weight: 800; margin-bottom: 10px; }
+    .appstore-section h2 em { font-style: italic; color: var(--blue-300); }
+    .appstore-section p { color: rgba(255,255,255,.65); font-size: 15px; line-height: 1.7; margin-bottom: 32px; }
+    .app-badges { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .store-badge {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.18);
+      border-radius: 12px; padding: 14px 24px; text-decoration: none; color: white;
+      transition: all .25s; min-width: 180px;
+    }
+    .store-badge:hover { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.4); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,.25); }
+    .store-badge svg { flex-shrink: 0; }
+    .badge-text { text-align: left; }
+    .badge-text .bt-top { font-size: 10px; opacity: .65; letter-spacing: .04em; }
+    .badge-text .bt-main { font-size: 18px; font-weight: 700; line-height: 1.1; }
+    .app-note { margin-top: 20px; font-size: 12px; color: rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .soon-pill { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); color: rgba(255,255,255,.6); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; }
+
+    @media (max-width:900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .how-grid { grid-template-columns: repeat(2,1fr); }
+      .banner-mid-grid, .banner-bottom-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width:640px) {
+      nav { padding: 0 16px; }
+      .nav-links { display: none; }
+      .hero,.filters-wrap,.products-section,.how-section,.banner-mid,.banner-bottom,.appstore-section,footer { padding-left: 16px; padding-right: 16px; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .search-wrap { width: 100%; margin-left: 0; }
+      .search-input { width: 100%; }
+      .filters-wrap { flex-direction: column; align-items: flex-start; }
+      .appstore-section h2 { font-size: 26px; }
+      .app-badges { flex-direction: column; align-items: center; }
+      .store-badge { width: 100%; max-width: 280px; justify-content: center; }
+    }
+  </style>
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+
+<!-- ═══ MEGA MENU OVERLAY ═══ -->
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+
+<!-- ═══ MEGA MENU DRAWER ═══ -->
+<div class="mega-menu" id="megaMenu">
+  <div class="menu-head" style="position:relative">
+    <img src="/images/logo-nav.png" alt="EduVault" style="height:36px;width:auto;display:block"/>
+    <div class="menu-tagline">Nigeria's #1 Academic Store</div>
+    <button class="menu-close" onclick="closeMenu()">×</button>
+  </div>
+
+  <!-- User state -->
+  <div class="menu-user-card" id="menuUserCard">
+    <div style="width:100%" id="menuUserInner">
+      <a class="muc-login-btn" href="/auth.html">Sign In / Create Account →</a>
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <div class="ms-label">Study Tools</div>
+    <a class="menu-item" href="/secondary.html"><div class="mi-icon" style="background:#ccfbf1">📚</div><div class="mi-text">JSS & SSS Materials</div><span class="mi-badge" style="background:#ccfbf1;color:#0f766e">20 Items</span></a>
+    <a class="menu-item" href="/common-entrance.html"><div class="mi-icon" style="background:#fdf2f8">🏆</div><div class="mi-text">Common Entrance Exams</div><span class="mi-badge" style="background:#fdf2f8;color:#db2777">Schools</span></a>
+    <a class="menu-item" href="/materials.html"><div class="mi-icon" style="background:#ecfdf5">📚</div><div class="mi-text">JSS & SSS Materials</div><span class="mi-badge" style="background:#ecfdf5;color:#059669">NEW</span></a>
+    <a class="menu-item" href="/common-entrance.html"><div class="mi-icon" style="background:#fef9c3">🎓</div><div class="mi-text">Common Entrance Exams</div><span class="mi-badge" style="background:#fef9c3;color:#ca8a04">HOT</span></a>
+    <a class="menu-item" href="/shop.html"><div class="mi-icon" style="background:#fff7ed">🛒</div><div class="mi-text">Marketplace</div><span class="mi-badge" style="background:#fff7ed;color:#ea580c">New</span></a>
+    <a class="menu-item" href="/jobs.html"><div class="mi-icon" style="background:#fff7ed">💼</div><div class="mi-text">Job Vacancies</div><span class="mi-badge" style="background:#fff7ed;color:#ea580c">HIRING</span></a>
+    <a class="menu-item" href="/cbt.html"><div class="mi-icon" style="background:#eff6ff">🖥</div><div class="mi-text">CBT Practice</div><span class="mi-badge" style="background:#dcfce7;color:#16a34a">FREE</span></a>
+    <a class="menu-item" href="/ai-helper.html"><div class="mi-icon" style="background:#ede9fe">🤖</div><div class="mi-text">AI Study Helper</div><span class="mi-badge" style="background:#ede9fe;color:#7c3aed">AI</span></a>
+    <a class="menu-item" href="/schools.html"><div class="mi-icon" style="background:#fef3c7">🏫</div><div class="mi-text">School Past Questions</div><span class="mi-badge" style="background:#fef3c7;color:#d97706">NEW</span></a>
+    <a class="menu-item" href="/premium.html"><div class="mi-icon" style="background:#fef3c7">👑</div><div class="mi-text">Premium Plan</div><span class="mi-badge" style="background:#fef3c7;color:#d97706">BEST VALUE</span></a>
+  </div>
+
+  <div class="menu-section">
+    <div class="ms-label">Browse Store</div>
+    <a class="menu-item" href="#products" onclick="closeMenu()"><div class="mi-icon" style="background:#eff6ff">📝</div><div class="mi-text">Past Questions</div></a>
+    <a class="menu-item" href="#products" onclick="closeMenu()"><div class="mi-icon" style="background:#eff6ff">📚</div><div class="mi-text">E-Books</div></a>
+    <a class="menu-item" href="#how-it-works" onclick="closeMenu()"><div class="mi-icon" style="background:#f0fdf4">ℹ️</div><div class="mi-text">How it Works</div></a>
+    <a class="menu-item" href="#get-app" onclick="closeMenu()"><div class="mi-icon" style="background:#f0f9ff">📱</div><div class="mi-text">Get the App</div></a>
+  </div>
+
+  <div class="menu-section">
+    <div class="ms-label">Exams</div>
+    <a class="menu-item" href="#" onclick="closeMenu();setFilter('waec',document.querySelector('[onclick*=waec]'));return false"><div class="mi-icon" style="background:#eff6ff">📋</div><div class="mi-text">WAEC Past Questions</div></a>
+    <a class="menu-item" href="#" onclick="closeMenu();setFilter('jamb',document.querySelector('[onclick*=jamb]'));return false"><div class="mi-icon" style="background:#eff6ff">🎯</div><div class="mi-text">JAMB Past Questions</div></a>
+    <a class="menu-item" href="#" onclick="closeMenu();setFilter('neco',document.querySelector('[onclick*=neco]'));return false"><div class="mi-icon" style="background:#eff6ff">📄</div><div class="mi-text">NECO Past Questions</div></a>
+  </div>
+
+  <div class="menu-section">
+    <div class="ms-label">My Account</div>
+    <a class="menu-item" href="/account.html" id="menuAccountLink" style="display:none"><div class="mi-icon" style="background:#eff6ff">👤</div><div class="mi-text">My Account & Study Library</div></a>
+    <a class="menu-item prem" href="/premium.html" style="background:linear-gradient(135deg,#fef3c7,#fff7ed);border:1px solid #fde68a;color:#d97706"><div class="mi-icon" style="background:rgba(255,255,255,.5)">👑</div><div class="mi-text">Premium Plan</div><span class="mi-badge" style="background:rgba(255,255,255,.3)">BEST VALUE</span></a>
+    <a class="menu-item" href="/auth.html" id="menuSignInLink"><div class="mi-icon" style="background:#eff6ff">🔑</div><div class="mi-text">Sign In / Create Account</div></a>
+  </div>
+
+  <div class="menu-section">
+    <div class="ms-label">Support</div>
+    <a class="menu-item" href="https://wa.me/2348104037766" target="_blank"><div class="mi-icon" style="background:#f0fdf4">💬</div><div class="mi-text">WhatsApp Support</div></a>
+    <a class="menu-item" href="mailto:support@eduvault.ng"><div class="mi-icon" style="background:#eff6ff">📧</div><div class="mi-text">Email Us</div></a>
+    <a class="menu-item" href="/teacher-auth.html"><div class="mi-icon" style="background:#cffafe">🧑‍🏫</div><div class="mi-text">Teacher Portal</div><span class="mi-badge" style="background:#cffafe;color:#0e7490">Upload Content</span></a>
+    <a class="menu-item" href="/admin.html" id="menuAdminLink" style="display:none"><div class="mi-icon" style="background:#fee2e2">🛡</div><div class="mi-text">Admin Panel</div></a>
+  </div>
+
+  <div class="menu-footer">
+    <div class="mf-powered">Powered by <a href="#">ZAI NOVA LTD</a></div>
+  </div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="menu-hamburger" onclick="openMenu()" aria-label="Open menu">
+      <div class="mhb"></div><div class="mhb"></div><div class="mhb"></div>
+    </button>
+    <div class="logo"><img src="/images/logo-nav.png" alt="EduVault" style="height:42px;width:auto;display:block"/></div>
+  </div>
+  <div class="nav-links">
+    <a href="#products">Browse</a>
+    <a href="/materials.html">📚 JSS & SSS</a>
+    <a href="/common-entrance.html">🏆 Entrance</a>
+    <a href="/cbt.html">🖥 CBT</a>
+    <a href="/jobs.html">💼 Jobs</a>
+    <a href="/ai-helper.html">🤖 AI</a>
+    <a href="/premium.html" id="premiumNavLink">👑 Premium</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div id="navAuthArea">
+      <a class="nav-auth-btn" href="/auth.html">Sign In</a>
+    </div>
+    <a class="whatsapp-nav" href="https://wa.me/2348104037766" target="_blank">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- ═══ LEFT EDGE AI FLOAT ═══ -->
+<button class="ai-edge-btn" id="aiEdgeBtn" onclick="toggleAIPanel()" title="Open AI Study Helper" style="text-decoration:none;background:none;cursor:pointer">
+  <div class="ai-edge-inner">
+    <span class="ai-edge-icon">🤖</span>
+    AI STUDY HELPER
+    <span class="ai-edge-pulse"></span>
+  </div>
+  <div class="ai-edge-tab">🤖</div>
+</button>
+
+<!-- ═══ AI CHAT PANEL ═══ -->
+<div id="aiPanel" style="position:fixed;bottom:0;left:0;top:60px;width:360px;background:white;border-right:1px solid var(--gray-200);box-shadow:8px 0 32px rgba(0,0,0,.15);z-index:149;display:flex;flex-direction:column;transform:translateX(-110%);transition:transform .35s cubic-bezier(.4,0,.2,1)">
+  <div style="background:linear-gradient(135deg,#1e1b4b,#7c3aed);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px">🤖</div>
+      <div><div style="color:white;font-size:14px;font-weight:700">AI Study Helper</div><div style="color:rgba(255,255,255,.6);font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block"></span>Online · 24/7</div></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <a href="/ai-helper.html" target="_blank" style="background:rgba(255,255,255,.15);color:white;border:none;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;text-decoration:none">Full View</a>
+      <button onclick="toggleAIPanel()" style="background:rgba(255,255,255,.15);border:none;color:white;width:28px;height:28px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">×</button>
+    </div>
+  </div>
+  <div id="aiMessages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--gray-50)">
+    <!-- Welcome shown only when panel opens -->
+    <div id="aiWelcome" style="background:linear-gradient(135deg,#1e1b4b,#4f46e5);border-radius:14px;padding:20px;color:white;text-align:center">
+      <div style="font-size:36px;margin-bottom:10px">🤖</div>
+      <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:6px">EduVault AI Helper</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:14px">Ask me anything — past questions, step-by-step solutions, quiz generation, essay help.</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button onclick="aiPanelAsk('Explain photosynthesis step by step')" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:white;padding:8px 12px;border-radius:8px;font-size:12px;cursor:pointer;text-align:left;font-family:Inter,sans-serif">🌿 Explain photosynthesis</button>
+        <button onclick="aiPanelAsk('Give me 5 JAMB Maths past questions with solutions')" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:white;padding:8px 12px;border-radius:8px;font-size:12px;cursor:pointer;text-align:left;font-family:Inter,sans-serif">📐 JAMB Maths questions</button>
+        <button onclick="aiPanelAsk('How do I solve quadratic equations?')" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:white;padding:8px 12px;border-radius:8px;font-size:12px;cursor:pointer;text-align:left;font-family:Inter,sans-serif">🔢 Solve quadratics</button>
+      </div>
+    </div>
+  </div>
+  <div style="padding:10px 14px;border-top:1px solid var(--gray-200);background:white;flex-shrink:0">
+    <div style="display:flex;gap:8px;background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:10px;padding:8px 12px;transition:border-color .2s" id="aiInputWrap">
+      <textarea id="aiPanelInput" rows="1" placeholder="Ask anything…" style="flex:1;border:none;background:none;font-family:Inter,sans-serif;font-size:13px;color:var(--gray-800);resize:none;outline:none;max-height:80px;line-height:1.5"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAIPanelMsg()}"
+        oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,80)+'px'"></textarea>
+      <button onclick="sendAIPanelMsg()" id="aiPanelSend" style="background:#7c3aed;color:white;border:none;width:32px;height:32px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+    <div style="font-size:10px;color:var(--gray-400);text-align:center;margin-top:6px">Powered by Claude AI · Enter to send</div>
+  </div>
+</div>
+
+<!-- ═══ TOP BANNER AD ═══ -->
+<div class="banner-top">
+  <div class="banner-top-inner" style="position:relative;">
+    <a class="banner-slot-full" href="https://your-top-ad-url.com" target="_blank" id="topAdLink">
+      <img class="banner-img" src="" alt="" id="topAdImg" style="display:none;width:100%;height:90px;object-fit:cover;"/>
+      <div class="banner-text" id="topAdText">
+        <span class="b-tag">Advertisement</span>
+        <span class="b-title">📣 Your Ad Here — Reach 5,000+ Students Daily</span>
+        <span class="b-sub">Place your banner · WhatsApp: 08104037766</span>
+      </div>
+      <span class="banner-cta-pill" id="topAdCta">Advertise →</span>
+    </a>
+    <span class="ad-label-chip" style="position:absolute;top:8px;right:10px;">Ad</span>
+  </div>
+</div>
+
+<!-- ═══ LIVE NOTICE TICKER ═══ -->
+<div id="liveTicker">
+  <div class="ticker-label">
+    <span class="ticker-dot"></span>
+    LIVE NOTICE
+  </div>
+  <div class="ticker-track-wrap">
+    <div class="ticker-track" id="tickerTrack">
+      <!-- messages injected by JS -->
+    </div>
+  </div>
+  <button class="ticker-close" onclick="closeTicker()" title="Close notice">×</button>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-grid">
+      <div>
+        <img src="/images/logo-icon.png" alt="EduVault" style="height:80px;width:auto;margin-bottom:16px;display:block"/>
+        <span class="hero-eyebrow">🇳🇬 Nigeria's #1 Academic Store</span>
+        <h1>Ace Every Exam.<br><em>Download Instantly.</em></h1>
+        <p>WAEC, JAMB, NECO past questions with full marking schemes — plus expert e-books, all delivered to your inbox seconds after payment.</p>
+        <div class="hero-cta">
+          <a href="#products" class="btn-white">Browse All Resources →</a>
+          <a href="#how-it-works" class="btn-ghost">How it Works</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card"><div class="stat-num">5,200+</div><div class="stat-label">Happy Students</div></div>
+          <div class="stat-card"><div class="stat-num">15 Yrs</div><div class="stat-label">Past Questions</div></div>
+          <div class="stat-card"><div class="stat-num">Instant</div><div class="stat-label">PDF Delivery</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="mini-card"><span class="mc-icon">🎯</span><div><div class="mc-title">JAMB CBT English 2024</div><div class="mc-sub">389 students purchased</div></div><span class="mc-price">₦1,200</span></div>
+        <div class="mini-card"><span class="mc-icon">📋</span><div><div class="mc-title">WAEC Mathematics Bundle</div><div class="mc-sub">214 students purchased</div></div><span class="mc-price">₦1,500</span></div>
+        <div class="mini-card"><span class="mc-icon">📚</span><div><div class="mc-title">Python for Beginners</div><div class="mc-sub">621 students purchased</div></div><span class="mc-price">₦4,000</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section id="how-it-works" class="how-section">
+  <div class="how-inner">
+    <h2 class="how-title">How It Works</h2>
+    <div class="how-grid">
+      <div class="how-item"><div class="how-num">1</div><h4>Browse & Choose</h4><p>Find past questions or e-books by exam type, subject, or keyword.</p></div>
+      <div class="how-item"><div class="how-num">2</div><h4>Pay Securely</h4><p>Pay with card, bank transfer, or USSD via Paystack — 100% secure.</p></div>
+      <div class="how-item"><div class="how-num">3</div><h4>Check Your Email</h4><p>Your PDF download link arrives in your inbox within seconds.</p></div>
+      <div class="how-item"><div class="how-num">4</div><h4>Score Higher</h4><p>Study smarter with complete solutions and marking schemes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURES NAV ═══ -->
+<nav class="features-nav" id="featuresNav">
+  <div class="features-nav-inner">
+    <a class="fnav-item active" href="#cbt-section" onclick="setFnavActive(this)">🖥 CBT Practice</a>
+    <a class="fnav-item" href="#videos-section" onclick="setFnavActive(this)">🎬 Video Lessons</a>
+    <a class="fnav-item" href="#notes-section" onclick="setFnavActive(this)">📓 Study Notes</a>
+    <a class="fnav-item" href="#ai-section" onclick="setFnavActive(this)">🤖 AI Study Helper</a>
+    <a class="fnav-item" href="#premium-section" onclick="setFnavActive(this)">👑 Premium Plan</a>
+  </div>
+</nav>
+
+<!-- ═══ CBT PRACTICE ═══ -->
+<section class="cbt-section" id="cbt-section">
+  <div class="feat-inner">
+    <div class="feat-grid-2">
+      <div>
+        <span class="feat-eyebrow" id="cbt-badge" style="background:#dcfce7;color:#16a34a;border:1px solid #bbf7d0">🖥 CBT Practice</span>
+        <h2 class="feat-title" id="cbt-title">Simulate Real Exam Conditions</h2>
+        <p class="feat-desc" id="cbt-desc">Practice with timed CBT tests that mirror the exact format of JAMB, WAEC, and NECO. Get instant scores, track progress, and identify your weak areas.</p>
+        <div class="feat-stats" id="cbt-stats">
+          <div class="fs-item"><div class="fs-num">500+</div><div class="fs-label">Practice Tests</div></div>
+          <div class="fs-item"><div class="fs-num">10,000+</div><div class="fs-label">Questions</div></div>
+          <div class="fs-item"><div class="fs-num">89%</div><div class="fs-label">Avg. Pass Rate</div></div>
+        </div>
+        <a class="feat-btn" id="cbt-btn" href="#cbt">Start Practicing Free →</a>
+        <div class="cbt-subjects" id="cbt-subjects">
+          <span class="subj-chip">Mathematics</span>
+          <span class="subj-chip">English Language</span>
+          <span class="subj-chip">Physics</span>
+          <span class="subj-chip">Chemistry</span>
+          <span class="subj-chip">Biology</span>
+          <span class="subj-chip">Economics</span>
+          <span class="subj-chip">Government</span>
+          <span class="subj-chip">Literature</span>
+        </div>
+      </div>
+      <div>
+        <div class="cbt-mockup">
+          <div class="mock-bar">
+            <span class="mock-title">JAMB CBT Practice · Mathematics</span>
+            <span class="mock-timer">⏱ 28:42</span>
+          </div>
+          <div class="mock-q"><strong>Q14.</strong> If log₁₀(2) = 0.3010, find the value of log₁₀(8).</div>
+          <div class="mock-opts">
+            <div class="mock-opt"><span class="opt-key">A</span> 0.6020</div>
+            <div class="mock-opt selected"><span class="opt-key">B</span> 0.9030</div>
+            <div class="mock-opt"><span class="opt-key">C</span> 1.2040</div>
+            <div class="mock-opt"><span class="opt-key">D</span> 2.4080</div>
+          </div>
+          <div class="mock-progress"><div class="mock-progress-bar"></div></div>
+          <div class="mock-meta"><span>Question 14 of 40</span><span>35% done</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VIDEO LESSONS ═══ -->
+<section class="videos-section" id="videos-section">
+  <div class="feat-inner">
+    <div class="videos-header">
+      <div>
+        <span class="feat-eyebrow" id="videos-badge" style="background:#e0f2fe;color:#0284c7;border:1px solid #bae6fd">🎬 Video Lessons</span>
+        <h2 class="feat-title" id="videos-title">Learn from Top Nigerian Teachers</h2>
+        <p class="feat-desc" id="videos-desc" style="margin-bottom:0">High-quality video lessons covering every WAEC and JAMB syllabus topic. Watch at your own pace, rewind, replay — study on your terms.</p>
+      </div>
+      <a class="feat-btn" id="videos-btn" href="#videos">Watch Lessons →</a>
+    </div>
+    <div class="video-cards" id="videos-cards">
+      <div class="video-card"><div class="vc-thumb">📐<div class="play-badge"></div></div><div class="vc-body"><div class="vc-title">WAEC Mathematics Series</div><div class="vc-meta"><span class="vc-teacher">Mr. Adeyemi</span><span class="vc-count">24 lessons</span></div></div></div>
+      <div class="video-card"><div class="vc-thumb">📝<div class="play-badge"></div></div><div class="vc-body"><div class="vc-title">JAMB English Masterclass</div><div class="vc-meta"><span class="vc-teacher">Mrs. Okafor</span><span class="vc-count">18 lessons</span></div></div></div>
+      <div class="video-card"><div class="vc-thumb">⚛️<div class="play-badge"></div></div><div class="vc-body"><div class="vc-title">Physics for JAMB & WAEC</div><div class="vc-meta"><span class="vc-teacher">Dr. Ibrahim</span><span class="vc-count">30 lessons</span></div></div></div>
+      <div class="video-card"><div class="vc-thumb">🧪<div class="play-badge"></div></div><div class="vc-body"><div class="vc-title">Chemistry Step by Step</div><div class="vc-meta"><span class="vc-teacher">Mrs. Bello</span><span class="vc-count">22 lessons</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STUDY NOTES ═══ -->
+<section class="notes-section" id="notes-section">
+  <div class="feat-inner">
+    <div class="feat-grid-2 reverse">
+      <div>
+        <span class="feat-eyebrow" id="notes-badge" style="background:#fef3c7;color:#d97706;border:1px solid #fde68a">📓 Study Notes</span>
+        <h2 class="feat-title" id="notes-title">Concise, Exam-Focused Summaries</h2>
+        <p class="feat-desc" id="notes-desc">Expertly crafted study notes covering all WAEC, JAMB, and NECO topics. Each note is structured around the syllabus so you cover exactly what will be tested.</p>
+        <a class="feat-btn" id="notes-btn" href="#notes">Browse Study Notes →</a>
+        <div class="notes-feat-list" id="notes-features" style="margin-top:24px">
+          <div class="nf-item"><span class="nf-icon">📚</span><span class="nf-text">Covers full WAEC &amp; JAMB syllabus</span></div>
+          <div class="nf-item"><span class="nf-icon">✏️</span><span class="nf-text">Written by experienced teachers</span></div>
+          <div class="nf-item"><span class="nf-icon">📄</span><span class="nf-text">Downloadable PDF format</span></div>
+          <div class="nf-item"><span class="nf-icon">🗓</span><span class="nf-text">Updated for 2024/2025 exams</span></div>
+          <div class="nf-item"><span class="nf-icon">📊</span><span class="nf-text">Diagrams &amp; summary tables</span></div>
+          <div class="nf-item"><span class="nf-icon">🔑</span><span class="nf-text">Key points highlighted</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="notes-mockup">
+          <div class="nm-header">
+            <div class="nm-dots"><div class="nm-dot" style="background:#ef4444"></div><div class="nm-dot" style="background:#f59e0b"></div><div class="nm-dot" style="background:#22c55e"></div></div>
+            <span class="nm-title">WAEC Chemistry — Chapter 4: Chemical Bonding</span>
+          </div>
+          <div class="nm-body">
+            <div class="nm-h1">Chemical Bonding</div>
+            <div class="nm-p">Chemical bonding occurs when atoms combine to form molecules or compounds. The main types are ionic bonds, covalent bonds, and metallic bonds.</div>
+            <div class="nm-highlight">💡 Key Point: Ionic bonds form between metals and non-metals. Covalent bonds form between two non-metals.</div>
+            <div class="nm-p">In ionic bonding, one atom transfers electrons to another, creating positively charged cations and negatively charged anions...</div>
+            <div class="nm-tags"><span class="nm-tag">WAEC</span><span class="nm-tag">Chemistry</span><span class="nm-tag">Chapter 4</span><span class="nm-tag">Bonding</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AI STUDY HELPER ═══ -->
+<section class="ai-section" id="ai-section">
+  <div class="feat-inner">
+    <div class="feat-grid-2">
+      <div>
+        <span class="feat-eyebrow" id="ai-badge" style="background:rgba(124,58,237,.2);color:#c4b5fd;border:1px solid rgba(124,58,237,.3)">🤖 AI Study Helper</span>
+        <h2 class="feat-title" id="ai-title">Your Personal 24/7 Tutor</h2>
+        <p class="feat-desc" id="ai-desc">Ask any question about your studies and get instant, detailed answers. Solve past questions, get step-by-step workings, and generate practice quizzes on any topic.</p>
+        <div class="ai-caps" id="ai-caps">
+          <div class="ai-cap"><span class="ai-cap-icon">💬</span><span class="ai-cap-text">Ask unlimited study questions</span></div>
+          <div class="ai-cap"><span class="ai-cap-icon">🔢</span><span class="ai-cap-text">Step-by-step maths solutions</span></div>
+          <div class="ai-cap"><span class="ai-cap-icon">📋</span><span class="ai-cap-text">Generate practice quizzes</span></div>
+          <div class="ai-cap"><span class="ai-cap-icon">🌙</span><span class="ai-cap-text">Available 24 hours a day</span></div>
+          <div class="ai-cap"><span class="ai-cap-icon">📖</span><span class="ai-cap-text">Explain any topic simply</span></div>
+          <div class="ai-cap"><span class="ai-cap-icon">✅</span><span class="ai-cap-text">Mark your essay answers</span></div>
+        </div>
+        <a class="feat-btn" id="ai-btn" href="#ai-helper" style="margin-top:24px;background:rgba(255,255,255,.15);color:white;border:1.5px solid rgba(255,255,255,.25)">Try AI Helper Now →</a>
+      </div>
+      <div>
+        <div class="ai-mockup">
+          <div class="aim-header">
+            <div class="aim-avatar">🤖</div>
+            <div><div class="aim-name">EduVault AI</div><div class="aim-status">Powered by AI</div></div>
+            <div class="aim-online"></div>
+          </div>
+          <div class="aim-body">
+            <div class="aim-msg user"><div class="aim-bubble">Explain the Pythagoras theorem and give me an example.</div></div>
+            <div class="aim-msg bot"><div class="aim-bubble">The Pythagoras theorem states that in a right-angled triangle: <strong>a² + b² = c²</strong>, where c is the hypotenuse.<br><br>Example: If a = 3 and b = 4, then c² = 9 + 16 = 25, so c = <strong>5</strong>. ✅</div></div>
+            <div class="aim-msg user"><div class="aim-bubble">Give me a WAEC-style question on this topic.</div></div>
+            <div class="aim-msg bot"><div class="aim-bubble">Sure! 📋 <em>A ladder 13m long leans against a wall. The foot is 5m from the wall. How high up the wall does the ladder reach?</em> — Can you solve it?</div></div>
+          </div>
+          <div class="aim-input-row"><span class="aim-input-placeholder">Ask a study question…</span><button class="aim-send">➤</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PREMIUM PLAN ═══ -->
+<section class="premium-section" id="premium-section">
+  <div class="feat-inner">
+    <div class="premium-header">
+      <span class="feat-eyebrow" id="premium-badge" style="background:#fef3c7;color:#d97706;border:1px solid #fde68a;display:inline-flex;margin-bottom:14px">👑 Premium Plan</span>
+      <h2 class="feat-title" id="premium-title">Unlimited Access to Everything</h2>
+      <p class="feat-desc" id="premium-desc">One plan. Every resource. Stop buying individual papers — get full access to all past questions, video lessons, CBT practice, study notes, and AI help.</p>
+    </div>
+    <div class="plans-grid" id="plans-grid">
+      <div class="plan-card">
+        <div class="plan-label">Monthly</div>
+        <div class="plan-duration">1 Month</div>
+        <div class="plan-price"><small>₦</small>3,500</div>
+        <a class="plan-btn" href="#premium-monthly">Get Started</a>
+      </div>
+      <div class="plan-card popular">
+        <span class="popular-badge">⭐ Most Popular</span>
+        <div class="plan-label">Termly</div>
+        <div class="plan-duration">3 Months</div>
+        <div class="plan-price"><small>₦</small>8,500</div>
+        <a class="plan-btn" href="#premium-termly">Get Started</a>
+      </div>
+      <div class="plan-card">
+        <div class="plan-label">Annual</div>
+        <div class="plan-duration">12 Months</div>
+        <div class="plan-price"><small>₦</small>22,000</div>
+        <a class="plan-btn" href="#premium-annual">Get Started</a>
+      </div>
+    </div>
+    <div class="premium-features">
+      <h3>Everything included in every plan:</h3>
+      <div class="pf-grid" id="pf-grid">
+        <div class="pf-item"><span class="pf-check">✓</span> All past questions — WAEC, JAMB, NECO (15 years)</div>
+        <div class="pf-item"><span class="pf-check">✓</span> Unlimited CBT practice tests with timer</div>
+        <div class="pf-item"><span class="pf-check">✓</span> Full video lesson library (all subjects)</div>
+        <div class="pf-item"><span class="pf-check">✓</span> All study notes — read online or download PDF</div>
+        <div class="pf-item"><span class="pf-check">✓</span> Unlimited AI Study Helper sessions</div>
+        <div class="pf-item"><span class="pf-check">✓</span> Early access to new content</div>
+        <div class="pf-item"><span class="pf-check">✓</span> Priority WhatsApp support</div>
+        <div class="pf-item"><span class="pf-check">✓</span> Study progress tracker</div>
+      </div>
+      <div class="guarantee" id="premium-guarantee">🛡 7-day money-back guarantee. No questions asked.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MID BANNER ADS ═══ -->
+<div class="banner-mid">
+  <div class="banner-mid-grid">
+    <!-- Slot 1: swap href + add img src to activate -->
+    <a class="ad-card" href="https://your-ad-1-url.com" target="_blank" id="midAd1">
+      <div class="ad-placeholder" id="midAd1Inner">
+        <span class="ap-emoji">🎓</span>
+        <div class="ap-text"><h4>Advertise Your School / Coaching Centre</h4><p>Available banner slot · 08104037766</p></div>
+      </div>
+      <span class="ad-chip">Ad</span>
+    </a>
+    <!-- Slot 2 -->
+    <a class="ad-card" href="https://your-ad-2-url.com" target="_blank" id="midAd2">
+      <div class="ad-placeholder" id="midAd2Inner">
+        <span class="ap-emoji">💼</span>
+        <div class="ap-text"><h4>Promote Your Business to Students</h4><p>High-visibility banner · 08104037766</p></div>
+      </div>
+      <span class="ad-chip">Ad</span>
+    </a>
+  </div>
+</div>
+
+<!-- ═══ FILTERS ═══ -->
+<div class="filters-wrap" style="padding-top:36px;">
+  <span class="filter-label">Filter:</span>
+  <div class="pills">
+    <button class="pill active" onclick="setFilter('all',this)">All Resources</button>
+    <button class="pill" onclick="setFilter('exam',this)">📝 Past Questions</button>
+    <button class="pill" onclick="setFilter('ebook',this)">📚 E-Books</button>
+    <button class="pill" onclick="setFilter('waec',this)">WAEC</button>
+    <button class="pill" onclick="setFilter('jamb',this)">JAMB</button>
+    <button class="pill" onclick="setFilter('neco',this)">NECO</button>
+  </div>
+  <div class="search-wrap">
+    <span class="si">🔍</span>
+    <input class="search-input" type="text" placeholder="Search subjects, exams…" oninput="handleSearch(this.value)" id="searchInput"/>
+  </div>
+</div>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section class="products-section" id="products">
+  <div class="sec-head">
+    <h2 class="sec-title">Available Resources</h2>
+    <span class="prod-count" id="productCount">Loading…</span>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <div class="loading"><span class="spinner"></span>Loading products…</div>
+  </div>
+</section>
+
+<!-- ═══ BOTTOM BANNER ADS ═══ -->
+<div class="banner-bottom">
+  <div class="banner-bottom-grid">
+    <!-- Wide Ad -->
+    <a class="ad-wide-wrap" href="https://your-wide-ad-url.com" target="_blank" id="bottomAdWide">
+      <div class="ad-wide-default" id="bottomAdWideInner">
+        <span class="ad-kicker">Advertisement</span>
+        <h3>Grow Your Business with EduVault Ads</h3>
+        <p>Reach thousands of motivated Nigerian students. Affordable rates, great results.</p>
+        <span class="ad-btn">Get in Touch →</span>
+      </div>
+    </a>
+    <!-- Side Ad -->
+    <a class="ad-side-wrap" href="https://your-side-ad-url.com" target="_blank" id="bottomAdSide">
+      <div class="ad-side-default" id="bottomAdSideInner">
+        <span class="se">📱</span>
+        <h4>Your Ad Here</h4>
+        <p>Square banner slot<br>Contact: 08104037766</p>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- ═══ BECOME A TEACHER CTA ═══ -->
+<section style="background:linear-gradient(135deg,#0e1a35 0%,#0e4a5c 50%,#0e7490 100%);padding:56px 48px;border-top:1px solid rgba(255,255,255,.07)">
+  <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center">
+    <div>
+      <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#a5f3fc;background:rgba(255,255,255,.08);padding:5px 14px;border-radius:100px;border:1px solid rgba(255,255,255,.12);margin-bottom:16px">🧑‍🏫 For Educators</span>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);font-weight:800;color:white;line-height:1.15;margin-bottom:12px">Share Your Knowledge.<br><em style="font-style:italic;color:#a5f3fc">Reach Thousands.</em></h2>
+      <p style="color:rgba(255,255,255,.68);font-size:15px;line-height:1.8;margin-bottom:28px">Are you a teacher or subject expert? Upload your study materials, notes, and video lessons to EduVault. Our team reviews everything before it goes live.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="/teacher-auth.html" style="background:white;color:#0e4a5c;padding:13px 28px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:all .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">🧑‍🏫 Join as a Teacher →</a>
+        <a href="/teacher-auth.html#login" style="background:rgba(255,255,255,.1);color:white;padding:13px 24px;border:1px solid rgba(255,255,255,.2);border-radius:9px;text-decoration:none;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.18)'" onmouseout="this.style.background='rgba(255,255,255,.1)'">Sign In</a>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:28px;flex-shrink:0">📤</span>
+        <div><div style="font-size:14px;font-weight:600;color:white">Upload Any Format</div><div style="font-size:12px;color:rgba(255,255,255,.6);margin-top:2px">PDF, Word, PowerPoint, Videos, Images — all accepted</div></div>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:28px;flex-shrink:0">✅</span>
+        <div><div style="font-size:14px;font-weight:600;color:white">Admin Approval First</div><div style="font-size:12px;color:rgba(255,255,255,.6);margin-top:2px">Content reviewed within 24–48 hours before going live</div></div>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:28px;flex-shrink:0">💰</span>
+        <div><div style="font-size:14px;font-weight:600;color:white">Earn from Your Content</div><div style="font-size:12px;color:rgba(255,255,255,.6);margin-top:2px">Set prices for paid materials. Track your approved uploads.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ APP STORE SECTION ═══ -->
+<section class="appstore-section" id="get-app">
+  <div class="appstore-inner">
+    <span class="app-eyebrow">📱 Coming Soon</span>
+    <h2>Get the EduVault <em>App</em></h2>
+    <p>Study smarter on the go. Access all your purchased resources, practice with timed CBT simulations, and track your progress — all from your phone.</p>
+    <div class="app-badges">
+      <!-- Google Play -->
+      <a class="store-badge" href="https://play.google.com/store" target="_blank" id="playStoreLink">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+          <path d="M4 2.5L17.5 15 4 27.5V2.5Z" fill="white" opacity=".9"/>
+          <path d="M4 2.5L17.5 15 22 10.5 7.5 2.5H4Z" fill="#00E676"/>
+          <path d="M4 27.5L17.5 15 22 19.5 7.5 27.5H4Z" fill="#FF3D00"/>
+          <path d="M22 10.5L17.5 15 22 19.5 26 15 22 10.5Z" fill="#FFD600"/>
+        </svg>
+        <div class="badge-text">
+          <div class="bt-top">Get it on</div>
+          <div class="bt-main">Google Play</div>
+        </div>
+      </a>
+      <!-- App Store -->
+      <a class="store-badge" href="https://apps.apple.com" target="_blank" id="appStoreLink">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+        </svg>
+        <div class="badge-text">
+          <div class="bt-top">Download on the</div>
+          <div class="bt-main">App Store</div>
+        </div>
+      </a>
+    </div>
+    <div class="app-note">
+      <span class="soon-pill">Coming Soon</span>
+      Be the first to know — WhatsApp us at 08104037766
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo"><img src="/images/logo-nav.png" alt="EduVault" style="height:38px;width:auto;filter:brightness(0) invert(1)"/></div>
+    <div class="footer-links">
+      <a href="#products">Browse</a>
+      <a href="https://wa.me/2348104037766" target="_blank">WhatsApp</a>
+      <a href="mailto:support@eduvault.ng">Email Support</a>
+      <a href="/teacher-auth.html">🧑‍🏫 Teacher Portal</a>
+      <a href="/jobs.html">💼 Careers</a>
+    </div>
+    <div class="footer-powered">
+      Powered by&nbsp;<a href="#" target="_blank">ZAI NOVA LTD</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 EduVault Nigeria &nbsp;·&nbsp; All payments secured by Paystack &nbsp;·&nbsp; Instant PDF delivery</p>
+    <p>WhatsApp: <a href="https://wa.me/2348104037766">08104037766</a></p>
+  </div>
+</footer>
+
+<!-- ═══ PURCHASE MODAL ═══ -->
+<div class="modal-overlay" id="purchaseModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Complete Your Purchase</h2>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-prod-info">
+        <div class="modal-icon" id="modalIcon">📄</div>
+        <div>
+          <h3 id="modalTitle">Product Title</h3>
+          <p id="modalDesc">Description</p>
+          <div class="modal-price" id="modalPrice">₦0</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="buyerName" placeholder="Enter your full name" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="buyerEmail" placeholder="Download link will be sent here" />
+      </div>
+      <button class="pay-btn" id="payBtn" onclick="initiatePayment()">
+        🔒 Pay Securely with Paystack
+      </button>
+      <button onclick="previewProduct()" style="width:100%;background:transparent;border:1.5px solid var(--blue-200);color:var(--blue-600);padding:11px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;margin-top:8px;font-family:Inter,sans-serif;transition:all .2s" onmouseover="this.style.background='var(--blue-50)'" onmouseout="this.style.background='transparent'">👁 Preview Document Online</button>
+      <p class="secure-note">🛡 Secured by Paystack · We never store your card details</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SCROLL BUTTONS ═══ -->
+<button class="scroll-btn" id="scrollUpBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Scroll to top">↑</button>
+<button class="scroll-btn" id="scrollDownBtn" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})" title="Scroll to bottom">↓</button>
+
+<!-- ═══ WHATSAPP FLOAT ═══ -->
+<a class="wa-float" href="https://wa.me/2348104037766?text=Hello!%20I%20need%20help%20with%20EduVault" target="_blank" aria-label="Chat on WhatsApp">
+  <span class="wa-tooltip">Chat with us!</span>
+  <svg viewBox="0 0 24 24" width="30" height="30" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast">
+  <span id="toastIcon">✅</span>
+  <span class="toast-text" id="toastText"></span>
+</div>
+
+<script>
+  let allProducts = [], currentFilter = 'all', selectedProduct = null;
+  const ICONS = { WAEC:'📋', JAMB:'🎯', NECO:'📄' };
+  const getIcon = p => p.category === 'ebook' ? '📚' : (ICONS[p.exam] || '📝');
+
+  function previewProduct() {
+    if (!selectedProduct) return;
+    const url = `/api/download-preview/${selectedProduct.id}`;
+    const vp = new URLSearchParams({ url, title: selectedProduct.title, dl: url });
+    window.open(`/viewer.html?${vp}`, '_blank');
+  }
+
+  async function loadProducts() {
+    try {
+      const r = await fetch('/api/products');
+      allProducts = await r.json();
+      renderProducts(allProducts);
+    } catch {
+      document.getElementById('productsGrid').innerHTML =
+        '<div class="loading">⚠ Could not load products. Is the server running?</div>';
+    }
+  }
+
+  function renderProducts(list) {
+    document.getElementById('productCount').textContent = `${list.length} item${list.length !== 1?'s':''} found`;
+    if (!list.length) { document.getElementById('productsGrid').innerHTML = '<div class="loading">No products match this filter.</div>'; return; }
+    document.getElementById('productsGrid').innerHTML = list.map(p => `
+      <div class="product-card fade-in" onclick="openModal('${p.id}')">
+        ${p.bestseller ? '<span class="best-badge">⭐ Bestseller</span>' : ''}
+        <div class="card-cover ${p.category==='ebook'?'cover-ebook':'cover-exam'}">
+          <span>${getIcon(p)}</span>
+          <span class="cat-tag">${p.category==='ebook'?'E-Book':'Past Questions'}</span>
+        </div>
+        <div class="card-body">
+          ${p.exam ? `<span class="exam-chip">${p.exam}</span>` : ''}
+          <div class="card-title">${p.title}</div>
+          <div class="card-desc">${p.description}</div>
+          <div class="card-meta">
+            <div class="card-price"><small>₦</small>${p.price.toLocaleString()}</div>
+            <div class="rating"><span class="star">★</span> ${p.rating} <span style="opacity:.5">(${p.reviews})</span></div>
+          </div>
+          <button class="buy-btn" onclick="event.stopPropagation();openModal('${p.id}')">Buy Now — ₦${p.price.toLocaleString()}</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function setFilter(f, el) {
+    currentFilter = f;
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    applyFilters();
+  }
+  function handleSearch() { applyFilters(); }
+  function applyFilters() {
+    const s = document.getElementById('searchInput').value.toLowerCase();
+    let f = allProducts;
+    if (currentFilter==='waec') f=f.filter(p=>p.exam==='WAEC');
+    else if (currentFilter==='jamb') f=f.filter(p=>p.exam==='JAMB');
+    else if (currentFilter==='neco') f=f.filter(p=>p.exam==='NECO');
+    else if (currentFilter!=='all') f=f.filter(p=>p.category===currentFilter);
+    if (s) f=f.filter(p=>p.title.toLowerCase().includes(s)||p.description.toLowerCase().includes(s)||(p.tags&&p.tags.join(' ').toLowerCase().includes(s)));
+    renderProducts(f);
+  }
+
+  function openModal(id) {
+    selectedProduct = allProducts.find(p => p.id === id);
+    if (!selectedProduct) return;
+    document.getElementById('modalIcon').textContent = getIcon(selectedProduct);
+    document.getElementById('modalTitle').textContent = selectedProduct.title;
+    document.getElementById('modalDesc').textContent = selectedProduct.description;
+    document.getElementById('modalPrice').innerHTML = `<small>₦</small>${selectedProduct.price.toLocaleString()}`;
+    document.getElementById('purchaseModal').classList.add('active');
+  }
+  function closeModal() {
+    document.getElementById('purchaseModal').classList.remove('active');
+    selectedProduct = null;
+    document.getElementById('buyerName').value = '';
+    document.getElementById('buyerEmail').value = '';
+    const b = document.getElementById('payBtn');
+    b.disabled = false;
+    b.innerHTML = '🔒 Pay Securely with Paystack';
+  }
+  document.getElementById('purchaseModal').addEventListener('click', e => { if (e.target.id==='purchaseModal') closeModal(); });
+
+  async function initiatePayment() {
+    const name = document.getElementById('buyerName').value.trim();
+    const email = document.getElementById('buyerEmail').value.trim();
+    if (!name) { showToast('Please enter your full name.','error'); return; }
+    if (!email||!email.includes('@')) { showToast('Please enter a valid email address.','error'); return; }
+    if (!selectedProduct) return;
+    const btn = document.getElementById('payBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Initializing payment…';
+    try {
+      const r = await fetch('/api/payment/initialize', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ productId: selectedProduct.id, email, name })
+      });
+      const data = await r.json();
+      if (data.success && data.authorizationUrl) { window.location.href = data.authorizationUrl; }
+      else throw new Error(data.error||'Failed');
+    } catch {
+      showToast('Payment initialization failed. Please try again.','error');
+      btn.disabled = false;
+      btn.innerHTML = '🔒 Pay Securely with Paystack';
+    }
+  }
+
+  // ── Features loader ────────────────────────────────────────────
+  async function loadFeatures() {
+    try {
+      const r = await fetch('/api/features');
+      const f = await r.json();
+      applyFeatures(f);
+    } catch { /* use defaults already in HTML */ }
+  }
+
+  function applyFeatures(f) {
+    // Helper to show/hide a section
+    function toggle(sectionId, enabled) {
+      const el = document.getElementById(sectionId);
+      if (el) el.classList.toggle('feat-section-hidden', !enabled);
+    }
+
+    // CBT
+    if (f.cbt) {
+      toggle('cbt-section', f.cbt.enabled);
+      setText('cbt-title', f.cbt.subtitle);
+      setText('cbt-desc', f.cbt.description);
+      if (f.cbt.stats) {
+        document.getElementById('cbt-stats').innerHTML = f.cbt.stats.map(s =>
+          `<div class="fs-item"><div class="fs-num">${s.value}</div><div class="fs-label">${s.label}</div></div>`).join('');
+      }
+      if (f.cbt.subjects) {
+        document.getElementById('cbt-subjects').innerHTML = f.cbt.subjects.map(s =>
+          `<span class="subj-chip">${s}</span>`).join('');
+      }
+      setLink('cbt-btn', f.cbt.link === '#cbt' ? '/cbt.html' : f.cbt.link, f.cbt.buttonText + ' →');
+    }
+
+    // Videos
+    if (f.videos) {
+      toggle('videos-section', f.videos.enabled);
+      setText('videos-title', f.videos.subtitle);
+      setText('videos-desc', f.videos.description);
+      setLink('videos-btn', f.videos.link, f.videos.buttonText + ' →');
+      if (f.videos.items) {
+        document.getElementById('videos-cards').innerHTML = f.videos.items.map(v => `
+          <div class="video-card">
+            <div class="vc-thumb">${v.icon}<div class="play-badge"></div></div>
+            <div class="vc-body">
+              <div class="vc-title">${v.title}</div>
+              <div class="vc-meta"><span class="vc-teacher">${v.teacher}</span><span class="vc-count">${v.lessons} lessons</span></div>
+            </div>
+          </div>`).join('');
+      }
+    }
+
+    // Notes
+    if (f.notes) {
+      toggle('notes-section', f.notes.enabled);
+      setText('notes-title', f.notes.subtitle);
+      setText('notes-desc', f.notes.description);
+      setLink('notes-btn', f.notes.link, f.notes.buttonText + ' →');
+      if (f.notes.features) {
+        const icons = ['📚','✏️','📄','🗓','📊','🔑','📌','💡'];
+        document.getElementById('notes-features').innerHTML = f.notes.features.map((ft, i) =>
+          `<div class="nf-item"><span class="nf-icon">${icons[i % icons.length]}</span><span class="nf-text">${ft}</span></div>`).join('');
+      }
+    }
+
+    // AI
+    if (f.ai) {
+      toggle('ai-section', f.ai.enabled);
+      setText('ai-title', f.ai.subtitle);
+      setText('ai-desc', f.ai.description);
+      if (f.ai.capabilities) {
+        document.getElementById('ai-caps').innerHTML = f.ai.capabilities.map(c =>
+          `<div class="ai-cap"><span class="ai-cap-icon">${c.icon}</span><span class="ai-cap-text">${c.text}</span></div>`).join('');
+      }
+      setLink('ai-btn', f.ai.link === '#ai-helper' ? '/ai-helper.html' : f.ai.link, f.ai.buttonText + ' →');
+    }
+
+    // Premium
+    if (f.premium) {
+      toggle('premium-section', f.premium.enabled);
+      setText('premium-title', f.premium.subtitle);
+      setText('premium-desc', f.premium.description);
+      if (f.premium.plans) {
+        document.getElementById('plans-grid').innerHTML = f.premium.plans.map(p => `
+          <div class="plan-card ${p.popular ? 'popular' : ''}">
+            ${p.popular ? '<span class="popular-badge">⭐ Most Popular</span>' : ''}
+            <div class="plan-label">${p.label}</div>
+            <div class="plan-duration">${p.duration}</div>
+            <div class="plan-price"><small>₦</small>${p.price.toLocaleString()}</div>
+            <a class="plan-btn" href="/premium.html">Get Started</a>
+          </div>`).join('');
+      }
+      if (f.premium.features) {
+        document.getElementById('pf-grid').innerHTML = f.premium.features.map(ft =>
+          `<div class="pf-item"><span class="pf-check">✓</span> ${ft}</div>`).join('');
+      }
+      if (f.premium.guaranteeText) setText('premium-guarantee', '🛡 ' + f.premium.guaranteeText);
+    }
+  }
+
+  function setText(id, val) { const el = document.getElementById(id); if (el && val) el.textContent = val; }
+  function setLink(id, href, text) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (href) el.href = href;
+    if (text) el.textContent = text;
+  }
+
+  function setFnavActive(el) {
+    document.querySelectorAll('.fnav-item').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // ── Live Notice Ticker ─────────────────────────────────────────
+  async function loadNotice() {
+    try {
+      const r = await fetch('/api/notice');
+      const data = await r.json();
+      applyNotice(data);
+    } catch {
+      // Server not running — show default notice
+      applyNotice({
+        enabled: true,
+        messages: ['🔥 NEW: JAMB 2024 Complete CBT Practice Pack now available!', '📢 FREE PDF delivery — pay once, own forever!', '⚡ WhatsApp us at 08104037766 for bulk orders!'],
+        bgColor: '#1d4ed8', textColor: '#ffffff', speed: 40
+      });
+    }
+  }
+
+  function applyNotice(data) {
+    const ticker = document.getElementById('liveTicker');
+    const track = document.getElementById('tickerTrack');
+    if (!ticker || !track) return;
+
+    if (!data.enabled) { ticker.classList.add('hidden'); return; }
+
+    ticker.classList.remove('hidden');
+    ticker.style.background = data.bgColor || '#1d4ed8';
+    track.style.color = data.textColor || '#ffffff';
+
+    // Build doubled messages for seamless loop
+    const msgs = data.messages || [];
+    const html = [...msgs, ...msgs].map((m, i) =>
+      `<span class="ticker-item">${m}<span class="ticker-sep">✦</span></span>`
+    ).join('');
+    track.innerHTML = html;
+
+    // Set animation speed (pixels per second)
+    const speed = data.speed || 40;
+    const totalWidth = track.scrollWidth / 2;
+    const duration = totalWidth / speed;
+    track.style.animationDuration = `${duration}s`;
+  }
+
+  function closeTicker() {
+    document.getElementById('liveTicker').classList.add('hidden');
+  }
+
+  let toastTimer;
+  function showToast(msg, type='success') {
+    const t = document.getElementById('toast');
+    document.getElementById('toastIcon').textContent = type==='error'?'⚠️':'✅';
+    document.getElementById('toastText').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>t.classList.remove('show'), 4000);
+  }
+
+  // ── Scroll Up/Down Buttons ─────────────────────────────────────
+  function initScrollButtons() {
+    const upBtn = document.getElementById('scrollUpBtn');
+    const dnBtn = document.getElementById('scrollDownBtn');
+    if (!upBtn || !dnBtn) return;
+    function updateScrollBtns() {
+      const scrolled = window.scrollY > 200;
+      const nearBottom = window.scrollY + window.innerHeight < document.body.scrollHeight - 200;
+      upBtn.classList.toggle('visible', scrolled);
+      dnBtn.classList.toggle('visible', nearBottom);
+    }
+    window.addEventListener('scroll', updateScrollBtns, { passive:true });
+    updateScrollBtns();
+  }
+
+  // ── Menu ───────────────────────────────────────────────────────
+  function openMenu() {
+    document.getElementById('megaMenu').classList.add('open');
+    document.getElementById('menuOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    document.getElementById('megaMenu').classList.remove('open');
+    document.getElementById('menuOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  // ── Auth State ─────────────────────────────────────────────────
+  function initAuth() {
+    const token = localStorage.getItem('edutoken');
+    const userStr = localStorage.getItem('eduuser');
+
+    // Always show sign-in link; toggle account link
+    const accountLink = document.getElementById('menuAccountLink');
+    const signInLink = document.getElementById('menuSignInLink');
+
+    if (!token || !userStr) {
+      if (accountLink) accountLink.style.display = 'none';
+      if (signInLink) signInLink.style.display = 'flex';
+      return;
+    }
+    try {
+      const user = JSON.parse(userStr);
+      const initials = user.name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+      document.getElementById('navAuthArea').innerHTML = `
+        <a class="nav-user-pill" href="/account.html">
+          <div class="nav-avatar">${initials}</div>
+          ${user.name.split(' ')[0]}
+        </a>`;
+      document.getElementById('menuUserInner').innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <div class="muc-avatar">${initials}</div>
+          <div><div class="muc-name">${user.name}</div><div class="muc-email">${user.email}</div></div>
+        </div>
+        <a href="/account.html" style="display:block;background:var(--blue-600);color:white;text-align:center;padding:9px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;margin-bottom:8px">👑 My Account & Premium</a>
+        <button onclick="logout()" style="width:100%;background:transparent;border:1.5px solid #e2e8f0;color:#475569;padding:8px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:Inter,sans-serif">Sign Out</button>`;
+      // Show account link, hide sign-in
+      if (accountLink) accountLink.style.display = 'flex';
+      if (signInLink) signInLink.style.display = 'none';
+    } catch {}
+  }
+  function logout() {
+    localStorage.removeItem('edutoken');
+    localStorage.removeItem('eduuser');
+    window.location.reload();
+  }
+
+  // ── AI Panel ──────────────────────────────────────────────────
+  let aiPanelOpen = false;
+  let aiPanelHistory = [];
+  let aiPanelBusy = false;
+
+  function toggleAIPanel() {
+    const panel = document.getElementById('aiPanel');
+    const btn = document.getElementById('aiEdgeBtn');
+    aiPanelOpen = !aiPanelOpen;
+    panel.style.transform = aiPanelOpen ? 'translateX(0)' : 'translateX(-110%)';
+    btn.style.left = aiPanelOpen ? '360px' : '-110px';
+  }
+
+  function aiPanelAsk(question) {
+    document.getElementById('aiPanelInput').value = question;
+    sendAIPanelMsg();
+  }
+
+  function aiPanelAddMsg(role, text) {
+    const welcome = document.getElementById('aiWelcome');
+    if (welcome) welcome.remove();
+    const msgs = document.getElementById('aiMessages');
+    const div = document.createElement('div');
+    div.style.cssText = `display:flex;gap:8px;align-items:flex-start;${role==='user'?'flex-direction:row-reverse':''}`;
+    const avatar = role === 'user' ? '👤' : '🤖';
+    const bubbleStyle = role === 'user'
+      ? 'background:#1d4ed8;color:white;border-radius:14px 14px 4px 14px;'
+      : 'background:white;border:1px solid #e2e8f0;border-radius:4px 14px 14px 14px;color:#1e293b;box-shadow:0 2px 6px rgba(0,0,0,.04);';
+    div.innerHTML = `
+      <div style="width:28px;height:28px;border-radius:50%;background:${role==='user'?'#dbeafe':'linear-gradient(135deg,#4f46e5,#7c3aed)'};display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">${avatar}</div>
+      <div style="max-width:82%;padding:10px 13px;font-size:13px;line-height:1.65;${bubbleStyle}">${text.replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</div>`;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function aiPanelTyping() {
+    const msgs = document.getElementById('aiMessages');
+    const div = document.createElement('div');
+    div.id = 'aiPanelTyping';
+    div.style.cssText = 'display:flex;gap:8px;align-items:flex-start';
+    div.innerHTML = `
+      <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">🤖</div>
+      <div style="background:white;border:1px solid #e2e8f0;border-radius:4px 14px 14px 14px;padding:10px 14px;display:flex;gap:4px;align-items:center">
+        <span style="width:6px;height:6px;border-radius:50%;background:#7c3aed;animation:aiDot 1.2s infinite 0s"></span>
+        <span style="width:6px;height:6px;border-radius:50%;background:#7c3aed;animation:aiDot 1.2s infinite .2s"></span>
+        <span style="width:6px;height:6px;border-radius:50%;background:#7c3aed;animation:aiDot 1.2s infinite .4s"></span>
+      </div>`;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  // Add CSS for dot animation
+  const aiStyle = document.createElement('style');
+  aiStyle.textContent = '@keyframes aiDot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}';
+  document.head.appendChild(aiStyle);
+
+  async function sendAIPanelMsg() {
+    if (aiPanelBusy) return;
+    const input = document.getElementById('aiPanelInput');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    input.style.height = 'auto';
+    aiPanelBusy = true;
+    document.getElementById('aiPanelSend').disabled = true;
+    aiPanelAddMsg('user', text);
+    aiPanelHistory.push({ role:'user', content:text });
+    aiPanelTyping();
+    try {
+      const r = await fetch('https://api.anthropic.com/v1/messages', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          model:'claude-sonnet-4-20250514',
+          max_tokens:1000,
+          system:'You are EduVault AI Study Helper, a concise and friendly tutor for Nigerian secondary school students preparing for WAEC, JAMB, and NECO. Give clear, structured answers. Use step-by-step format for maths/science. Keep responses focused and not too long for a chat panel.',
+          messages: aiPanelHistory
+        })
+      });
+      const data = await r.json();
+      const reply = data.content?.[0]?.text || 'Sorry, I could not generate a response right now.';
+      document.getElementById('aiPanelTyping')?.remove();
+      aiPanelHistory.push({ role:'assistant', content:reply });
+      aiPanelAddMsg('bot', reply);
+    } catch {
+      document.getElementById('aiPanelTyping')?.remove();
+      aiPanelAddMsg('bot', '⚠️ Connection issue. Please check your internet and try again.');
+    }
+    aiPanelBusy = false;
+    document.getElementById('aiPanelSend').disabled = false;
+  }
+
+  // ── Site Settings Loader ───────────────────────────────────────
+  async function loadSiteSettings() {
+    try {
+      const r = await fetch('/api/settings');
+      const s = await r.json();
+
+      // Study Notes — require login
+      if (s.studyNotesRequireLogin) {
+        const notesBtn = document.getElementById('notes-btn');
+        if (notesBtn) {
+          notesBtn.addEventListener('click', e => {
+            if (!localStorage.getItem('edutoken')) {
+              e.preventDefault();
+              window.location.href = '/auth.html?redirect=/materials.html';
+            }
+          });
+        }
+      }
+
+      // Video Lessons — require login
+      if (s.videoLessonsRequireLogin) {
+        const vidBtn = document.getElementById('videos-btn');
+        if (vidBtn) {
+          vidBtn.addEventListener('click', e => {
+            if (!localStorage.getItem('edutoken')) {
+              e.preventDefault();
+              window.location.href = '/auth.html?redirect=/account.html';
+            }
+          });
+        }
+      }
+
+      // Premium — control nav visibility
+      const premiumMenuLink = document.getElementById('premiumNavLink');
+      if (premiumMenuLink && s.premiumInMenuOnly) {
+        // Already in menu — hide from top nav bar if logged in
+        if (localStorage.getItem('edutoken')) {
+          // Logged in: show only in account menu/mega menu — already handled
+        }
+      }
+    } catch {}
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    loadProducts();
+    loadNotice();
+    loadFeatures();
+    initAuth();
+    initScrollButtons();
+    loadSiteSettings();
+    // Brief peek of AI edge button after 2s
+    setTimeout(() => {
+      const btn = document.getElementById('aiEdgeBtn');
+      if (btn) { btn.style.left = '0'; setTimeout(() => { if (!aiPanelOpen) btn.style.left = '-110px'; }, 1800); }
+    }, 2200);
+    if (new URLSearchParams(window.location.search).get('error'))
+      showToast('Payment was not completed. Please try again.','error');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Premium Plan — EduVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--b9:#0a1628;--b7:#1a3a6e;--b6:#1d4ed8;--b5:#2563eb;--b4:#3b82f6;--b3:#93c5fd;--b1:#dbeafe;--b0:#eff6ff;--w:#fff;--g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;--g400:#94a3b8;--g600:#475569;--g800:#1e293b;--gold:#d97706;--gold-light:#fef3c7;--shadow:0 4px 16px rgba(30,41,59,.1)}
+    body{background:var(--g50);color:var(--g800);font-family:'Inter',sans-serif}
+    nav{height:60px;background:var(--w);border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:50;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+    .logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--b9);text-decoration:none}
+    .logo span{color:var(--b5)}
+    .nav-back{font-size:14px;color:var(--g600);text-decoration:none;font-weight:500;transition:color .2s}
+    .nav-back:hover{color:var(--b6)}
+
+    .hero{background:linear-gradient(155deg,var(--b9) 0%,var(--b7) 100%);padding:56px 32px;text-align:center}
+    .hero-eye{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--b3);background:rgba(255,255,255,.08);padding:5px 14px;border-radius:100px;border:1px solid rgba(255,255,255,.12);margin-bottom:16px}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,52px);font-weight:800;color:white;margin-bottom:12px}
+    .hero h1 em{font-style:italic;color:var(--b3)}
+    .hero p{color:rgba(255,255,255,.7);font-size:15px;max-width:520px;margin:0 auto 32px;line-height:1.8}
+
+    .section{max-width:1000px;margin:0 auto;padding:56px 24px}
+
+    /* PLANS */
+    .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:48px}
+    @media(max-width:700px){.plans-grid{grid-template-columns:1fr}}
+    .plan-card{background:var(--w);border:2px solid var(--g200);border-radius:16px;padding:28px 24px;position:relative;transition:all .25s;cursor:pointer}
+    .plan-card:hover{border-color:var(--b4);box-shadow:var(--shadow);transform:translateY(-3px)}
+    .plan-card.popular{border-color:var(--b5);box-shadow:0 0 0 4px var(--b1)}
+    .pop-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--b6);color:white;font-size:11px;font-weight:700;letter-spacing:.07em;padding:5px 16px;border-radius:100px;white-space:nowrap}
+    .plan-icon{font-size:32px;margin-bottom:12px}
+    .plan-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g400);margin-bottom:4px}
+    .plan-price{font-family:'Playfair Display',serif;font-size:38px;font-weight:800;color:var(--b9);line-height:1}
+    .plan-price small{font-size:16px;font-family:'Inter',sans-serif;color:var(--g400);font-weight:400}
+    .plan-duration{font-size:12px;color:var(--g400);margin:6px 0 20px}
+    .plan-features{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+    .pf-row{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--g600)}
+    .pf-check{color:var(--b5);font-size:14px;flex-shrink:0;margin-top:1px}
+    .plan-btn{width:100%;background:var(--b6);color:white;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s}
+    .plan-btn:hover{background:var(--b7);transform:translateY(-1px)}
+    .plan-card:not(.popular) .plan-btn{background:transparent;color:var(--b6);border:2px solid var(--b1)}
+    .plan-card:not(.popular) .plan-btn:hover{background:var(--b0)}
+
+    /* FEATURES TABLE */
+    .features-section{background:var(--w);border:1px solid var(--g200);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+    .fs-head{background:var(--b9);padding:20px 28px}
+    .fs-head h2{font-family:'Playfair Display',serif;font-size:20px;color:white;font-weight:700}
+    .fs-head p{font-size:13px;color:rgba(255,255,255,.6);margin-top:4px}
+    .feat-row{display:flex;align-items:center;padding:14px 28px;border-bottom:1px solid var(--g100)}
+    .feat-row:last-child{border-bottom:none}
+    .feat-row:nth-child(even){background:var(--g50)}
+    .feat-text{flex:1;font-size:14px;color:var(--g800)}
+    .feat-check{color:var(--b5);font-size:18px;font-weight:700}
+
+    /* GUARANTEE */
+    .guarantee{background:var(--b0);border:1px solid var(--b1);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:16px;margin-top:28px}
+    .g-icon{font-size:36px;flex-shrink:0}
+    .g-text h4{font-size:15px;font-weight:700;color:var(--b9);margin-bottom:4px}
+    .g-text p{font-size:13px;color:var(--g600);line-height:1.6}
+
+    /* MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.65);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
+    .modal-overlay.active{display:flex}
+    .modal{background:white;border-radius:16px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    .mh{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--g200)}
+    .mh h2{font-size:18px;font-weight:700;color:var(--b9)}
+    .close-x{background:var(--g100);border:none;width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--g600)}
+    .mb{padding:22px}
+    .selected-plan-info{background:var(--b0);border:1px solid var(--b1);border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between}
+    .spi-label{font-size:13px;color:var(--g600)}
+    .spi-price{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--b7)}
+    .fg{margin-bottom:16px}
+    .fg label{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g600);margin-bottom:6px}
+    .fg input{width:100%;border:1.5px solid var(--g200);border-radius:8px;padding:11px 14px;font-size:15px;outline:none;transition:all .2s}
+    .fg input:focus{border-color:var(--b5);box-shadow:0 0 0 3px var(--b1)}
+    .pay-btn{width:100%;background:var(--b6);color:white;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+    .pay-btn:hover{background:var(--b7)}
+    .secure-note{text-align:center;font-size:12px;color:var(--g400);margin-top:12px}
+
+    .spinner{display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/"><img src="/images/logo-nav.png" alt="EduVault" style="height:40px;width:auto;display:block"/></a>
+  <a class="nav-back" href="/">← Back to Store</a>
+</nav>
+
+<div class="hero">
+  <span class="hero-eye">👑 Premium Plan</span>
+  <h1>Unlock <em>Everything.</em><br>One Flat Price.</h1>
+  <p>Stop buying individual past questions. Get unlimited access to all resources — CBT practice, video lessons, study notes, AI help, and every past question paper.</p>
+</div>
+
+<div class="section">
+  <div class="plans-grid" id="plansGrid">
+    <!-- Rendered by JS -->
+  </div>
+
+  <div class="features-section">
+    <div class="fs-head">
+      <h2>Everything Included in Premium</h2>
+      <p>All resources, unlimited access, one price.</p>
+    </div>
+    <div id="featuresList">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <div class="guarantee">
+    <div class="g-icon">🛡</div>
+    <div class="g-text">
+      <h4>7-Day Money-Back Guarantee</h4>
+      <p id="guaranteeText">Not satisfied? Contact us within 7 days and we'll refund you in full. No questions asked. WhatsApp: 08104037766</p>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <div class="mh">
+      <h2>Get Premium Access</h2>
+      <button class="close-x" onclick="closeModal()">×</button>
+    </div>
+    <div class="mb">
+      <div class="selected-plan-info">
+        <div>
+          <div class="spi-label" id="modalPlanLabel">Monthly Plan</div>
+          <div style="font-size:13px;color:var(--g400);margin-top:2px" id="modalPlanDuration">1 Month Access</div>
+        </div>
+        <div class="spi-price" id="modalPlanPrice">₦3,500</div>
+      </div>
+      <div class="fg"><label>Full Name</label><input type="text" id="buyerName" placeholder="Enter your full name"/></div>
+      <div class="fg"><label>Email Address</label><input type="email" id="buyerEmail" placeholder="Your login & receipt will be sent here"/></div>
+      <button class="pay-btn" id="payBtn" onclick="initiatePayment()">🔒 Pay Securely with Paystack</button>
+      <div class="secure-note">🛡 Secured by Paystack · We never store your card details</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let plans = [], features = [], selectedPlan = null;
+  const PAYSTACK_KEY = 'pk_test_your_key_here'; // Replace with your key
+
+  async function loadPremiumData() {
+    try {
+      const r = await fetch('/api/features');
+      const data = await r.json();
+      const p = data.premium;
+      plans = p.plans || [];
+      features = p.features || [];
+      document.getElementById('guaranteeText').textContent = p.guaranteeText + ' WhatsApp: 08104037766';
+      renderPlans();
+      renderFeatures();
+    } catch {
+      // Default data
+      plans = [
+        { label:'Monthly', duration:'1 Month', price:3500, popular:false },
+        { label:'Termly', duration:'3 Months', price:8500, popular:true },
+        { label:'Annual', duration:'12 Months', price:22000, popular:false }
+      ];
+      features = [
+        'All past questions — WAEC, JAMB, NECO (15 years)',
+        'Unlimited CBT practice tests with timer',
+        'Full video lesson library (all subjects)',
+        'All study notes — read online or download PDF',
+        'Unlimited AI Study Helper sessions',
+        'Early access to new content',
+        'Priority WhatsApp support',
+        'Study progress tracker'
+      ];
+      renderPlans(); renderFeatures();
+    }
+  }
+
+  function renderPlans() {
+    document.getElementById('plansGrid').innerHTML = plans.map((p, i) => `
+      <div class="plan-card ${p.popular?'popular':''}" onclick="openModal(${i})">
+        ${p.popular?'<div class="pop-badge">⭐ Most Popular</div>':''}
+        <div class="plan-icon">${i===0?'⚡':i===1?'👑':'🚀'}</div>
+        <div class="plan-label">${p.label}</div>
+        <div class="plan-price">₦${p.price.toLocaleString()}<small>/plan</small></div>
+        <div class="plan-duration">${p.duration} of full access</div>
+        <div class="plan-features">
+          <div class="pf-row"><span class="pf-check">✓</span>All past questions</div>
+          <div class="pf-row"><span class="pf-check">✓</span>CBT practice tests</div>
+          <div class="pf-row"><span class="pf-check">✓</span>Video lessons</div>
+          ${i >= 1 ? '<div class="pf-row"><span class="pf-check">✓</span>AI Study Helper</div>' : ''}
+          ${i === 2 ? '<div class="pf-row"><span class="pf-check">✓</span>Priority support</div>' : ''}
+        </div>
+        <button class="plan-btn">Get ${p.label} Access →</button>
+      </div>`).join('');
+  }
+
+  function renderFeatures() {
+    document.getElementById('featuresList').innerHTML = features.map(f => `
+      <div class="feat-row"><span class="feat-text">✦ ${f}</span><span class="feat-check">✓</span></div>`).join('');
+  }
+
+  function openModal(i) {
+    selectedPlan = plans[i];
+    document.getElementById('modalPlanLabel').textContent = `${selectedPlan.label} Premium Plan`;
+    document.getElementById('modalPlanDuration').textContent = `${selectedPlan.duration} of unlimited access`;
+    document.getElementById('modalPlanPrice').textContent = `₦${selectedPlan.price.toLocaleString()}`;
+    document.getElementById('payModal').classList.add('active');
+  }
+  function closeModal() { document.getElementById('payModal').classList.remove('active'); }
+  document.getElementById('payModal').addEventListener('click', e => { if (e.target.id==='payModal') closeModal(); });
+
+  async function initiatePayment() {
+    const name = document.getElementById('buyerName').value.trim();
+    const email = document.getElementById('buyerEmail').value.trim();
+    if (!name) { alert('Please enter your full name.'); return; }
+    if (!email || !email.includes('@')) { alert('Please enter a valid email.'); return; }
+    const btn = document.getElementById('payBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Initializing…';
+    try {
+      const r = await fetch('/api/payment/initialize', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: `premium-${selectedPlan.label.toLowerCase()}`, email, name, amount: selectedPlan.price })
+      });
+      const data = await r.json();
+      if (data.authorizationUrl) window.location.href = data.authorizationUrl;
+      else throw new Error('No URL');
+    } catch { btn.disabled=false; btn.innerHTML='🔒 Pay Securely with Paystack'; alert('Error. Please try again.'); }
+  }
+
+  loadPremiumData();
+</script>
+</body>
+</html>

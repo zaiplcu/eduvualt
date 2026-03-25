@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel — EduVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --b9:#0a1628;--b8:#0f2044;--b7:#1a3a6e;--b6:#1d4ed8;--b5:#2563eb;
+      --b4:#3b82f6;--b3:#93c5fd;--b1:#dbeafe;--b0:#eff6ff;
+      --w:#fff;--g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;
+      --g400:#94a3b8;--g600:#475569;--g800:#1e293b;
+      --green:#16a34a;--gl:#dcfce7;--red:#dc2626;--rl:#fee2e2;
+      --amber:#d97706;--al:#fef3c7;
+      --shadow:0 4px 16px rgba(30,41,59,.1);
+      --shadow-lg:0 12px 40px rgba(30,41,59,.15);
+    }
+    body{background:var(--g50);color:var(--g800);font-family:'Inter',sans-serif;min-height:100vh}
+
+    /* ── LOGIN ── */
+    #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(155deg,var(--b9) 0%,var(--b7) 100%);padding:20px}
+    .lc{background:white;border-radius:20px;padding:48px 40px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+    .lc-icon{font-size:40px;margin-bottom:12px}
+    .lc-logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:var(--b9);margin-bottom:4px}
+    .lc-logo span{color:var(--b6)}
+    .lc-sub{font-size:13px;color:var(--g400);margin-bottom:28px}
+    .lc .fg{text-align:left;margin-bottom:16px}
+    .lc .fg label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g600);margin-bottom:6px}
+    .lc .fg input{width:100%;border:1.5px solid var(--g200);border-radius:8px;padding:12px 14px;font-size:15px;outline:none;transition:all .2s}
+    .lc .fg input:focus{border-color:var(--b5);box-shadow:0 0 0 3px var(--b0)}
+    .login-btn{width:100%;background:var(--b6);color:white;border:none;padding:13px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s}
+    .login-btn:hover{background:var(--b7)}
+    .login-err{color:var(--red);font-size:13px;margin-top:10px;display:none}
+
+    /* ── LAYOUT ── */
+    #adminApp{display:none}
+    .anav{height:58px;background:var(--b9);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:100}
+    .anav-logo{font-family:'Playfair Display',serif;font-size:17px;font-weight:800;color:white}
+    .anav-logo span{color:var(--b3)}
+    .anav-r{display:flex;align-items:center;gap:10px}
+    .anav-badge{font-size:11px;color:rgba(255,255,255,.5);background:rgba(255,255,255,.08);padding:3px 10px;border-radius:100px}
+    .logout-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);padding:6px 14px;border-radius:6px;font-size:13px;cursor:pointer;transition:all .2s}
+    .logout-btn:hover{background:rgba(255,255,255,.2);color:white}
+
+    /* TABS */
+    .tabs{background:white;border-bottom:1px solid var(--g200);padding:0 28px;display:flex;gap:0;overflow-x:auto}
+    .tab{display:flex;align-items:center;gap:7px;padding:14px 20px;font-size:13px;font-weight:600;color:var(--g400);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none}
+    .tab:hover{color:var(--b6)}
+    .tab.active{color:var(--b6);border-bottom-color:var(--b6)}
+
+    /* PANELS */
+    .tab-content{display:none;max-width:1000px;margin:28px auto;padding:0 24px 60px}
+    .tab-content.active{display:block}
+    .panel{background:white;border:1px solid var(--g200);border-radius:16px;margin-bottom:20px;overflow:hidden;box-shadow:var(--shadow)}
+    .ph{padding:18px 22px;border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    .pt{font-size:15px;font-weight:700;color:var(--b9);display:flex;align-items:center;gap:8px}
+    .pb{padding:22px}
+
+    /* TOGGLE */
+    .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--g100)}
+    .toggle-row:last-of-type{border:none}
+    .tl h4{font-size:14px;font-weight:600;color:var(--g800)}
+    .tl p{font-size:12px;color:var(--g400);margin-top:2px}
+    .toggle{position:relative;width:46px;height:25px;flex-shrink:0}
+    .toggle input{opacity:0;width:0;height:0}
+    .tslider{position:absolute;cursor:pointer;inset:0;background:var(--g200);border-radius:100px;transition:.3s}
+    .tslider::before{content:'';position:absolute;height:19px;width:19px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.3s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+    .toggle input:checked+.tslider{background:var(--green)}
+    .toggle input:checked+.tslider::before{transform:translateX(21px)}
+
+    /* FORM */
+    .fg{margin-bottom:15px}
+    .fg label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g600);margin-bottom:6px}
+    .fg input,.fg textarea,.fg select{width:100%;border:1.5px solid var(--g200);border-radius:8px;padding:10px 12px;font-size:14px;outline:none;font-family:'Inter',sans-serif;transition:all .2s;color:var(--g800);background:white}
+    .fg input:focus,.fg textarea:focus{border-color:var(--b5);box-shadow:0 0 0 3px var(--b0)}
+    .fg textarea{resize:vertical;min-height:80px;line-height:1.6}
+    .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .fg-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+
+    /* BUTTONS */
+    .btn{padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:7px;font-family:'Inter',sans-serif}
+    .btn-blue{background:var(--b6);color:white}.btn-blue:hover{background:var(--b7);transform:translateY(-1px)}
+    .btn-green{background:var(--green);color:white}.btn-green:hover{filter:brightness(1.1)}
+    .btn-red{background:var(--red);color:white;padding:6px 12px;font-size:12px}
+    .btn-outline{background:transparent;color:var(--b6);border:1.5px solid var(--b1)}.btn-outline:hover{background:var(--b0)}
+    .btn-sm{padding:7px 14px;font-size:12px}
+    .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+    /* STATUS BADGE */
+    .status-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 12px;border-radius:100px}
+    .status-badge.on{background:var(--gl);color:var(--green)}
+    .status-badge.off{background:var(--rl);color:var(--red)}
+    .sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+    .sdot.on{background:var(--green);animation:blink 1.2s infinite}
+    .sdot.off{background:var(--red)}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+    /* NOTICE PREVIEW */
+    .notice-preview{height:40px;border-radius:8px;overflow:hidden;display:flex;align-items:center;margin-bottom:18px}
+    .np-label{flex-shrink:0;height:100%;display:flex;align-items:center;gap:6px;padding:0 14px;background:rgba(0,0,0,.35);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:white;white-space:nowrap}
+    .np-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:blink 1.2s infinite}
+    .np-scroll{flex:1;overflow:hidden;height:100%}
+    .np-track{white-space:nowrap;height:100%;display:flex;align-items:center;font-size:13px;font-weight:500;animation:scroll 18s linear infinite}
+    @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .np-item{display:inline-flex;align-items:center;padding:0 28px;gap:10px}
+
+    /* LIST EDITOR */
+    .list-items{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;max-height:200px;overflow-y:auto}
+    .li-item{display:flex;align-items:flex-start;gap:8px;background:var(--b0);border:1px solid var(--b1);border-radius:8px;padding:10px 12px}
+    .li-text{flex:1;font-size:13px;color:var(--b9);line-height:1.5}
+    .li-del{background:none;border:none;color:var(--g400);font-size:18px;cursor:pointer;padding:0;line-height:1;transition:color .2s;flex-shrink:0}
+    .li-del:hover{color:var(--red)}
+    .add-row{display:flex;gap:8px}
+    .add-row input{flex:1;border:1.5px solid var(--g200);border-radius:8px;padding:9px 12px;font-size:13px;outline:none;transition:all .2s}
+    .add-row input:focus{border-color:var(--b5);box-shadow:0 0 0 3px var(--b0)}
+
+    /* PLAN CARDS EDITOR */
+    .plan-editors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+    .plan-editor{border:1.5px solid var(--g200);border-radius:10px;padding:14px}
+    .plan-editor h4{font-size:13px;font-weight:700;color:var(--b7);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+    .popular-toggle{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--amber)}
+    .popular-toggle input{width:14px;height:14px;accent-color:var(--amber)}
+
+    /* STATS GRID */
+    .stats-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+    .stat-b{background:var(--b0);border:1px solid var(--b1);border-radius:10px;padding:14px 16px}
+    .stat-b .sn{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--b7)}
+    .stat-b .sl{font-size:11px;color:var(--g400);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+
+    /* COLOR PICKER */
+    .cprow{display:flex;align-items:center;gap:10px}
+    input[type=color]{width:40px;height:34px;border:1.5px solid var(--g200);border-radius:6px;padding:2px;cursor:pointer;background:white}
+    .cv{font-size:12px;font-family:monospace;color:var(--g600)}
+    input[type=range]{flex:1;accent-color:var(--b6)}
+
+    /* VIDEO ITEM EDITOR */
+    .vi-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+    .vi-item{display:grid;grid-template-columns:50px 1fr 1fr 80px 32px;gap:8px;align-items:center;background:var(--g50);border:1px solid var(--g200);border-radius:8px;padding:8px 12px}
+    .vi-item input{border:1px solid var(--g200);border-radius:6px;padding:6px 8px;font-size:12px;outline:none;width:100%;transition:border .2s}
+    .vi-item input:focus{border-color:var(--b5)}
+
+    /* CAPS EDITOR */
+    .cap-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+    .cap-item{display:flex;align-items:center;gap:8px;background:var(--g50);border:1px solid var(--g200);border-radius:8px;padding:8px 12px}
+    .cap-icon-input{width:50px;text-align:center}
+    .cap-text-input{flex:1}
+    .cap-item input{border:1px solid var(--g200);border-radius:6px;padding:6px 8px;font-size:13px;outline:none;transition:border .2s}
+    .cap-item input:focus{border-color:var(--b5)}
+
+    /* TOAST */
+    .admin-toast{position:fixed;bottom:22px;right:22px;background:var(--b9);color:white;padding:12px 18px;border-radius:10px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:9px;box-shadow:var(--shadow-lg);transform:translateY(120px);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);z-index:999}
+    .admin-toast.show{transform:translateY(0);opacity:1}
+    .admin-toast.ok{border-left:3px solid var(--green)}
+    .admin-toast.err{border-left:3px solid var(--red)}
+
+    /* DIVIDER */
+    .divider{height:1px;background:var(--g100);margin:20px 0}
+    .section-sub{font-size:12px;color:var(--g400);line-height:1.6;margin-bottom:16px}
+
+    @media(max-width:768px){.plan-editors{grid-template-columns:1fr}.fg-row,.fg-row3{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr}.vi-item{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="lc">
+    <div class="lc-icon">🔐</div>
+    <img src="/images/logo-nav.png" alt="EduVault" style="height:44px;width:auto;margin:0 auto 4px;display:block"/>
+    <div class="lc-sub">Admin Control Panel</div>
+    <div class="fg"><label>Admin Password</label><input type="password" id="loginPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    <button class="login-btn" onclick="doLogin()">Sign In →</button>
+    <div class="login-err" id="loginErr">❌ Wrong password. Try again.</div>
+  </div>
+</div>
+
+<!-- ADMIN APP -->
+<div id="adminApp">
+  <nav class="anav">
+    <div style="display:flex;align-items:center;gap:8px"><img src="/images/logo-nav.png" alt="EduVault" style="height:32px;width:auto;filter:brightness(0) invert(1)"/><span style="color:rgba(255,255,255,.6);font-size:13px">Admin</span></div>
+    <div class="anav-r">
+      <span class="anav-badge">🛡 Admin</span>
+      <a class="btn btn-outline btn-sm" href="/" target="_blank">👁 View Site</a>
+      <button class="logout-btn" onclick="logout()">Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('dashboard',this)">📊 Dashboard</button>
+    <button class="tab" onclick="switchTab('notice',this)">📢 Live Notice</button>
+    <button class="tab" onclick="switchTab('materials',this)">📚 Materials</button>
+    <button class="tab" onclick="switchTab('secondary',this)">📚 Secondary Materials</button>
+    <button class="tab" onclick="switchTab('jobs',this)">💼 Jobs</button>
+    <button class="tab" onclick="switchTab('schools',this)">🏫 Schools</button>
+    <button class="tab" onclick="switchTab('users',this)">👥 Users</button>
+    <button class="tab" onclick="switchTab('cbt',this)">🖥 CBT Practice</button>
+    <button class="tab" onclick="switchTab('videos',this)">🎬 Video Lessons</button>
+    <button class="tab" onclick="switchTab('notes',this)">📓 Study Notes</button>
+    <button class="tab" onclick="switchTab('ai',this)">🤖 AI Helper</button>
+    <button class="tab" onclick="switchTab('premium',this)">👑 Premium Plan</button>
+    <button class="tab" onclick="switchTab('settings',this)">⚙️ Settings</button>
+    <button class="tab" onclick="switchTab('theme',this)">🎨 Theme</button>
+    <button class="tab" onclick="switchTab('marketplace',this)">🛒 Marketplace</button>
+    <button class="tab" onclick="switchTab('teachers',this)" id="teachersTabBtn">🧑‍🏫 Teachers</button>
+  </div>
+
+  <!-- ══════════ DASHBOARD TAB ══════════ -->
+  <div class="tab-content active" id="tab-dashboard">
+    <div class="panel">
+      <div class="ph"><div class="pt">📊 Store Overview</div><button class="btn btn-outline btn-sm" onclick="loadStats()">↺ Refresh</button></div>
+      <div class="pb">
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-b"><div class="sn">—</div><div class="sl">Total Products</div></div>
+          <div class="stat-b"><div class="sn">—</div><div class="sl">Completed Orders</div></div>
+          <div class="stat-b"><div class="sn">—</div><div class="sl">Pending Orders</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><div class="pt">⚡ Feature Status</div></div>
+      <div class="pb" id="featureStatusGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><div class="pt">🔗 Quick Links</div></div>
+      <div class="pb" style="display:flex;flex-direction:column;gap:8px">
+        <a class="btn btn-outline" href="/" target="_blank">👁 View Storefront</a>
+        <a class="btn btn-outline" href="/teacher-auth.html" target="_blank">🧑‍🏫 Teacher Portal</a>
+        <a class="btn btn-outline" href="/success.html?ref=TEST&product=Demo&email=test%40test.com" target="_blank">✅ Preview Success Page</a>
+        <a class="btn btn-outline" href="https://wa.me/2348104037766" target="_blank">💬 WhatsApp Support</a>
+        <a class="btn btn-outline" href="https://dashboard.paystack.com" target="_blank">💳 Paystack Dashboard</a>
+      </div>
+    </div>
+    <!-- Pending submissions alert -->
+    <div class="panel" id="pendingSubsAlert" style="display:none;border-color:#fde68a">
+      <div class="pb" style="background:#fffbeb;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <div style="font-size:13px;color:#92400e;line-height:1.6">
+          ⏳ <strong id="pendingSubsCount">0</strong> teacher submission(s) are waiting for your review.
+        </div>
+        <button class="btn btn-sm" style="background:#d97706;color:white;border:none;border-radius:7px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;white-space:nowrap" onclick="switchTab('teachers',document.querySelector('[onclick*=teachers]'))">Review Now →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ SECONDARY MATERIALS TAB ══════════ -->
+  <div class="tab-content" id="tab-secondary">
+    <!-- LIST PANEL -->
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">📚 Secondary School Materials</div>
+        <button class="btn btn-blue btn-sm" onclick="showSecForm()">+ Add Material</button>
+      </div>
+      <div class="pb">
+        <div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap">
+          <select id="secLevelFilter" onchange="loadSecMaterials()" style="border:1.5px solid var(--g200);border-radius:8px;padding:8px 12px;font-size:13px;outline:none;cursor:pointer;font-family:Inter,sans-serif;background:white;color:var(--g800)">
+            <option value="all">All Levels</option>
+            <option value="jss">JSS (Junior Secondary)</option>
+            <option value="sss">SSS (Senior Secondary)</option>
+          </select>
+          <select id="secClassFilter" onchange="loadSecMaterials()" style="border:1.5px solid var(--g200);border-radius:8px;padding:8px 12px;font-size:13px;outline:none;cursor:pointer;font-family:Inter,sans-serif;background:white;color:var(--g800)">
+            <option value="all">All Classes</option>
+            <option>JSS 1</option><option>JSS 2</option><option>JSS 3</option>
+            <option>SSS 1</option><option>SSS 2</option><option>SSS 3</option>
+          </select>
+        </div>
+        <div id="secMaterialsList" style="display:flex;flex-direction:column;gap:10px">
+          <div style="text-align:center;padding:24px;color:var(--g400)">Loading materials…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD / EDIT FORM -->
+    <div class="panel" id="secForm" style="display:none">
+      <div class="ph">
+        <div class="pt" id="secFormTitle">➕ Add New Material</div>
+        <button class="btn btn-outline btn-sm" onclick="hideSecForm()">Cancel</button>
+      </div>
+      <div class="pb">
+        <input type="hidden" id="editSecId"/>
+        <div class="fg-row">
+          <div class="fg"><label>Level *</label>
+            <select id="secLevel">
+              <option value="jss">JSS (Junior Secondary)</option>
+              <option value="sss">SSS (Senior Secondary)</option>
+            </select>
+          </div>
+          <div class="fg"><label>Class Level *</label>
+            <select id="secClassLevel">
+              <option>JSS 1</option><option>JSS 2</option><option>JSS 3</option>
+              <option>SSS 1</option><option>SSS 2</option><option>SSS 3</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Subject</label>
+            <select id="secSubject">
+              <option>Mathematics</option><option>English Language</option>
+              <option>Physics</option><option>Chemistry</option><option>Biology</option>
+              <option>Basic Science</option><option>Social Studies</option>
+              <option>Economics</option><option>Government</option>
+              <option>History</option><option>Geography</option>
+              <option>Literature</option><option>Agricultural Science</option>
+              <option>Civic Education</option><option>Computer Studies</option><option>General</option>
+            </select>
+          </div>
+          <div class="fg"><label>Material Type</label>
+            <select id="secType">
+              <option value="notes">Study Notes</option>
+              <option value="past_questions">Past Questions</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg"><label>Title *</label><input type="text" id="secTitle" placeholder="e.g. JSS 2 Mathematics — Complete Notes"/></div>
+        <div class="fg-row">
+          <div class="fg"><label>Term / Exam Scope</label><input type="text" id="secTerm" placeholder="e.g. All Terms / BECE Prep / WAEC"/></div>
+          <div class="fg"><label>Price (₦)</label><input type="number" id="secPrice" value="500" min="0"/></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Number of Pages</label><input type="number" id="secPages" placeholder="e.g. 96"/></div>
+          <div class="fg"><label>Mark as Bestseller?</label>
+            <select id="secBestseller"><option value="false">No</option><option value="true">Yes</option></select>
+          </div>
+        </div>
+        <div class="fg"><label>Description</label><textarea id="secDesc" rows="3" placeholder="Brief description of the content…"></textarea></div>
+        <div class="fg"><label>Upload PDF File</label>
+          <input type="file" id="secFile" accept=".pdf" style="background:var(--g50);border:2px dashed var(--b3);border-radius:8px;padding:12px;width:100%;cursor:pointer"/>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-blue" onclick="saveSecMaterial()">💾 Save Material</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MATERIALS TAB ══════════ -->
+  <div class="tab-content" id="tab-materials">
+    <!-- MATERIALS LIST -->
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">📚 JSS & SSS Materials</div>
+        <button class="btn btn-blue btn-sm" onclick="showMatForm()">+ Add Material</button>
+      </div>
+      <div class="pb">
+        <!-- Level filter -->
+        <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" id="matLvlAll" onclick="filterAdminMats('all',this)" style="background:var(--b6);color:white;border-color:var(--b6)">All</button>
+          <button class="btn btn-outline btn-sm" id="matLvlJss" onclick="filterAdminMats('jss',this)">📘 Junior Secondary</button>
+          <button class="btn btn-outline btn-sm" id="matLvlSss" onclick="filterAdminMats('sss',this)">📗 Senior Secondary</button>
+        </div>
+        <div id="adminMatsList" style="display:flex;flex-direction:column;gap:10px">
+          <div style="text-align:center;padding:24px;color:var(--g400)">Loading materials…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD / EDIT MATERIAL FORM -->
+    <div class="panel" id="matForm" style="display:none">
+      <div class="ph">
+        <div class="pt" id="matFormTitle">➕ Add New Material</div>
+        <button class="btn btn-outline btn-sm" onclick="hideMatForm()">Cancel</button>
+      </div>
+      <div class="pb">
+        <input type="hidden" id="editMatId"/>
+        <div class="fg-row">
+          <div class="fg">
+            <label>School Level *</label>
+            <select id="mLevel" onchange="updateMatClassOptions()">
+              <option value="jss">JSS — Junior Secondary</option>
+              <option value="sss">SSS — Senior Secondary</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Class *</label>
+            <select id="mClass">
+              <option>JSS 1</option><option>JSS 2</option><option>JSS 3</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg-row">
+          <div class="fg">
+            <label>Subject *</label>
+            <select id="mSubject">
+              <option>Mathematics</option><option>English Language</option>
+              <option>Physics</option><option>Chemistry</option><option>Biology</option>
+              <option>Basic Science</option><option>Basic Technology</option>
+              <option>Social Studies</option><option>Civic Education</option>
+              <option>Economics</option><option>Government</option>
+              <option>Geography</option><option>History</option>
+              <option>Commerce</option><option>Accounting</option>
+              <option>Agricultural Science</option><option>Literature</option>
+              <option>French</option><option>Further Mathematics</option>
+              <option>Computer Science</option><option>Fine Art</option>
+              <option>Music</option><option>Physical Education</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Material Type</label>
+            <select id="mType">
+              <option value="textbook">📖 Textbook</option>
+              <option value="notes">📝 Study Notes</option>
+              <option value="past_questions">📋 Past Questions</option>
+              <option value="workbook">✏️ Workbook</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg"><label>Title *</label><input type="text" id="mTitle" placeholder="e.g. JSS 2 Mathematics Study Notes — 2nd Term"/></div>
+        <div class="fg-row">
+          <div class="fg">
+            <label>Term</label>
+            <select id="mTerm">
+              <option>All Terms</option><option>1st Term</option><option>2nd Term</option><option>3rd Term</option><option>Revision</option>
+            </select>
+          </div>
+          <div class="fg"><label>Price (₦) — 0 = FREE</label><input type="number" id="mPrice" value="0" min="0"/></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Number of Pages</label><input type="number" id="mPages" value="0" min="0"/></div>
+          <div class="fg"><label>Tags (comma-separated)</label><input type="text" id="mTags" placeholder="JSS 2, Maths, NERDC, Algebra"/></div>
+        </div>
+        <div class="fg"><label>Description</label><textarea id="mDesc" rows="3" placeholder="Brief description of what this material covers…"></textarea></div>
+        <div class="fg">
+          <label>Upload PDF File (optional)</label>
+          <input type="file" id="mFile" accept=".pdf,application/pdf" style="background:var(--g50);border:2px dashed var(--g200);border-radius:8px;padding:12px;width:100%;cursor:pointer"/>
+          <div style="font-size:12px;color:var(--g400);margin-top:5px">Max 50MB · PDF only. Leave blank to add file later.</div>
+        </div>
+        <div class="btn-row"><button class="btn btn-blue" onclick="saveMaterial()">💾 Save Material</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ JOBS TAB ══════════ -->
+  <div class="tab-content" id="tab-jobs">
+    <!-- JOB LIST PANEL -->
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">💼 Job Vacancies</div>
+        <button class="btn btn-blue btn-sm" onclick="showJobForm()">+ Post New Job</button>
+      </div>
+      <div class="pb">
+        <div id="adminJobsList" style="display:flex;flex-direction:column;gap:12px">
+          <div style="text-align:center;padding:24px;color:var(--g400)">Loading jobs…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREATE / EDIT JOB FORM -->
+    <div class="panel" id="jobForm" style="display:none">
+      <div class="ph">
+        <div class="pt" id="jobFormTitle">➕ Post New Vacancy</div>
+        <button class="btn btn-outline btn-sm" onclick="hideJobForm()">Cancel</button>
+      </div>
+      <div class="pb">
+        <input type="hidden" id="editJobId"/>
+        <div class="fg-row">
+          <div class="fg"><label>Job Title *</label><input type="text" id="jTitle" placeholder="e.g. Frontend Developer"/></div>
+          <div class="fg"><label>Company Name</label><input type="text" id="jCompany" placeholder="EduVault Nigeria"/></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Location</label><input type="text" id="jLocation" placeholder="Lagos / Remote"/></div>
+          <div class="fg"><label>Job Type</label>
+            <select id="jType">
+              <option>Full-time</option><option>Part-time</option>
+              <option>Contract</option><option>Internship</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Category</label>
+            <select id="jCat">
+              <option>Technology</option><option>Education</option>
+              <option>Operations</option><option>Marketing</option>
+              <option>Finance</option><option>Design</option><option>General</option>
+            </select>
+          </div>
+          <div class="fg"><label>Salary Range</label><input type="text" id="jSalary" placeholder="e.g. ₦150,000 – ₦250,000/month"/></div>
+        </div>
+        <div class="fg"><label>Application Deadline</label><input type="date" id="jDeadline"/></div>
+        <div class="fg"><label>Job Description *</label><textarea id="jDesc" rows="4" placeholder="Describe the role, responsibilities, and ideal candidate…"></textarea></div>
+        <div class="fg"><label>Requirements (one per line)</label><textarea id="jReqs" rows="4" placeholder="3+ years experience&#10;Strong communication skills&#10;Degree in relevant field"></textarea></div>
+        <div class="fg"><label>Benefits / Perks (one per line)</label><textarea id="jBens" rows="3" placeholder="Remote work&#10;Health insurance&#10;Competitive salary"></textarea></div>
+        <div class="btn-row">
+          <button class="btn btn-blue" onclick="saveJob()">💾 Publish Job</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPLICATIONS VIEWER -->
+    <div class="panel" id="applicationsPanel" style="display:none">
+      <div class="ph">
+        <div class="pt">📋 Applications — <span id="appsPanelTitle"></span></div>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('applicationsPanel').style.display='none'">Close</button>
+      </div>
+      <div class="pb">
+        <div id="appsList" style="display:flex;flex-direction:column;gap:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ SCHOOLS TAB ══════════ -->
+  <div class="tab-content" id="tab-schools">
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">🏫 School Management</div>
+        <button class="btn btn-blue btn-sm" onclick="showAddSchool()">+ Add School</button>
+      </div>
+      <div class="pb">
+        <p style="font-size:13px;color:var(--g600);margin-bottom:20px">Add schools and upload their past question papers. Students can browse by school name, state, and subject.</p>
+        <div id="schoolsList" style="display:flex;flex-direction:column;gap:12px">
+          <div style="text-align:center;padding:32px;color:var(--g400)">Loading schools…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD / EDIT SCHOOL FORM -->
+    <div class="panel" id="schoolForm" style="display:none">
+      <div class="ph">
+        <div class="pt" id="schoolFormTitle">➕ Add New School</div>
+        <button class="btn btn-outline btn-sm" onclick="hideSchoolForm()">Cancel</button>
+      </div>
+      <div class="pb">
+        <input type="hidden" id="editSchoolId"/>
+        <div class="fg-row">
+          <div class="fg"><label>School Name *</label><input type="text" id="sName" placeholder="e.g. Government College Umuahia"/></div>
+          <div class="fg"><label>State</label><input type="text" id="sState" placeholder="e.g. Abia State"/></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>School Type</label><select id="sType"><option value="secondary">Secondary School</option><option value="university">University</option><option value="polytechnic">Polytechnic</option><option value="college">College of Education</option></select></div>
+          <div class="fg"><label>Website (optional)</label><input type="text" id="sWebsite" placeholder="https://..."/></div>
+        </div>
+        <div class="fg"><label>Description</label><textarea id="sDesc" rows="2" placeholder="Brief description of the school…"></textarea></div>
+        <div class="fg"><label>School Logo (optional)</label><input type="file" id="sLogo" accept="image/*" style="background:var(--g50);border:1.5px dashed var(--g200);border-radius:8px;padding:10px;width:100%;cursor:pointer"/></div>
+        <div class="btn-row">
+          <button class="btn btn-blue" onclick="saveSchool()">💾 Save School</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPLOAD PAPERS FORM -->
+    <div class="panel" id="papersUploadForm" style="display:none">
+      <div class="ph">
+        <div class="pt">📤 Upload Past Question Paper</div>
+        <button class="btn btn-outline btn-sm" onclick="hidePapersForm()">Done</button>
+      </div>
+      <div class="pb">
+        <div style="background:var(--b0);border:1px solid var(--b1);border-radius:8px;padding:12px 16px;margin-bottom:18px">
+          <strong style="font-size:14px;color:var(--b9)" id="uploadSchoolName">School Name</strong>
+        </div>
+        <input type="hidden" id="uploadSchoolId"/>
+        <div class="fg-row">
+          <div class="fg"><label>Subject *</label><input type="text" id="pSubject" placeholder="e.g. Mathematics"/></div>
+          <div class="fg"><label>Year *</label><input type="text" id="pYear" placeholder="e.g. 2023"/></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Exam Type</label><input type="text" id="pExamType" placeholder="e.g. Internal, WAEC, 3rd Term"/></div>
+          <div class="fg"><label>Class / Level</label><input type="text" id="pClass" placeholder="e.g. SS3, Year 3"/></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Price (₦) — 0 for FREE</label><input type="number" id="pPrice" value="0" min="0"/></div>
+          <div class="fg"><label>Description (optional)</label><input type="text" id="pDesc" placeholder="e.g. Theory and Objectives"/></div>
+        </div>
+        <div class="fg">
+          <label>PDF File *</label>
+          <input type="file" id="pFile" accept=".pdf,application/pdf" style="background:var(--g50);border:2px dashed var(--b3);border-radius:8px;padding:14px;width:100%;cursor:pointer"/>
+          <div style="font-size:12px;color:var(--g400);margin-top:6px">Max file size: 50MB. PDF only.</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-blue" id="uploadPaperBtn" onclick="uploadPaper()">📤 Upload Paper</button>
+        </div>
+        <div style="margin-top:20px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g400);margin-bottom:10px">Uploaded Papers</div>
+          <div id="uploadedPapersList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ USERS TAB ══════════ -->
+  <div class="tab-content" id="tab-users">
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">👥 Registered Users</div>
+        <button class="btn btn-outline btn-sm" onclick="loadUsers()">↺ Refresh</button>
+      </div>
+      <div class="pb">
+        <div style="display:flex;gap:12px;margin-bottom:20px">
+          <input type="text" id="userSearch" placeholder="Search by name or email…" oninput="filterUsers()" style="flex:1;border:1.5px solid var(--g200);border-radius:8px;padding:9px 13px;font-size:14px;outline:none;font-family:Inter,sans-serif"/>
+        </div>
+        <div id="usersTable"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ NOTICE TAB ══════════ -->
+  <div class="tab-content" id="tab-notice">
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">📢 Live Notice Ticker</div>
+        <div class="status-badge on" id="noticeStatusBadge"><span class="sdot on" id="noticeDot"></span><span id="noticeStatusText">LIVE</span></div>
+      </div>
+      <div class="pb">
+        <div class="toggle-row">
+          <div class="tl"><h4>Enable Notice Ticker</h4><p>Instantly shows/hides the scrolling banner for all visitors</p></div>
+          <label class="toggle"><input type="checkbox" id="noticeEnabled" onchange="updateNoticeBadge()"><span class="tslider"></span></label>
+        </div>
+        <div style="margin:20px 0 8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g400)">Preview</div>
+        <div class="notice-preview" id="noticePreview">
+          <div class="np-label"><span class="np-dot"></span>LIVE NOTICE</div>
+          <div class="np-scroll"><div class="np-track" id="noticePrevTrack"></div></div>
+        </div>
+        <div class="fg">
+          <label>Messages (scrolled through)</label>
+          <div class="list-items" id="noticeMsgList"></div>
+          <div class="add-row"><input type="text" id="noticeMsgInput" placeholder="Add a new notice message…" onkeydown="if(event.key==='Enter')addNoticeMsg()"/><button class="btn btn-blue btn-sm" onclick="addNoticeMsg()">+ Add</button></div>
+        </div>
+        <div class="fg-row" style="margin-top:4px">
+          <div class="fg"><label>Background Colour</label><div class="cprow"><input type="color" id="noticeBg" value="#1d4ed8" oninput="updateNoticePreview()"><span class="cv" id="noticeBgVal">#1d4ed8</span></div></div>
+          <div class="fg"><label>Text Colour</label><div class="cprow"><input type="color" id="noticeFg" value="#ffffff" oninput="updateNoticePreview()"><span class="cv" id="noticeFgVal">#ffffff</span></div></div>
+        </div>
+        <div class="fg"><label>Scroll Speed — <span id="speedLabel">40 px/s (normal)</span></label><div style="display:flex;align-items:center;gap:12px"><span style="font-size:12px;color:var(--g400)">Slow</span><input type="range" id="speedRange" min="15" max="120" value="40" oninput="updateSpeedLabel()"><span style="font-size:12px;color:var(--g400)">Fast</span></div></div>
+        <div class="btn-row"><button class="btn btn-blue" onclick="saveNotice()">💾 Save & Publish</button><button class="btn btn-outline" onclick="loadNotice()">↺ Reload from Server</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ CBT TAB ══════════ -->
+  <div class="tab-content" id="tab-cbt">
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">🖥 CBT Practice</div>
+        <div class="status-badge on" id="cbt-badge-status"><span class="sdot on" id="cbt-dot"></span><span id="cbt-status-text">Visible</span></div>
+      </div>
+      <div class="pb">
+        <div class="toggle-row">
+          <div class="tl"><h4>Show CBT Practice Section</h4><p>Toggle this section's visibility on the storefront</p></div>
+          <label class="toggle"><input type="checkbox" id="cbt-enabled" onchange="updateFeatureStatus('cbt')"><span class="tslider"></span></label>
+        </div>
+        <div class="divider"></div>
+        <div class="fg-row">
+          <div class="fg"><label>Section Title</label><input type="text" id="cbt-subtitle" placeholder="e.g. Simulate Real Exam Conditions"/></div>
+          <div class="fg"><label>Button Text</label><input type="text" id="cbt-buttonText" placeholder="e.g. Start Practicing Free"/></div>
+        </div>
+        <div class="fg"><label>Description</label><textarea id="cbt-description" rows="3"></textarea></div>
+        <div class="fg"><label>Button Link / URL</label><input type="text" id="cbt-link" placeholder="https://... or #cbt"/></div>
+        <div class="fg"><label>Badge Label (e.g. "Free Trial")</label><input type="text" id="cbt-badge" placeholder="Free Trial"/></div>
+        <div class="divider"></div>
+        <div class="fg">
+          <label>Stats (value | label per line)</label>
+          <p class="section-sub">Enter each stat on a new line as: value | label</p>
+          <textarea id="cbt-stats" rows="4" placeholder="500+ | Practice Tests&#10;10,000+ | Questions&#10;89% | Avg. Pass Rate"></textarea>
+        </div>
+        <div class="fg">
+          <label>Subjects (one per line)</label>
+          <textarea id="cbt-subjects" rows="4" placeholder="Mathematics&#10;English Language&#10;Physics"></textarea>
+        </div>
+        <div class="btn-row"><button class="btn btn-blue" onclick="saveFeature('cbt')">💾 Save CBT Settings</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ VIDEOS TAB ══════════ -->
+  <div class="tab-content" id="tab-videos">
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">🎬 Video Lessons</div>
+        <div class="status-badge on" id="videos-badge-status"><span class="sdot on" id="videos-dot"></span><span id="videos-status-text">Visible</span></div>
+      </div>
+      <div class="pb">
+        <div class="toggle-row">
+          <div class="tl"><h4>Show Video Lessons Section</h4><p>Toggle this section's visibility on the storefront</p></div>
+          <label class="toggle"><input type="checkbox" id="videos-enabled" onchange="updateFeatureStatus('videos')"><span class="tslider"></span></label>
+        </div>
+        <div class="divider"></div>
+        <div class="fg-row">
+          <div class="fg"><label>Section Title</label><input type="text" id="videos-subtitle" placeholder="Learn from Top Nigerian Teachers"/></div>
+          <div class="fg"><label>Button Text</label><input type="text" id="videos-buttonText" placeholder="Watch Lessons"/></div>
+        </div>
+        <div class="fg"><label>Description</label><textarea id="videos-description" rows="3"></textarea></div>
+        <div class="fg"><label>Button Link / URL</label><input type="text" id="videos-link" placeholder="https://... or #videos"/></div>
+        <div class="divider"></div>
+        <div class="fg">
+          <label>Video Course Cards</label>
+          <p class="section-sub">Edit each course below. Icon uses an emoji.</p>
+          <div class="vi-list" id="vi-list"></div>
+          <button class="btn btn-outline btn-sm" onclick="addVideoItem()">+ Add Course</button>
+        </div>
+        <div class="btn-row"><button class="btn btn-blue" onclick="saveFeature('videos')">💾 Save Video Settings</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ NOTES TAB ══════════ -->
+  <div class="tab-content" id="tab-notes">
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">📓 Study Notes</div>
+        <div class="status-badge on" id="notes-badge-status"><span class="sdot on" id="notes-dot"></span><span id="notes-status-text">Visible</span></div>
+      </div>
+      <div class="pb">
+        <div class="toggle-row">
+          <div class="tl"><h4>Show Study Notes Section</h4><p>Toggle this section's visibility on the storefront</p></div>
+          <label class="toggle"><input type="checkbox" id="notes-enabled" onchange="updateFeatureStatus('notes')"><span class="tslider"></span></label>
+        </div>
+        <div class="divider"></div>
+        <div class="fg-row">
+          <div class="fg"><label>Section Title</label><input type="text" id="notes-subtitle" placeholder="Concise, Exam-Focused Summaries"/></div>
+          <div class="fg"><label>Button Text</label><input type="text" id="notes-buttonText" placeholder="Browse Study Notes"/></div>
+        </div>
+        <div class="fg"><label>Description</label><textarea id="notes-description" rows="3"></textarea></div>
+        <div class="fg"><label>Button Link / URL</label><input type="text" id="notes-link" placeholder="https://... or #notes"/></div>
+        <div class="divider"></div>
+        <div class="fg">
+          <label>Feature Bullet Points (one per line)</label>
+          <p class="section-sub">Each line becomes a highlighted feature chip in the grid</p>
+          <textarea id="notes-features" rows="6" placeholder="Covers full WAEC & JAMB syllabus&#10;Written by experienced teachers&#10;Downloadable PDF format"></textarea>
+        </div>
+        <div class="btn-row"><button class="btn btn-blue" onclick="saveFeature('notes')">💾 Save Notes Settings</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ AI TAB ══════════ -->
+  <div class="tab-content" id="tab-ai">
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">🤖 AI Study Helper</div>
+        <div class="status-badge on" id="ai-badge-status"><span class="sdot on" id="ai-dot"></span><span id="ai-status-text">Visible</span></div>
+      </div>
+      <div class="pb">
+        <div class="toggle-row">
+          <div class="tl"><h4>Show AI Study Helper Section</h4><p>Toggle this section's visibility on the storefront</p></div>
+          <label class="toggle"><input type="checkbox" id="ai-enabled" onchange="updateFeatureStatus('ai')"><span class="tslider"></span></label>
+        </div>
+        <div class="divider"></div>
+        <div class="fg-row">
+          <div class="fg"><label>Section Title</label><input type="text" id="ai-subtitle" placeholder="Your Personal 24/7 Tutor"/></div>
+          <div class="fg"><label>Button Text</label><input type="text" id="ai-buttonText" placeholder="Try AI Helper Now"/></div>
+        </div>
+        <div class="fg"><label>Description</label><textarea id="ai-description" rows="3"></textarea></div>
+        <div class="fg"><label>Button Link / URL</label><input type="text" id="ai-link" placeholder="https://... or #ai-helper"/></div>
+        <div class="divider"></div>
+        <div class="fg">
+          <label>Capability Cards (icon + text)</label>
+          <p class="section-sub">Edit each capability below. Use an emoji for the icon field.</p>
+          <div class="cap-list" id="cap-list"></div>
+          <button class="btn btn-outline btn-sm" onclick="addCapItem()">+ Add Capability</button>
+        </div>
+        <div class="btn-row"><button class="btn btn-blue" onclick="saveFeature('ai')">💾 Save AI Settings</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ PREMIUM TAB ══════════ -->
+  <div class="tab-content" id="tab-premium">
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">👑 Premium Plan</div>
+        <div class="status-badge on" id="premium-badge-status"><span class="sdot on" id="premium-dot"></span><span id="premium-status-text">Visible</span></div>
+      </div>
+      <div class="pb">
+        <div class="toggle-row">
+          <div class="tl"><h4>Show Premium Plan Section</h4><p>Toggle this section's visibility on the storefront</p></div>
+          <label class="toggle"><input type="checkbox" id="premium-enabled" onchange="updateFeatureStatus('premium')"><span class="tslider"></span></label>
+        </div>
+        <div class="divider"></div>
+        <div class="fg-row">
+          <div class="fg"><label>Section Title</label><input type="text" id="premium-subtitle" placeholder="Unlimited Access to Everything"/></div>
+          <div class="fg"><label>Button Text</label><input type="text" id="premium-buttonText" placeholder="Get Premium Access"/></div>
+        </div>
+        <div class="fg"><label>Description</label><textarea id="premium-description" rows="3"></textarea></div>
+        <div class="fg"><label>Guarantee Text</label><input type="text" id="premium-guaranteeText" placeholder="7-day money-back guarantee. No questions asked."/></div>
+        <div class="divider"></div>
+        <div class="fg">
+          <label>Pricing Plans</label>
+          <p class="section-sub">Edit the three pricing tiers. Mark one as "Most Popular".</p>
+          <div class="plan-editors" id="planEditors"></div>
+        </div>
+        <div class="fg">
+          <label>Included Features (one per line)</label>
+          <p class="section-sub">Each line appears as a ✓ feature in the "Everything included" section</p>
+          <textarea id="premium-features" rows="8" placeholder="All past questions — WAEC, JAMB, NECO&#10;Unlimited CBT practice tests&#10;Full video lesson library"></textarea>
+        </div>
+        <div class="btn-row"><button class="btn btn-blue" onclick="saveFeature('premium')">💾 Save Premium Settings</button></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+  <!-- ══════════ SETTINGS TAB ══════════ -->
+  <div class="tab-content" id="tab-settings">
+    <div class="panel">
+      <div class="ph"><div class="pt">⚙️ Site Settings</div><button class="btn btn-outline btn-sm" onclick="loadAdminSettings()">↺ Reload</button></div>
+      <div class="pb">
+
+        <!-- ACCESS GATES -->
+        <div style="margin-bottom:24px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g400);margin-bottom:14px">🔐 Access Gates</div>
+          <div class="toggle-row">
+            <div class="tl"><h4>Study Notes require Login</h4><p>Users must sign in before accessing Study Notes</p></div>
+            <label class="toggle"><input type="checkbox" id="s_studyNotesRequireLogin"><span class="tslider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div class="tl"><h4>Video Lessons require Login</h4><p>Users must sign in before watching any video lesson</p></div>
+            <label class="toggle"><input type="checkbox" id="s_videoLessonsRequireLogin"><span class="tslider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div class="tl"><h4>CBT Full Access requires Login</h4><p>Non-logged-in users see limited CBT only</p></div>
+            <label class="toggle"><input type="checkbox" id="s_cbtFullAccessRequireLogin"><span class="tslider"></span></label>
+          </div>
+        </div>
+
+        <!-- FREE PLAN LIMITS -->
+        <div style="margin-bottom:24px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g400);margin-bottom:14px">⏱ Free Plan Limits</div>
+          <div class="fg-row">
+            <div class="fg"><label>Free Video Preview (minutes) — 0 = unlimited</label><input type="number" id="s_freeVideoDurationMinutes" min="0" max="60" placeholder="5"/></div>
+            <div class="fg"><label>Free CBT Questions per session — 0 = unlimited</label><input type="number" id="s_freeCBTQuestionsLimit" min="0" placeholder="10"/></div>
+          </div>
+          <div class="fg" style="max-width:300px"><label>Free CBT Time Limit (minutes) — 0 = unlimited</label><input type="number" id="s_freeCBTTimeLimit" min="0" placeholder="15"/></div>
+        </div>
+
+        <!-- WATERMARK / STAMP -->
+        <div style="margin-bottom:24px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g400);margin-bottom:14px">🔏 EduVault Watermark / Stamp</div>
+          <div class="toggle-row">
+            <div class="tl"><h4>Enable Stamp on Downloads</h4><p>Add an EduVault watermark to all downloaded documents</p></div>
+            <label class="toggle"><input type="checkbox" id="s_stampEnabled"><span class="tslider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div class="tl"><h4>Stamp Free Downloads Only</h4><p>When ON: stamp only free files. When OFF: stamp all downloads including paid</p></div>
+            <label class="toggle"><input type="checkbox" id="s_stampFreeOnly"><span class="tslider"></span></label>
+          </div>
+          <div class="fg" style="max-width:340px;margin-top:12px"><label>Stamp Text / Watermark Label</label><input type="text" id="s_stampText" placeholder="EduVault.ng"/></div>
+        </div>
+
+        <!-- COMMON ENTRANCE -->
+        <div style="margin-bottom:24px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g400);margin-bottom:14px">🎓 Common Entrance Section</div>
+          <div class="toggle-row">
+            <div class="tl"><h4>Show Common Entrance Section</h4><p>Display Common Entrance past questions in the menu and on the site</p></div>
+            <label class="toggle"><input type="checkbox" id="s_commonEntranceEnabled"><span class="tslider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div class="tl"><h4>Allow PDF Download for CE Papers</h4><p>When OFF: users can only view papers in the secure online viewer — no download button. When ON: download is allowed for free papers.</p></div>
+            <label class="toggle"><input type="checkbox" id="s_ceDownloadEnabled"><span class="tslider"></span></label>
+          </div>
+          <div class="fg" style="margin-top:12px"><label>Section Description</label><textarea id="s_commonEntranceDescription" rows="2" placeholder="Common Entrance past questions for top secondary schools across Nigeria."></textarea></div>
+        </div>
+
+        <!-- PREMIUM VISIBILITY -->
+        <div style="margin-bottom:24px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g400);margin-bottom:14px">👑 Premium Plan Visibility</div>
+          <div class="toggle-row">
+            <div class="tl"><h4>Premium in Menu / Account Only</h4><p>When ON: Premium link is shown only in the site menu and user account area — not in the main content sections</p></div>
+            <label class="toggle"><input type="checkbox" id="s_premiumInMenuOnly"><span class="tslider"></span></label>
+          </div>
+        </div>
+
+        <!-- UPLOAD FORMATS -->
+        <div style="margin-bottom:24px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g400);margin-bottom:14px">📤 Accepted Upload Formats</div>
+          <div style="background:var(--b0);border:1px solid var(--b1);border-radius:10px;padding:16px 18px">
+            <div style="font-size:13px;color:var(--b8);line-height:1.8">
+              The server accepts <strong>all file formats</strong> for uploads — PDF, DOC, DOCX, PPT, PPTX, XLS, XLSX, images (PNG, JPG, WebP), video files (MP4, MOV), audio (MP3), and more.<br>
+              <span style="color:var(--g400);font-size:12px;margin-top:6px;display:block">Max file size: <strong>100MB</strong> per file. Change in <code style="background:var(--g100);padding:1px 6px;border-radius:4px">server.js</code> → multer limits.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-blue" onclick="saveSettings()">💾 Save All Settings</button>
+          <button class="btn btn-outline" onclick="loadAdminSettings()">↺ Reset from Server</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ THEME TAB ══════════ -->
+  <div class="tab-content" id="tab-theme">
+
+    <!-- PRESET THEMES -->
+    <div class="panel">
+      <div class="ph"><div class="pt">🎨 Preset Themes</div></div>
+      <div class="pb">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:18px" id="themePresets">
+          <!-- Rendered by JS -->
+        </div>
+        <div style="font-size:12px;color:var(--g400)">Click a preset to apply it instantly. Then fine-tune with the custom editor below.</div>
+      </div>
+    </div>
+
+    <!-- CUSTOM EDITOR -->
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">🖌 Custom Theme Editor</div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-blue btn-sm" onclick="saveTheme()">💾 Save & Apply</button>
+          <button class="btn btn-outline btn-sm" onclick="previewTheme()">👁 Preview</button>
+          <button class="btn btn-outline btn-sm" onclick="resetTheme()" style="color:#dc2626;border-color:#fecaca">↺ Reset</button>
+        </div>
+      </div>
+      <div class="pb">
+
+        <!-- PRIMARY PALETTE -->
+        <div style="margin-bottom:22px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g400);margin-bottom:14px">🎨 Primary Color Palette</div>
+          <div style="background:var(--g50);border:1px solid var(--g200);border-radius:10px;padding:16px;margin-bottom:12px">
+            <div style="font-size:13px;font-weight:600;color:var(--b9);margin-bottom:10px">Quick Primary Color</div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <input type="color" id="quickPrimary" value="#1d4ed8" oninput="generatePalette(this.value)" style="width:52px;height:52px;border:none;border-radius:8px;cursor:pointer;padding:2px;background:none"/>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--b9)">Pick main brand color → auto-generates full palette</div>
+                <div style="font-size:12px;color:var(--g400);margin-top:2px">or manually set each shade below</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px">
+            <div class="fg"><label>Darkest (900)</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_primary900" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_primary900t" placeholder="#0a1628" oninput="syncColor(this,'t_primary900')" style="flex:1"/></div></div>
+            <div class="fg"><label>Very Dark (800)</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_primary800" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_primary800t" placeholder="#0f2044" oninput="syncColor(this,'t_primary800')" style="flex:1"/></div></div>
+            <div class="fg"><label>Dark (700)</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_primary700" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_primary700t" placeholder="#1a3a6e" oninput="syncColor(this,'t_primary700')" style="flex:1"/></div></div>
+            <div class="fg"><label>Base (600) — Buttons</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_primary600" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_primary600t" placeholder="#1d4ed8" oninput="syncColor(this,'t_primary600')" style="flex:1"/></div></div>
+            <div class="fg"><label>Medium (500)</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_primary500" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_primary500t" placeholder="#2563eb" oninput="syncColor(this,'t_primary500')" style="flex:1"/></div></div>
+            <div class="fg"><label>Light (300) — Accents</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_primary300" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_primary300t" placeholder="#93c5fd" oninput="syncColor(this,'t_primary300')" style="flex:1"/></div></div>
+            <div class="fg"><label>Very Light (50) — Backgrounds</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_primary50" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_primary50t" placeholder="#eff6ff" oninput="syncColor(this,'t_primary50')" style="flex:1"/></div></div>
+          </div>
+        </div>
+
+        <!-- ACCENT + SURFACES -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:22px">
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g400);margin-bottom:14px">✨ Accent Color</div>
+            <div class="fg"><label>Accent (badges, highlights)</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_accent" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_accentt" placeholder="#db2777" oninput="syncColor(this,'t_accent')" style="flex:1"/></div></div>
+            <div class="fg"><label>Accent Light (bg)</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_accentLight" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_accentLightt" placeholder="#fdf2f8" oninput="syncColor(this,'t_accentLight')" style="flex:1"/></div></div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g400);margin-bottom:14px">🌐 Surfaces</div>
+            <div class="fg"><label>Page Background</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_pageBg" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_pageBgt" placeholder="#f8fafc" oninput="syncColor(this,'t_pageBg')" style="flex:1"/></div></div>
+            <div class="fg"><label>Card / White Background</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_cardBg" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_cardBgt" placeholder="#ffffff" oninput="syncColor(this,'t_cardBg')" style="flex:1"/></div></div>
+            <div class="fg"><label>Border Color</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_borderColor" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_borderColort" placeholder="#e2e8f0" oninput="syncColor(this,'t_borderColor')" style="flex:1"/></div></div>
+          </div>
+        </div>
+
+        <!-- NAV + HERO -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:22px">
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g400);margin-bottom:14px">🧭 Navigation Bar</div>
+            <div class="fg"><label>Nav Background</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_navBg" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_navBgt" placeholder="#ffffff" oninput="syncColor(this,'t_navBg')" style="flex:1"/></div></div>
+            <div class="fg"><label>Nav Text Color</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_navText" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_navTextt" placeholder="#1e293b" oninput="syncColor(this,'t_navText')" style="flex:1"/></div></div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g400);margin-bottom:14px">🌅 Hero Gradient</div>
+            <div class="fg"><label>Hero Gradient From</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_heroFrom" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_heroFromt" placeholder="#0a1628" oninput="syncColor(this,'t_heroFrom')" style="flex:1"/></div></div>
+            <div class="fg"><label>Hero Gradient To</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="t_heroTo" style="width:36px;height:36px;border:none;border-radius:6px;cursor:pointer;padding:1px"/><input type="text" id="t_heroTot" placeholder="#1a3a6e" oninput="syncColor(this,'t_heroTo')" style="flex:1"/></div></div>
+            <!-- Live preview -->
+            <div style="height:48px;border-radius:8px;margin-top:8px;transition:all .3s" id="heroPreviewBar"></div>
+          </div>
+        </div>
+
+        <!-- TYPOGRAPHY + SHAPE -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:22px">
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g400);margin-bottom:14px">🔤 Typography</div>
+            <div class="fg">
+              <label>Body Font</label>
+              <select id="t_fontBody" style="width:100%;border:1.5px solid var(--g200);border-radius:9px;padding:10px 14px;font-size:14px;outline:none;font-family:Inter,sans-serif;background:white;color:var(--g800)">
+                <option value="Inter">Inter (Default)</option>
+                <option value="Roboto">Roboto</option>
+                <option value="Open Sans">Open Sans</option>
+                <option value="Lato">Lato</option>
+                <option value="Poppins">Poppins</option>
+                <option value="Nunito">Nunito</option>
+                <option value="Source Sans Pro">Source Sans Pro</option>
+                <option value="DM Sans">DM Sans</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Heading Font</label>
+              <select id="t_fontHeading" style="width:100%;border:1.5px solid var(--g200);border-radius:9px;padding:10px 14px;font-size:14px;outline:none;font-family:Inter,sans-serif;background:white;color:var(--g800)">
+                <option value="Playfair Display">Playfair Display (Default)</option>
+                <option value="Merriweather">Merriweather</option>
+                <option value="Lora">Lora</option>
+                <option value="Inter">Inter (Sans)</option>
+                <option value="Poppins">Poppins (Sans)</option>
+                <option value="Nunito">Nunito (Rounded)</option>
+                <option value="DM Serif Display">DM Serif Display</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g400);margin-bottom:14px">⬛ Border Radius</div>
+            <div class="fg">
+              <label>Corner Roundness</label>
+              <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+                <span style="font-size:12px;color:var(--g400)">Sharp</span>
+                <input type="range" id="t_radiusScale" min="0" max="2" step="0.1" value="1" oninput="document.getElementById('radiusVal').textContent=this.value" style="flex:1"/>
+                <span style="font-size:12px;color:var(--g400)">Round</span>
+              </div>
+              <div style="text-align:center;font-size:12px;color:var(--g400);margin-top:4px">Value: <span id="radiusVal">1</span></div>
+              <!-- Preview corners -->
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <div style="flex:1;height:36px;background:var(--b0);border:1px solid var(--b1);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--b7)">Sharp</div>
+                <div style="flex:1;height:36px;background:var(--b0);border:1px solid var(--b1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--b7)">Default</div>
+                <div style="flex:1;height:36px;background:var(--b0);border:1px solid var(--b1);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--b7)">Round</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUSTOM CSS -->
+        <div style="margin-bottom:18px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g400);margin-bottom:10px">💻 Custom CSS</div>
+          <textarea id="t_customCSS" rows="6" style="width:100%;border:1.5px solid var(--g200);border-radius:9px;padding:12px 14px;font-size:13px;font-family:'Courier New',monospace;outline:none;resize:vertical;color:var(--g800);transition:all .2s" placeholder="/* Add any custom CSS overrides here */&#10;nav { border-bottom: 3px solid var(--blue-600); }&#10;.hero { background: linear-gradient(135deg, #1e1b4b, #7c3aed); }"></textarea>
+          <div style="font-size:11px;color:var(--g400);margin-top:5px">Custom CSS is injected into every page after the theme variables. Use CSS custom properties like <code style="background:var(--g100);padding:1px 5px;border-radius:3px">var(--blue-600)</code>.</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-blue" onclick="saveTheme()">💾 Save & Apply to Live Site</button>
+          <button class="btn btn-outline" onclick="previewTheme()">👁 Preview in New Tab</button>
+          <button class="btn btn-outline" onclick="exportTheme()">📋 Export JSON</button>
+          <button class="btn btn-outline" onclick="resetTheme()" style="color:#dc2626;border-color:#fecaca">↺ Reset to Default</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MARKETPLACE TAB ══════════ -->
+  <div class="tab-content" id="tab-marketplace">
+
+    <!-- PRODUCTS LIST -->
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">🛒 Marketplace Products</div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-blue btn-sm" onclick="showMktForm()">+ Add Product/Service</button>
+          <a href="/shop.html" target="_blank" class="btn btn-outline btn-sm">👁 View Shop</a>
+        </div>
+      </div>
+      <div class="pb">
+        <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" id="mf_all" onclick="filterMktType('all',this)" style="background:var(--b6);color:white;border-color:var(--b6)">All</button>
+          <button class="btn btn-outline btn-sm" id="mf_physical" onclick="filterMktType('physical',this)">📦 Physical</button>
+          <button class="btn btn-outline btn-sm" id="mf_digital" onclick="filterMktType('digital',this)">💾 Digital</button>
+          <button class="btn btn-outline btn-sm" id="mf_service" onclick="filterMktType('service',this)">🎓 Services</button>
+        </div>
+        <div id="mktItemsList" style="display:flex;flex-direction:column;gap:10px"><div style="text-align:center;padding:20px;color:var(--g400)">Loading…</div></div>
+      </div>
+    </div>
+
+    <!-- ADD/EDIT FORM -->
+    <div class="panel" id="mktItemForm" style="display:none">
+      <div class="ph"><div class="pt" id="mktFormTitle">➕ Add Product / Service</div><button class="btn btn-outline btn-sm" onclick="hideMktForm()">Cancel</button></div>
+      <div class="pb">
+        <input type="hidden" id="mkt_editId"/>
+        <div class="fg-row">
+          <div class="fg"><label>Product Title *</label><input type="text" id="mkt_title" placeholder="e.g. School Uniform Set — JSS 1"/></div>
+          <div class="fg"><label>Seller / Brand</label><input type="text" id="mkt_seller" placeholder="EduVault Store"/></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg">
+            <label>Category</label>
+            <select id="mkt_category"><!-- filled by JS --></select>
+          </div>
+          <div class="fg">
+            <label>Product Type</label>
+            <select id="mkt_type">
+              <option value="physical">📦 Physical Product</option>
+              <option value="digital">💾 Digital / Download</option>
+              <option value="service">🎓 Service</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Price (₦) *</label><input type="number" id="mkt_price" min="0" placeholder="5000"/></div>
+          <div class="fg"><label>Stock (0 = unlimited/service)</label><input type="number" id="mkt_stock" min="0" value="0"/></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Delivery Days (0 = instant)</label><input type="number" id="mkt_delivery" min="0" value="3"/></div>
+          <div class="fg" style="display:flex;align-items:flex-end;gap:10px;padding-bottom:2px">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--g600)"><input type="checkbox" id="mkt_featured"/> ⭐ Featured product</label>
+          </div>
+        </div>
+        <div class="fg"><label>Description</label><textarea id="mkt_desc" rows="3" placeholder="What does this product include? Who is it for?"></textarea></div>
+        <div class="fg"><label>Tags (comma-separated)</label><input type="text" id="mkt_tags" placeholder="Uniform, Primary, School, Lagos"/></div>
+        <div class="fg">
+          <label>Product Images (up to 8, max 20MB each)</label>
+          <input type="file" id="mkt_images" accept="image/*" multiple style="border:2px dashed var(--g200);border-radius:8px;padding:10px;width:100%;cursor:pointer;background:var(--g50)"/>
+          <div style="font-size:11px;color:var(--g400);margin-top:4px">JPG, PNG, WebP recommended · First image = main display</div>
+        </div>
+        <div class="fg">
+          <label>Product Variants (JSON — optional)</label>
+          <textarea id="mkt_variants" rows="3" placeholder='[{"name":"Size","options":["S","M","L","XL"]},{"name":"Color","options":["Blue","White","Grey"]}]' style="font-family:monospace;font-size:12px"></textarea>
+          <div style="font-size:11px;color:var(--g400);margin-top:4px">JSON array of variant groups. Leave blank if no variants.</div>
+        </div>
+        <div class="btn-row"><button class="btn btn-blue" onclick="saveMktItem()">💾 Save Product</button></div>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="panel">
+      <div class="ph"><div class="pt">📋 Marketplace Orders</div><button class="btn btn-outline btn-sm" onclick="loadMktData()">↺ Refresh</button></div>
+      <div class="pb">
+        <div id="mktOrdersList" style="display:flex;flex-direction:column;gap:10px"><div style="text-align:center;padding:20px;color:var(--g400)">Loading orders…</div></div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="panel">
+      <div class="ph"><div class="pt">🏷 Categories</div></div>
+      <div class="pb">
+        <div class="fg-row" style="margin-bottom:14px">
+          <div class="fg"><label>Category Name</label><input type="text" id="mkt_catName" placeholder="e.g. Lab Equipment"/></div>
+          <div class="fg"><label>Icon (emoji)</label><input type="text" id="mkt_catIcon" placeholder="🔬" maxlength="4"/></div>
+          <div class="fg" style="display:flex;align-items:flex-end"><button class="btn btn-blue" onclick="addMktCategory()">+ Add</button></div>
+        </div>
+        <div id="mktCatList" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════ TEACHERS TAB ══════════ -->
+  <div class="tab-content" id="tab-teachers">
+    <!-- PENDING SUBMISSIONS -->
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">⏳ Content Awaiting Approval <span id="pendingBadge" style="background:#fee2e2;color:#dc2626;font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px;margin-left:8px">0</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" onclick="loadTeacherData('all')" id="tf_all" style="background:var(--b6);color:white;border-color:var(--b6)">All</button>
+          <button class="btn btn-outline btn-sm" onclick="loadTeacherData('pending')" id="tf_pending">Pending</button>
+          <button class="btn btn-outline btn-sm" onclick="loadTeacherData('material')" id="tf_material">Materials</button>
+          <button class="btn btn-outline btn-sm" onclick="loadTeacherData('video')" id="tf_video">Videos</button>
+        </div>
+      </div>
+      <div class="pb">
+        <div id="submissionsPanel" style="display:flex;flex-direction:column;gap:12px">
+          <div style="text-align:center;padding:24px;color:var(--g400)">Loading submissions…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEACHERS LIST -->
+    <div class="panel">
+      <div class="ph">
+        <div class="pt">🧑‍🏫 Registered Teachers</div>
+        <button class="btn btn-outline btn-sm" onclick="loadTeachersList()">↺ Refresh</button>
+      </div>
+      <div class="pb">
+        <div id="teachersListPanel" style="display:flex;flex-direction:column;gap:10px">
+          <div style="text-align:center;padding:24px;color:var(--g400)">Loading teachers…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="admin-toast" id="adminToast"></div>
+
+<script>
+  let adminPass = '';
+  let noticeMessages = [];
+  let featuresData = {};
+
+  // ── AUTH ─────────────────────────────────────────
+  async function doLogin() {
+    const pw = document.getElementById('loginPass').value;
+    if (!pw) return;
+    const err = document.getElementById('loginErr');
+    try {
+      const r = await fetch('/api/admin/login', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ password: pw })
+      });
+      if (r.ok) { grantAccess(pw); err.style.display='none'; }
+      else { err.style.display='block'; document.getElementById('loginPass').value=''; }
+    } catch {
+      if (pw === 'eduvault2025') { grantAccess(pw); err.style.display='none'; }
+      else { err.style.display='block'; }
+    }
+  }
+  function grantAccess(pw) {
+    adminPass = pw;
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('adminApp').style.display = 'block';
+    init();
+  }
+  function logout() {
+    adminPass = '';
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('adminApp').style.display = 'none';
+    document.getElementById('loginPass').value = '';
+  }
+
+  // ── TABS ─────────────────────────────────────────
+  function switchTab(name, el) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    el.classList.add('active');
+    if (name === 'jobs') loadAdminJobs();
+    if (name === 'materials') loadAdminMaterials();
+    if (name === 'schools') loadAdminSchools();
+    if (name === 'users') loadUsers();
+    if (name === 'settings') loadAdminSettings();
+    if (name === 'theme') loadAdminTheme();
+    if (name === 'marketplace') loadMktData();
+    if (name === 'teachers') { loadTeacherData('all'); loadTeachersList(); }
+    if (name === 'secondary') loadSecMaterials();
+  }
+
+  // ── INIT ─────────────────────────────────────────
+  async function init() { await Promise.all([loadStats(), loadNotice(), loadFeatures()]); loadPendingCount(); buildThemePresets(); }
+
+  async function loadPendingCount() {
+    try {
+      const r = await fetch('/api/admin/submissions?status=pending', { headers:{'x-admin-password':adminPass} });
+      const data = await r.json();
+      const count = data.pending || 0;
+      if (count > 0) {
+        const btn = document.getElementById('teachersTabBtn');
+        if (btn) btn.innerHTML = `🧑‍🏫 Teachers <span style="background:#fee2e2;color:#dc2626;font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px;margin-left:4px">${count}</span>`;
+        const alertCard = document.getElementById('pendingSubsAlert');
+        const countEl = document.getElementById('pendingSubsCount');
+        if (alertCard) alertCard.style.display = 'block';
+        if (countEl) countEl.textContent = count;
+      }
+    } catch {}
+  }
+
+  // ── STATS ─────────────────────────────────────────
+  async function loadStats() {
+    try {
+      const r = await fetch('/api/admin/stats');
+      const d = await r.json();
+      document.getElementById('statsGrid').innerHTML = `
+        <div class="stat-b"><div class="sn">${d.totalProducts||0}</div><div class="sl">Products</div></div>
+        <div class="stat-b"><div class="sn">${d.completedOrders||0}</div><div class="sl">Orders</div></div>
+        <div class="stat-b"><div class="sn">${d.totalUsers||0}</div><div class="sl">Students</div></div>
+        <div class="stat-b"><div class="sn">${d.totalTeachers||0}</div><div class="sl">Teachers</div></div>
+        <div class="stat-b"><div class="sn" style="color:${(d.pendingSubmissions||0)>0?'#d97706':'inherit'}">${d.pendingSubmissions||0}</div><div class="sl">Pending Reviews</div></div>
+        <div class="stat-b"><div class="sn">${d.totalMaterials||0}</div><div class="sl">Materials</div></div>`;
+    } catch { toast('Could not load stats','err'); }
+  }
+
+  // ── NOTICE ────────────────────────────────────────
+  async function loadNotice() {
+    try {
+      const r = await fetch('/api/notice');
+      const d = await r.json();
+      document.getElementById('noticeEnabled').checked = d.enabled;
+      document.getElementById('noticeBg').value = d.bgColor || '#1d4ed8';
+      document.getElementById('noticeFg').value = d.textColor || '#ffffff';
+      document.getElementById('speedRange').value = d.speed || 40;
+      noticeMessages = [...(d.messages || [])];
+      updateNoticeBadge(); renderNoticeMsgs(); updateNoticePreview(); updateSpeedLabel();
+    } catch { toast('Cannot reach server — using defaults','err'); }
+  }
+  async function saveNotice() {
+    try {
+      const r = await fetch('/api/admin/notice', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ password:adminPass, enabled:document.getElementById('noticeEnabled').checked, messages:noticeMessages, bgColor:document.getElementById('noticeBg').value, textColor:document.getElementById('noticeFg').value, speed:parseInt(document.getElementById('speedRange').value) })
+      });
+      r.ok ? toast('✅ Notice saved & published!','ok') : toast('❌ Save failed','err');
+    } catch { toast('⚠ Cannot reach server','err'); }
+  }
+  function updateNoticeBadge() {
+    const on = document.getElementById('noticeEnabled').checked;
+    document.getElementById('noticeStatusBadge').className = 'status-badge ' + (on?'on':'off');
+    document.getElementById('noticeDot').className = 'sdot ' + (on?'on':'off');
+    document.getElementById('noticeStatusText').textContent = on ? 'LIVE' : 'OFF';
+  }
+  function updateNoticePreview() {
+    const bg = document.getElementById('noticeBg').value;
+    const fg = document.getElementById('noticeFg').value;
+    document.getElementById('noticeBgVal').textContent = bg;
+    document.getElementById('noticeFgVal').textContent = fg;
+    document.getElementById('noticePreview').style.background = bg;
+    const track = document.getElementById('noticePrevTrack');
+    track.style.color = fg;
+    const msgs = noticeMessages.length ? noticeMessages : ['Your notices appear here…'];
+    track.innerHTML = [...msgs,...msgs].map(m=>`<span class="np-item">${m}<span style="opacity:.3">✦</span></span>`).join('');
+  }
+  function updateSpeedLabel() { const v=document.getElementById('speedRange').value; document.getElementById('speedLabel').textContent=`${v} px/s (${v<25?'slow':v<50?'normal':v<80?'fast':'very fast'})`; }
+  function renderNoticeMsgs() {
+    const list = document.getElementById('noticeMsgList');
+    if (!noticeMessages.length) { list.innerHTML='<div style="text-align:center;padding:14px;color:var(--g400);font-size:13px">No messages. Add one below.</div>'; return; }
+    list.innerHTML = noticeMessages.map((m,i)=>`<div class="li-item"><span class="li-text">${m}</span><button class="li-del" onclick="removeNoticeMsg(${i})">×</button></div>`).join('');
+  }
+  function addNoticeMsg() { const i=document.getElementById('noticeMsgInput'); if(!i.value.trim())return; noticeMessages.push(i.value.trim()); i.value=''; renderNoticeMsgs(); updateNoticePreview(); }
+  function removeNoticeMsg(i) { noticeMessages.splice(i,1); renderNoticeMsgs(); updateNoticePreview(); }
+
+  // ── FEATURES ─────────────────────────────────────
+  async function loadFeatures() {
+    try {
+      const r = await fetch('/api/features');
+      featuresData = await r.json();
+      populateAllFeatureForms();
+      renderFeatureStatusGrid();
+    } catch { toast('Cannot load features from server','err'); }
+  }
+
+  function populateAllFeatureForms() {
+    populateCBT();
+    populateVideos();
+    populateNotes();
+    populateAI();
+    populatePremium();
+  }
+
+  function setVal(id, val) { const e=document.getElementById(id); if(e&&val!==undefined) e.value=val; }
+  function setChecked(id, val) { const e=document.getElementById(id); if(e) e.checked=val; }
+  function updateFeatureStatus(key) {
+    const on = document.getElementById(key+'-enabled').checked;
+    document.getElementById(key+'-badge-status').className='status-badge '+(on?'on':'off');
+    document.getElementById(key+'-dot').className='sdot '+(on?'on':'off');
+    document.getElementById(key+'-status-text').textContent=on?'Visible':'Hidden';
+  }
+
+  // CBT
+  function populateCBT() {
+    const d = featuresData.cbt || {};
+    setChecked('cbt-enabled', d.enabled!==false);
+    setVal('cbt-subtitle', d.subtitle);
+    setVal('cbt-description', d.description);
+    setVal('cbt-buttonText', d.buttonText);
+    setVal('cbt-link', d.link);
+    setVal('cbt-badge', d.badge);
+    if(d.stats) setVal('cbt-stats', d.stats.map(s=>s.value+'|'+s.label).join('\n'));
+    if(d.subjects) setVal('cbt-subjects', d.subjects.join('\n'));
+    updateFeatureStatus('cbt');
+  }
+  function saveFeature(key) {
+    const builders = { cbt:buildCBT, videos:buildVideos, notes:buildNotes, ai:buildAI, premium:buildPremium };
+    const payload = builders[key]();
+    if (!payload) return;
+    fetch('/api/admin/features/'+key, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({password:adminPass, ...payload})
+    }).then(r=>r.ok?toast('✅ '+key.toUpperCase()+' settings saved!','ok'):toast('❌ Save failed','err'))
+      .catch(()=>toast('⚠ Cannot reach server','err'));
+  }
+  function buildCBT() {
+    return {
+      enabled: document.getElementById('cbt-enabled').checked,
+      subtitle: document.getElementById('cbt-subtitle').value,
+      description: document.getElementById('cbt-description').value,
+      buttonText: document.getElementById('cbt-buttonText').value,
+      link: document.getElementById('cbt-link').value,
+      badge: document.getElementById('cbt-badge').value,
+      stats: document.getElementById('cbt-stats').value.split('\n').filter(Boolean).map(l=>{ const [v,lb]=l.split('|'); return {value:(v||'').trim(),label:(lb||'').trim()}; }),
+      subjects: document.getElementById('cbt-subjects').value.split('\n').map(s=>s.trim()).filter(Boolean)
+    };
+  }
+
+  // Videos
+  let videoItems = [];
+  function populateVideos() {
+    const d = featuresData.videos || {};
+    setChecked('videos-enabled', d.enabled!==false);
+    setVal('videos-subtitle', d.subtitle);
+    setVal('videos-description', d.description);
+    setVal('videos-buttonText', d.buttonText);
+    setVal('videos-link', d.link);
+    videoItems = d.items ? [...d.items] : [];
+    renderVideoItems();
+    updateFeatureStatus('videos');
+  }
+  function renderVideoItems() {
+    document.getElementById('vi-list').innerHTML = videoItems.map((v,i)=>`
+      <div class="vi-item">
+        <input type="text" value="${v.icon||'📹'}" placeholder="📹" onchange="videoItems[${i}].icon=this.value" title="Icon emoji"/>
+        <input type="text" value="${v.title||''}" placeholder="Course title" onchange="videoItems[${i}].title=this.value"/>
+        <input type="text" value="${v.teacher||''}" placeholder="Teacher name" onchange="videoItems[${i}].teacher=this.value"/>
+        <input type="number" value="${v.lessons||0}" placeholder="Lessons" onchange="videoItems[${i}].lessons=parseInt(this.value)" min="0"/>
+        <button class="btn btn-red btn-sm" onclick="removeVideoItem(${i})">×</button>
+      </div>`).join('');
+  }
+  function addVideoItem() { videoItems.push({icon:'📹',title:'New Course',teacher:'Teacher Name',lessons:10}); renderVideoItems(); }
+  function removeVideoItem(i) { videoItems.splice(i,1); renderVideoItems(); }
+  function buildVideos() {
+    return { enabled:document.getElementById('videos-enabled').checked, subtitle:document.getElementById('videos-subtitle').value, description:document.getElementById('videos-description').value, buttonText:document.getElementById('videos-buttonText').value, link:document.getElementById('videos-link').value, items:videoItems };
+  }
+
+  // Notes
+  function populateNotes() {
+    const d = featuresData.notes || {};
+    setChecked('notes-enabled', d.enabled!==false);
+    setVal('notes-subtitle', d.subtitle);
+    setVal('notes-description', d.description);
+    setVal('notes-buttonText', d.buttonText);
+    setVal('notes-link', d.link);
+    if(d.features) setVal('notes-features', d.features.join('\n'));
+    updateFeatureStatus('notes');
+  }
+  function buildNotes() {
+    return { enabled:document.getElementById('notes-enabled').checked, subtitle:document.getElementById('notes-subtitle').value, description:document.getElementById('notes-description').value, buttonText:document.getElementById('notes-buttonText').value, link:document.getElementById('notes-link').value, features:document.getElementById('notes-features').value.split('\n').map(s=>s.trim()).filter(Boolean) };
+  }
+
+  // AI
+  let capItems = [];
+  function populateAI() {
+    const d = featuresData.ai || {};
+    setChecked('ai-enabled', d.enabled!==false);
+    setVal('ai-subtitle', d.subtitle);
+    setVal('ai-description', d.description);
+    setVal('ai-buttonText', d.buttonText);
+    setVal('ai-link', d.link);
+    capItems = d.capabilities ? [...d.capabilities] : [];
+    renderCapItems();
+    updateFeatureStatus('ai');
+  }
+  function renderCapItems() {
+    document.getElementById('cap-list').innerHTML = capItems.map((c,i)=>`
+      <div class="cap-item">
+        <input class="cap-icon-input" type="text" value="${c.icon||'💡'}" placeholder="💡" onchange="capItems[${i}].icon=this.value" title="Emoji icon"/>
+        <input class="cap-text-input" type="text" value="${c.text||''}" placeholder="Capability description" onchange="capItems[${i}].text=this.value"/>
+        <button class="btn btn-red btn-sm" onclick="removeCapItem(${i})">×</button>
+      </div>`).join('');
+  }
+  function addCapItem() { capItems.push({icon:'💡',text:'New capability'}); renderCapItems(); }
+  function removeCapItem(i) { capItems.splice(i,1); renderCapItems(); }
+  function buildAI() {
+    return { enabled:document.getElementById('ai-enabled').checked, subtitle:document.getElementById('ai-subtitle').value, description:document.getElementById('ai-description').value, buttonText:document.getElementById('ai-buttonText').value, link:document.getElementById('ai-link').value, capabilities:capItems };
+  }
+
+  // Premium
+  let planItems = [];
+  function populatePremium() {
+    const d = featuresData.premium || {};
+    setChecked('premium-enabled', d.enabled!==false);
+    setVal('premium-subtitle', d.subtitle);
+    setVal('premium-description', d.description);
+    setVal('premium-buttonText', d.buttonText);
+    setVal('premium-guaranteeText', d.guaranteeText);
+    if(d.features) setVal('premium-features', d.features.join('\n'));
+    planItems = d.plans ? [...d.plans] : [{label:'Monthly',duration:'1 Month',price:3500,popular:false},{label:'Termly',duration:'3 Months',price:8500,popular:true},{label:'Annual',duration:'12 Months',price:22000,popular:false}];
+    renderPlanEditors();
+    updateFeatureStatus('premium');
+  }
+  function renderPlanEditors() {
+    document.getElementById('planEditors').innerHTML = planItems.map((p,i)=>`
+      <div class="plan-editor">
+        <h4>${p.label} <span class="popular-toggle"><input type="checkbox" ${p.popular?'checked':''} onchange="planItems[${i}].popular=this.checked;renderPlanEditors()"> Popular</span></h4>
+        <div class="fg" style="margin-bottom:8px"><label>Label</label><input type="text" value="${p.label}" onchange="planItems[${i}].label=this.value"/></div>
+        <div class="fg" style="margin-bottom:8px"><label>Duration</label><input type="text" value="${p.duration}" onchange="planItems[${i}].duration=this.value"/></div>
+        <div class="fg" style="margin-bottom:0"><label>Price (₦)</label><input type="number" value="${p.price}" onchange="planItems[${i}].price=parseInt(this.value)" min="0"/></div>
+      </div>`).join('');
+  }
+  function buildPremium() {
+    return { enabled:document.getElementById('premium-enabled').checked, subtitle:document.getElementById('premium-subtitle').value, description:document.getElementById('premium-description').value, buttonText:document.getElementById('premium-buttonText').value, guaranteeText:document.getElementById('premium-guaranteeText').value, plans:planItems, features:document.getElementById('premium-features').value.split('\n').map(s=>s.trim()).filter(Boolean) };
+  }
+
+  // Feature status grid (dashboard)
+  function renderFeatureStatusGrid() {
+    const keys = ['cbt','videos','notes','ai','premium'];
+    const icons = {cbt:'🖥',videos:'🎬',notes:'📓',ai:'🤖',premium:'👑'};
+    const labels = {cbt:'CBT Practice',videos:'Video Lessons',notes:'Study Notes',ai:'AI Helper',premium:'Premium Plan'};
+    document.getElementById('featureStatusGrid').innerHTML = keys.map(k=>{
+      const d = featuresData[k] || {};
+      const on = d.enabled !== false;
+      return `<div style="background:${on?'var(--gl)':'var(--rl)'};border:1px solid ${on?'#bbf7d0':'#fecaca'};border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:10px">
+        <span style="font-size:22px">${icons[k]}</span>
+        <div><div style="font-size:13px;font-weight:700;color:var(--g800)">${labels[k]}</div><div style="font-size:11px;color:${on?'var(--green)':'var(--red)'};font-weight:600;margin-top:2px">${on?'● Visible':'● Hidden'}</div></div>
+      </div>`;
+    }).join('');
+  }
+
+  // ── SECONDARY MATERIALS ADMIN ─────────────────────────────────
+  async function loadSecMaterials() {
+    const level = document.getElementById('secLevelFilter')?.value || 'all';
+    const cls = document.getElementById('secClassFilter')?.value || 'all';
+    try {
+      const r = await fetch('/api/admin/secondary', { headers:{'x-admin-password': adminPass} });
+      const data = await r.json();
+      let mats = data.materials || [];
+      if (level !== 'all') mats = mats.filter(m => m.level === level);
+      if (cls !== 'all') mats = mats.filter(m => m.classLevel === cls);
+      renderSecMaterials(mats);
+    } catch { document.getElementById('secMaterialsList').innerHTML = '<p style="color:var(--g400);font-size:13px">Could not load materials.</p>'; }
+  }
+
+  const LEVEL_COLORS = { jss:'#ccfbf1', sss:'#ede9fe' };
+  const LEVEL_TEXT = { jss:'#0f766e', sss:'#7c3aed' };
+
+  function renderSecMaterials(mats) {
+    const el = document.getElementById('secMaterialsList');
+    if (!mats.length) { el.innerHTML = '<div style="text-align:center;padding:32px;color:var(--g400)">No materials found. Add some using the button above.</div>'; return; }
+    el.innerHTML = mats.map(m => `
+      <div style="border:1.5px solid var(--g200);border-radius:10px;padding:14px 16px;background:white;display:flex;align-items:center;gap:12px">
+        <div style="width:42px;height:42px;border-radius:8px;background:${LEVEL_COLORS[m.level]||'var(--b0)'};display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">📚</div>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:700;color:var(--b9)">${m.title}</div>
+          <div style="display:flex;gap:8px;margin-top:5px;flex-wrap:wrap">
+            <span style="background:${LEVEL_COLORS[m.level]};color:${LEVEL_TEXT[m.level]};font-size:10px;font-weight:700;padding:2px 9px;border-radius:4px;text-transform:uppercase">${m.classLevel}</span>
+            <span style="background:var(--g100);color:var(--g600);font-size:11px;padding:2px 9px;border-radius:4px">${m.subject}</span>
+            <span style="background:var(--b0);color:var(--b7);font-size:11px;padding:2px 9px;border-radius:4px">${m.type === 'past_questions' ? 'Past Questions' : 'Notes'}</span>
+            <span style="background:var(--purple-l,#ede9fe);color:var(--purple,#7c3aed);font-size:11px;padding:2px 9px;border-radius:4px">₦${parseInt(m.price||0).toLocaleString()}</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0">
+          <button class="btn btn-outline btn-sm" onclick="editSecMaterial('${m.id}')">✏️ Edit</button>
+          <button class="btn btn-sm" style="background:#fee2e2;color:#dc2626;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;padding:7px 14px" onclick="deleteSecMaterial('${m.id}')">🗑</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function showSecForm(mat) {
+    document.getElementById('editSecId').value = mat ? mat.id : '';
+    document.getElementById('secFormTitle').textContent = mat ? '✏️ Edit Material' : '➕ Add New Material';
+    document.getElementById('secLevel').value = mat ? mat.level : 'jss';
+    document.getElementById('secClassLevel').value = mat ? mat.classLevel : 'JSS 1';
+    document.getElementById('secSubject').value = mat ? mat.subject : 'Mathematics';
+    document.getElementById('secType').value = mat ? mat.type : 'notes';
+    document.getElementById('secTitle').value = mat ? mat.title : '';
+    document.getElementById('secTerm').value = mat ? (mat.term || '') : '';
+    document.getElementById('secPrice').value = mat ? mat.price : 500;
+    document.getElementById('secPages').value = mat ? mat.pages : '';
+    document.getElementById('secBestseller').value = mat ? String(mat.bestseller) : 'false';
+    document.getElementById('secDesc').value = mat ? mat.description : '';
+    document.getElementById('secForm').style.display = 'block';
+    document.getElementById('secForm').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function hideSecForm() {
+    document.getElementById('secForm').style.display = 'none';
+    document.getElementById('editSecId').value = '';
+  }
+
+  async function saveSecMaterial() {
+    const id = document.getElementById('editSecId').value;
+    const fileInput = document.getElementById('secFile');
+    const fd = new FormData();
+    fd.append('level', document.getElementById('secLevel').value);
+    fd.append('classLevel', document.getElementById('secClassLevel').value);
+    fd.append('subject', document.getElementById('secSubject').value);
+    fd.append('type', document.getElementById('secType').value);
+    fd.append('title', document.getElementById('secTitle').value.trim());
+    fd.append('term', document.getElementById('secTerm').value.trim());
+    fd.append('price', document.getElementById('secPrice').value);
+    fd.append('pages', document.getElementById('secPages').value);
+    fd.append('bestseller', document.getElementById('secBestseller').value);
+    fd.append('description', document.getElementById('secDesc').value.trim());
+    if (fileInput.files[0]) fd.append('file', fileInput.files[0]);
+    if (!document.getElementById('secTitle').value.trim()) { toast('Title is required.','err'); return; }
+    try {
+      const url = id ? `/api/admin/secondary/${id}` : '/api/admin/secondary';
+      const method = id ? 'PUT' : 'POST';
+      const r = id
+        ? await fetch(url, { method:'PUT', headers:{'Content-Type':'application/json','x-admin-password':adminPass}, body: JSON.stringify(Object.fromEntries(fd)) })
+        : await fetch(url, { method:'POST', headers:{'x-admin-password':adminPass}, body: fd });
+      if (!r.ok) throw new Error();
+      toast(id ? '✅ Material updated!' : '✅ Material added!', 'ok');
+      hideSecForm();
+      loadSecMaterials();
+    } catch { toast('Failed to save material.','err'); }
+  }
+
+  async function editSecMaterial(id) {
+    try {
+      const r = await fetch('/api/admin/secondary', { headers:{'x-admin-password':adminPass} });
+      const data = await r.json();
+      const mat = data.materials.find(m => m.id === id);
+      if (mat) showSecForm(mat);
+    } catch { toast('Could not load material.','err'); }
+  }
+
+  async function deleteSecMaterial(id) {
+    if (!confirm('Delete this material? This cannot be undone.')) return;
+    await fetch(`/api/admin/secondary/${id}`, { method:'DELETE', headers:{'x-admin-password':adminPass} });
+    toast('Material deleted.','ok');
+    loadSecMaterials();
+  }
+
+  // ── MATERIALS ADMIN ───────────────────────────────────────────
+  let allAdminMats = [], matLevelFilter = 'all';
+
+  async function loadAdminMaterials() {
+    try {
+      const r = await fetch('/api/admin/materials', { headers:{'x-admin-password': adminPass} });
+      const data = await r.json();
+      allAdminMats = data.materials || [];
+      renderAdminMats(allAdminMats);
+    } catch { document.getElementById('adminMatsList').innerHTML = '<p style="color:var(--g400);font-size:13px">Could not load materials.</p>'; }
+  }
+
+  function filterAdminMats(lvl, el) {
+    matLevelFilter = lvl;
+    document.querySelectorAll('#tab-materials .btn-outline, #tab-materials .btn-blue').forEach(b => {
+      b.style.background = ''; b.style.color = ''; b.style.borderColor = '';
+    });
+    el.style.background = 'var(--b6)'; el.style.color = 'white'; el.style.borderColor = 'var(--b6)';
+    const filtered = lvl === 'all' ? allAdminMats : allAdminMats.filter(m => m.level === lvl);
+    renderAdminMats(filtered);
+  }
+
+  function renderAdminMats(mats) {
+    const el = document.getElementById('adminMatsList');
+    if (!mats.length) { el.innerHTML = '<div style="text-align:center;padding:28px;color:var(--g400)">No materials found. Click "+ Add Material" to get started.</div>'; return; }
+    const LEVEL_COLORS = { jss:'#cffafe:#0e7490', sss:'#ede9fe:#7c3aed' };
+    el.innerHTML = mats.map(m => {
+      const [bg, fg] = (LEVEL_COLORS[m.level] || 'var(--b1):var(--b7)').split(':');
+      return `<div style="border:1.5px solid var(--g200);border-radius:12px;padding:14px 16px;background:white;display:flex;align-items:flex-start;gap:12px">
+        <div style="width:44px;height:44px;border-radius:10px;background:${bg};display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">📄</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:700;color:var(--b9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.title}</div>
+          <div style="font-size:12px;color:var(--g400);margin-top:3px">${m.class} · ${m.subject} · ${m.type.replace('_',' ')}</div>
+          <div style="display:flex;gap:7px;margin-top:8px;flex-wrap:wrap">
+            <span style="background:${bg};color:${fg};font-size:10px;font-weight:700;padding:2px 9px;border-radius:100px">${m.level.toUpperCase()}</span>
+            <span style="background:var(--b0);color:var(--b7);font-size:10px;padding:2px 9px;border-radius:100px">₦${m.price > 0 ? m.price.toLocaleString() : 'FREE'}</span>
+            ${m.active ? '' : '<span style="background:#fee2e2;color:#dc2626;font-size:10px;font-weight:700;padding:2px 9px;border-radius:100px">Hidden</span>'}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;flex-shrink:0">
+          <button class="btn btn-outline btn-sm" onclick="editMaterial('${m.id}')">✏️ Edit</button>
+          <button class="btn btn-sm" style="background:${m.active?'#fee2e2':'#dcfce7'};color:${m.active?'#dc2626':'#16a34a'};border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;padding:6px 12px" onclick="toggleMatActive('${m.id}',${m.active})">${m.active?'Hide':'Show'}</button>
+          <button class="btn btn-sm" style="background:#fee2e2;color:#dc2626;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;padding:6px 12px" onclick="deleteMaterial('${m.id}')">🗑</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function updateMatClassOptions() {
+    const level = document.getElementById('mLevel').value;
+    const classes = level === 'jss' ? ['JSS 1','JSS 2','JSS 3'] : ['SSS 1','SSS 2','SSS 3'];
+    document.getElementById('mClass').innerHTML = classes.map(c => `<option>${c}</option>`).join('');
+  }
+
+  function showMatForm(mat) {
+    document.getElementById('editMatId').value = mat ? mat.id : '';
+    document.getElementById('matFormTitle').textContent = mat ? '✏️ Edit Material' : '➕ Add New Material';
+    document.getElementById('mLevel').value = mat ? mat.level : 'jss';
+    updateMatClassOptions();
+    document.getElementById('mClass').value = mat ? mat.class : 'JSS 1';
+    document.getElementById('mSubject').value = mat ? mat.subject : 'Mathematics';
+    document.getElementById('mType').value = mat ? mat.type : 'notes';
+    document.getElementById('mTitle').value = mat ? mat.title : '';
+    document.getElementById('mTerm').value = mat ? mat.term : 'All Terms';
+    document.getElementById('mPrice').value = mat ? mat.price : 0;
+    document.getElementById('mPages').value = mat ? mat.pages : 0;
+    document.getElementById('mTags').value = mat ? (mat.tags || []).join(', ') : '';
+    document.getElementById('mDesc').value = mat ? mat.description : '';
+    document.getElementById('mFile').value = '';
+    document.getElementById('matForm').style.display = 'block';
+    document.getElementById('matForm').scrollIntoView({ behavior:'smooth' });
+  }
+
+  function hideMatForm() {
+    document.getElementById('matForm').style.display = 'none';
+    document.getElementById('editMatId').value = '';
+  }
+
+  async function saveMaterial() {
+    const id = document.getElementById('editMatId').value;
+    const title = document.getElementById('mTitle').value.trim();
+    if (!title) { toast('Title is required.','err'); return; }
+    const fd = new FormData();
+    fd.append('level', document.getElementById('mLevel').value);
+    fd.append('class', document.getElementById('mClass').value);
+    fd.append('subject', document.getElementById('mSubject').value);
+    fd.append('type', document.getElementById('mType').value);
+    fd.append('title', title);
+    fd.append('term', document.getElementById('mTerm').value);
+    fd.append('price', document.getElementById('mPrice').value);
+    fd.append('pages', document.getElementById('mPages').value);
+    fd.append('tags', document.getElementById('mTags').value);
+    fd.append('description', document.getElementById('mDesc').value);
+    const file = document.getElementById('mFile').files[0];
+    if (file) fd.append('file', file);
+    const url = id ? `/api/admin/materials/${id}` : '/api/admin/materials';
+    const method = id ? 'PUT' : 'POST';
+    try {
+      const r = await fetch(url, { method, headers:{'x-admin-password': adminPass}, body: fd });
+      if (!r.ok) throw new Error();
+      toast(id ? '✅ Material updated!' : '✅ Material added!', 'ok');
+      hideMatForm();
+      loadAdminMaterials();
+    } catch { toast('Failed to save material.','err'); }
+  }
+
+  async function editMaterial(id) {
+    const mat = allAdminMats.find(m => m.id === id);
+    if (mat) showMatForm(mat);
+  }
+
+  async function deleteMaterial(id) {
+    if (!confirm('Delete this material? This cannot be undone.')) return;
+    await fetch(`/api/admin/materials/${id}`, { method:'DELETE', headers:{'x-admin-password': adminPass} });
+    toast('Material deleted.','ok');
+    loadAdminMaterials();
+  }
+
+  async function toggleMatActive(id, current) {
+    const fd = new FormData();
+    fd.append('active', !current);
+    await fetch(`/api/admin/materials/${id}`, { method:'PUT', headers:{'x-admin-password': adminPass}, body: fd });
+    toast(current ? 'Material hidden from public.' : 'Material now visible.','ok');
+    loadAdminMaterials();
+  }
+
+  // ── JOBS ADMIN ────────────────────────────────────────────────
+  async function loadAdminJobs() {
+    try {
+      const r = await fetch('/api/admin/jobs', { headers:{'x-admin-password': adminPass} });
+      const data = await r.json();
+      renderAdminJobs(data.jobs || []);
+    } catch { document.getElementById('adminJobsList').innerHTML = '<p style="color:var(--g400);font-size:13px">Could not load jobs.</p>'; }
+  }
+
+  function renderAdminJobs(jobs) {
+    const el = document.getElementById('adminJobsList');
+    if (!jobs.length) { el.innerHTML = '<div style="text-align:center;padding:32px;color:var(--g400)">No jobs posted yet. Click "+ Post New Job" to add one.</div>'; return; }
+    const STATUS_COLORS = { active: '#dcfce7', inactive: '#fee2e2' };
+    el.innerHTML = jobs.map(j => `
+      <div style="border:1.5px solid var(--g200);border-radius:12px;padding:16px 18px;background:white;display:flex;align-items:flex-start;gap:14px">
+        <div style="width:44px;height:44px;border-radius:10px;background:var(--b0);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">💼</div>
+        <div style="flex:1">
+          <div style="font-size:15px;font-weight:700;color:var(--b9)">${j.title}</div>
+          <div style="font-size:12px;color:var(--g400);margin-top:3px">${j.company} · ${j.location} · ${j.type}</div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <span style="background:${j.active?'#dcfce7':'#fee2e2'};color:${j.active?'#16a34a':'#dc2626'};font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px">${j.active?'● Active':'● Closed'}</span>
+            <span style="background:var(--b0);color:var(--b7);font-size:11px;padding:3px 9px;border-radius:100px">👤 ${j.applicationCount || 0} applied</span>
+            ${j.deadline?`<span style="background:var(--g100);color:var(--g600);font-size:11px;padding:3px 9px;border-radius:100px">⏰ ${new Date(j.deadline).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'})}</span>`:''}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+          <button class="btn btn-outline btn-sm" onclick="viewApplications('${j.id}','${j.title.replace(/'/g,'\\'+'\\'')}')">📋 Applications</button>
+          <button class="btn btn-outline btn-sm" onclick="editJob('${j.id}')">✏️ Edit</button>
+          <button class="btn btn-sm" style="background:${j.active?'#fee2e2':'#dcfce7'};color:${j.active?'#dc2626':'#16a34a'};border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;padding:7px 14px" onclick="toggleJobActive('${j.id}',${j.active})">${j.active?'Deactivate':'Activate'}</button>
+          <button class="btn btn-sm" style="background:#fee2e2;color:#dc2626;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;padding:7px 14px" onclick="deleteJob('${j.id}')">🗑 Delete</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function showJobForm(job) {
+    document.getElementById('editJobId').value = job ? job.id : '';
+    document.getElementById('jobFormTitle').textContent = job ? '✏️ Edit Job' : '➕ Post New Vacancy';
+    document.getElementById('jTitle').value = job ? job.title : '';
+    document.getElementById('jCompany').value = job ? job.company : 'EduVault Nigeria';
+    document.getElementById('jLocation').value = job ? job.location : '';
+    document.getElementById('jType').value = job ? job.type : 'Full-time';
+    document.getElementById('jCat').value = job ? job.category : 'Technology';
+    document.getElementById('jSalary').value = job ? job.salary : '';
+    document.getElementById('jDeadline').value = job ? (job.deadline||'').slice(0,10) : '';
+    document.getElementById('jDesc').value = job ? job.description : '';
+    document.getElementById('jReqs').value = job ? (Array.isArray(job.requirements)?job.requirements.join('\n'):job.requirements||'') : '';
+    document.getElementById('jBens').value = job ? (Array.isArray(job.benefits)?job.benefits.join('\n'):job.benefits||'') : '';
+    document.getElementById('jobForm').style.display = 'block';
+    document.getElementById('jobForm').scrollIntoView({ behavior:'smooth' });
+  }
+
+  function hideJobForm() {
+    document.getElementById('jobForm').style.display = 'none';
+    document.getElementById('editJobId').value = '';
+  }
+
+  async function saveJob() {
+    const id = document.getElementById('editJobId').value;
+    const payload = {
+      title: document.getElementById('jTitle').value.trim(),
+      company: document.getElementById('jCompany').value.trim() || 'EduVault Nigeria',
+      location: document.getElementById('jLocation').value.trim(),
+      type: document.getElementById('jType').value,
+      category: document.getElementById('jCat').value,
+      salary: document.getElementById('jSalary').value.trim(),
+      deadline: document.getElementById('jDeadline').value,
+      description: document.getElementById('jDesc').value.trim(),
+      requirements: document.getElementById('jReqs').value,
+      benefits: document.getElementById('jBens').value,
+    };
+    if (!payload.title) { toast('Job title is required.','err'); return; }
+    const url = id ? `/api/admin/jobs/${id}` : '/api/admin/jobs';
+    const method = id ? 'PUT' : 'POST';
+    try {
+      const r = await fetch(url, { method, headers:{'Content-Type':'application/json','x-admin-password':adminPass}, body:JSON.stringify(payload) });
+      if (!r.ok) throw new Error();
+      toast(id ? '✅ Job updated!' : '✅ Job posted!', 'ok');
+      hideJobForm();
+      loadAdminJobs();
+    } catch { toast('Failed to save job.','err'); }
+  }
+
+  async function editJob(id) {
+    try {
+      const r = await fetch(`/api/jobs/${id}`);
+      const job = await r.json();
+      showJobForm(job);
+    } catch { toast('Could not load job.','err'); }
+  }
+
+  async function deleteJob(id) {
+    if (!confirm('Delete this job vacancy? This cannot be undone.')) return;
+    await fetch(`/api/admin/jobs/${id}`, { method:'DELETE', headers:{'x-admin-password':adminPass} });
+    toast('Job deleted.','ok');
+    loadAdminJobs();
+  }
+
+  async function toggleJobActive(id, current) {
+    await fetch(`/api/admin/jobs/${id}`, { method:'PUT', headers:{'Content-Type':'application/json','x-admin-password':adminPass}, body:JSON.stringify({ active:!current }) });
+    toast(current ? 'Job deactivated.' : 'Job activated.','ok');
+    loadAdminJobs();
+  }
+
+  async function viewApplications(jobId, jobTitle) {
+    document.getElementById('appsPanelTitle').textContent = jobTitle;
+    document.getElementById('applicationsPanel').style.display = 'block';
+    document.getElementById('appsList').innerHTML = '<div style="color:var(--g400);font-size:13px">Loading…</div>';
+    document.getElementById('applicationsPanel').scrollIntoView({ behavior:'smooth' });
+    try {
+      const r = await fetch(`/api/admin/jobs/${jobId}/applications`, { headers:{'x-admin-password':adminPass} });
+      const data = await r.json();
+      if (!data.applications.length) { document.getElementById('appsList').innerHTML = '<p style="color:var(--g400);font-size:13px">No applications received yet.</p>'; return; }
+      const STATUS_STYLES = { pending:'background:#fef3c7;color:#d97706', shortlisted:'background:#dcfce7;color:#16a34a', rejected:'background:#fee2e2;color:#dc2626', hired:'background:#dbeafe;color:#1d4ed8' };
+      document.getElementById('appsList').innerHTML = data.applications.map(a => `
+        <div style="border:1.5px solid var(--g200);border-radius:10px;padding:14px 16px;background:white">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--b9)">${a.name}</div>
+              <div style="font-size:12px;color:var(--g400);margin-top:2px">${a.email}${a.phone?' · '+a.phone:''}</div>
+              ${a.coverLetter?`<div style="font-size:13px;color:var(--g600);margin-top:8px;background:var(--g50);padding:10px;border-radius:8px;line-height:1.6">${a.coverLetter.slice(0,200)}${a.coverLetter.length>200?'…':''}</div>`:''}
+              <div style="font-size:11px;color:var(--g400);margin-top:8px">Applied ${new Date(a.appliedAt).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'})}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;align-items:flex-end">
+              <span style="${STATUS_STYLES[a.status]||STATUS_STYLES.pending};font-size:11px;font-weight:700;padding:4px 11px;border-radius:100px">${a.status.charAt(0).toUpperCase()+a.status.slice(1)}</span>
+              <select onchange="updateAppStatus('${a.id}',this.value)" style="font-size:12px;border:1px solid var(--g200);border-radius:6px;padding:4px 8px;cursor:pointer;outline:none">
+                <option value="pending" ${a.status==='pending'?'selected':''}>Pending</option>
+                <option value="shortlisted" ${a.status==='shortlisted'?'selected':''}>Shortlisted</option>
+                <option value="rejected" ${a.status==='rejected'?'selected':''}>Rejected</option>
+                <option value="hired" ${a.status==='hired'?'selected':''}>Hired</option>
+              </select>
+              ${a.cvPath?`<a href="/viewer.html?url=/${encodeURIComponent(a.cvPath)}&title=${encodeURIComponent(a.name+' CV')}&dl=/${encodeURIComponent(a.cvPath)}" target="_blank" style="font-size:12px;color:var(--b5);text-decoration:none;font-weight:600">📄 View CV</a>`:''}
+            </div>
+          </div>
+        </div>`).join('');
+    } catch { document.getElementById('appsList').innerHTML = '<p style="color:var(--red);font-size:13px">Could not load applications.</p>'; }
+  }
+
+  async function updateAppStatus(appId, status) {
+    await fetch(`/api/admin/applications/${appId}`, { method:'PATCH', headers:{'Content-Type':'application/json','x-admin-password':adminPass}, body:JSON.stringify({ status }) });
+    toast(`Status updated to ${status}.`,'ok');
+  }
+
+  // ── TEACHERS / SUBMISSIONS ADMIN ──────────────────────────────
+  let allSubmissions = [];
+
+  async function loadTeacherData(filter) {
+    try {
+      const url = filter === 'pending' ? '/api/admin/submissions?status=pending'
+                : filter === 'material' ? '/api/admin/submissions?kind=material'
+                : filter === 'video' ? '/api/admin/submissions?kind=video'
+                : '/api/admin/submissions';
+      const r = await fetch(url, { headers:{'x-admin-password': adminPass} });
+      const data = await r.json();
+      allSubmissions = data.submissions || [];
+      document.getElementById('pendingBadge').textContent = data.pending || 0;
+      document.getElementById('pendingBadge').style.display = (data.pending > 0) ? 'inline' : 'none';
+      renderSubmissions(allSubmissions);
+      // Highlight teachers tab if pending
+      if (data.pending > 0) {
+        const tBtn = document.getElementById('teachersTabBtn');
+        if (tBtn && !tBtn.textContent.includes('(')) tBtn.textContent = `🧑‍🏫 Teachers (${data.pending})`;
+      }
+      // Highlight filter buttons
+      ['all','pending','material','video'].forEach(f => {
+        const btn = document.getElementById('tf_'+f);
+        if (btn) { btn.style.background = f === filter ? 'var(--b6)' : ''; btn.style.color = f === filter ? 'white' : ''; btn.style.borderColor = f === filter ? 'var(--b6)' : ''; }
+      });
+    } catch { toast('Could not load submissions.','err'); }
+  }
+
+  function renderSubmissions(subs) {
+    const el = document.getElementById('submissionsPanel');
+    if (!subs.length) { el.innerHTML = '<div style="text-align:center;padding:32px;color:var(--g400)">No submissions found.</div>'; return; }
+    const STATUS_COLORS = { pending:'#fef3c7:#d97706', approved:'#dcfce7:#16a34a', rejected:'#fee2e2:#dc2626' };
+    el.innerHTML = subs.map(s => {
+      const [bg, fg] = (STATUS_COLORS[s.status] || '#f1f5f9:#475569').split(':');
+      const viewUrl = s.filePath ? `/viewer.html?url=/api/submissions/${s.id}/view&title=${encodeURIComponent(s.title)}&dl=/api/submissions/${s.id}/view` : (s.youtubeUrl || '');
+      return `<div style="border:1.5px solid var(--g200);border-radius:12px;padding:16px 18px;background:white">
+        <div style="display:flex;align-items:flex-start;gap:12px">
+          <div style="width:46px;height:46px;border-radius:9px;background:${s.kind==='video'?'#fef3c7':'var(--b0)'};display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">${s.kind==='video'?'🎬':'📄'}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:14px;font-weight:700;color:var(--b9);margin-bottom:3px">${s.title}</div>
+            <div style="font-size:12px;color:var(--g400);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+              <span>👤 ${s.teacherName}</span>
+              <span>${s.subject||''}</span>
+              ${s.class ? `<span>${s.class}</span>` : ''}
+              <span style="font-size:11px;opacity:.7">${new Date(s.submittedAt).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}</span>
+            </div>
+            ${s.description ? `<div style="font-size:13px;color:var(--g600);margin-bottom:8px;line-height:1.6">${s.description.slice(0,180)}${s.description.length>180?'…':''}</div>` : ''}
+            ${s.filename ? `<div style="font-size:11px;color:var(--g400)">📎 ${s.filename} · ${s.fileSize?(s.fileSize/1024/1024).toFixed(1)+'MB':''}</div>` : ''}
+            ${s.youtubeUrl ? `<div style="font-size:12px;margin-top:4px"><a href="${s.youtubeUrl}" target="_blank" style="color:var(--b5);text-decoration:none;font-weight:600">▶ View Link</a></div>` : ''}
+            ${s.adminNote && s.status!=='pending' ? `<div style="background:#fff7ed;border:1px solid #fde68a;border-radius:7px;padding:8px 12px;font-size:12px;color:var(--amber);margin-top:8px">💬 ${s.adminNote}</div>` : ''}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;align-items:flex-end">
+            <span style="background:${bg};color:${fg};font-size:10px;font-weight:700;padding:4px 11px;border-radius:100px;white-space:nowrap">${s.status.charAt(0).toUpperCase()+s.status.slice(1)}</span>
+            ${viewUrl ? `<a href="${viewUrl}" target="_blank" class="btn btn-outline btn-sm">👁 Preview</a>` : ''}
+            ${s.status==='pending' ? `
+              <div style="display:flex;flex-direction:column;gap:5px;width:100%">
+                <input type="text" placeholder="Optional note to teacher…" id="note_${s.id}" style="border:1.5px solid var(--g200);border-radius:7px;padding:6px 10px;font-size:12px;outline:none;width:180px;font-family:Inter,sans-serif"/>
+                <button class="btn btn-sm" style="background:#dcfce7;color:#16a34a;border:none;border-radius:7px;padding:7px;font-size:12px;font-weight:700;cursor:pointer;width:100%" onclick="reviewSub('${s.id}','approved')">✅ Approve & Publish</button>
+                <button class="btn btn-sm" style="background:#fee2e2;color:#dc2626;border:none;border-radius:7px;padding:7px;font-size:12px;font-weight:700;cursor:pointer;width:100%" onclick="reviewSub('${s.id}','rejected')">❌ Reject</button>
+              </div>` : ''}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  async function reviewSub(id, status) {
+    const note = document.getElementById('note_'+id)?.value.trim() || '';
+    const action = status === 'approved' ? 'approve and publish' : 'reject';
+    if (!confirm(`Are you sure you want to ${action} this submission?`)) return;
+    try {
+      const r = await fetch(`/api/admin/submissions/${id}`, {
+        method:'PATCH', headers:{'Content-Type':'application/json','x-admin-password':adminPass},
+        body: JSON.stringify({ status, adminNote: note })
+      });
+      if (!r.ok) throw new Error();
+      toast(status==='approved' ? '✅ Published to site!' : '❌ Submission rejected.', status==='approved'?'ok':'err');
+      loadTeacherData('all');
+    } catch { toast('Action failed.','err'); }
+  }
+
+  async function loadTeachersList() {
+    try {
+      const r = await fetch('/api/admin/teachers', { headers:{'x-admin-password': adminPass} });
+      const data = await r.json();
+      const el = document.getElementById('teachersListPanel');
+      if (!data.teachers?.length) { el.innerHTML = '<div style="text-align:center;padding:24px;color:var(--g400)">No teachers registered yet.</div>'; return; }
+      el.innerHTML = data.teachers.map(t => `
+        <div style="border:1.5px solid var(--g200);border-radius:12px;padding:14px 16px;background:white;display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#0e7490,#1d4ed8);color:white;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex-shrink:0;overflow:hidden">
+            ${t.avatar ? `<img src="${t.avatar}" style="width:100%;height:100%;object-fit:cover"/>` : t.name.charAt(0).toUpperCase()}
+          </div>
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:700;color:var(--b9);display:flex;align-items:center;gap:8px">
+              ${t.name}
+              ${t.verified ? '<span style="background:#cffafe;color:#0e7490;font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px">✓ Verified</span>' : ''}
+            </div>
+            <div style="font-size:12px;color:var(--g400);margin-top:2px">${t.email}${t.qualification?' · '+t.qualification:''}</div>
+            <div style="font-size:11px;color:var(--g400);margin-top:3px">📚 ${t.submissionCount||0} uploads · ✅ ${t.approvedUploads||0} approved · ⏳ ${t.pendingCount||0} pending</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+            <button class="btn btn-sm" style="background:${t.verified?'#fee2e2':'#dcfce7'};color:${t.verified?'#dc2626':'#16a34a'};border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;padding:6px 12px" onclick="toggleTeacherVerified('${t.email}',${t.verified})">${t.verified?'Unverify':'✓ Verify'}</button>
+            <button class="btn btn-sm" style="background:${t.status==='active'?'#fee2e2':'#dcfce7'};color:${t.status==='active'?'#dc2626':'#16a34a'};border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;padding:6px 12px" onclick="toggleTeacherStatus('${t.email}','${t.status}')">${t.status==='active'?'Suspend':'Activate'}</button>
+          </div>
+        </div>`).join('');
+    } catch { toast('Could not load teachers.','err'); }
+  }
+
+  async function toggleTeacherVerified(email, current) {
+    await fetch(`/api/admin/teachers/${encodeURIComponent(email)}`, { method:'PATCH', headers:{'Content-Type':'application/json','x-admin-password':adminPass}, body:JSON.stringify({verified:!current}) });
+    toast(current ? 'Verified badge removed.' : '✓ Teacher verified!','ok');
+    loadTeachersList();
+  }
+
+  async function toggleTeacherStatus(email, status) {
+    const newStatus = status === 'active' ? 'suspended' : 'active';
+    await fetch(`/api/admin/teachers/${encodeURIComponent(email)}`, { method:'PATCH', headers:{'Content-Type':'application/json','x-admin-password':adminPass}, body:JSON.stringify({status:newStatus}) });
+    toast(newStatus==='suspended' ? 'Teacher suspended.' : 'Teacher reactivated.','ok');
+    loadTeachersList();
+  }
+
+  // ── SETTINGS ADMIN ────────────────────────────────────────────
+  async function loadAdminSettings() {
+    try {
+      const r = await fetch('/api/admin/settings', { headers:{'x-admin-password': adminPass} });
+      const s = await r.json();
+      // Checkboxes
+      ['studyNotesRequireLogin','videoLessonsRequireLogin','cbtFullAccessRequireLogin','stampEnabled','stampFreeOnly','commonEntranceEnabled','premiumInMenuOnly','ceDownloadEnabled'].forEach(k => {
+        const el = document.getElementById('s_' + k);
+        if (el) el.checked = !!s[k];
+      });
+      // Numbers
+      ['freeVideoDurationMinutes','freeCBTQuestionsLimit','freeCBTTimeLimit'].forEach(k => {
+        const el = document.getElementById('s_' + k);
+        if (el) el.value = s[k] ?? '';
+      });
+      // Text
+      ['stampText','commonEntranceDescription'].forEach(k => {
+        const el = document.getElementById('s_' + k);
+        if (el) el.value = s[k] ?? '';
+      });
+      toast('Settings loaded.','ok');
+    } catch { toast('Could not load settings.','err'); }
+  }
+
+  async function saveSettings() {
+    const payload = { password: adminPass };
+    ['studyNotesRequireLogin','videoLessonsRequireLogin','cbtFullAccessRequireLogin','stampEnabled','stampFreeOnly','commonEntranceEnabled','premiumInMenuOnly','ceDownloadEnabled'].forEach(k => {
+      const el = document.getElementById('s_' + k);
+      if (el) payload[k] = el.checked;
+    });
+    ['freeVideoDurationMinutes','freeCBTQuestionsLimit','freeCBTTimeLimit'].forEach(k => {
+      const el = document.getElementById('s_' + k);
+      if (el) payload[k] = parseInt(el.value) || 0;
+    });
+    ['stampText','commonEntranceDescription'].forEach(k => {
+      const el = document.getElementById('s_' + k);
+      if (el) payload[k] = el.value.trim();
+    });
+    try {
+      const r = await fetch('/api/admin/settings', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+      if (!r.ok) throw new Error();
+      toast('✅ Settings saved & applied live!','ok');
+    } catch { toast('Failed to save settings.','err'); }
+  }
+
+  // ── MARKETPLACE ADMIN ──────────────────────────────────────────
+  let mktItems=[], mktCats=[], mktOrders=[], mktTypeFilter='all';
+
+  async function loadMktData(){
+    try{
+      const r=await fetch('/api/admin/marketplace',{headers:{'x-admin-password':adminPass}});
+      const d=await r.json();
+      mktItems=d.items||[]; mktCats=d.categories||[]; mktOrders=d.orders||[];
+      filterMktType(mktTypeFilter,document.getElementById('mf_'+mktTypeFilter)||document.getElementById('mf_all'));
+      renderMktOrders(mktOrders);
+      renderMktCats(mktCats);
+      const sel=document.getElementById('mkt_category');
+      if(sel) sel.innerHTML=mktCats.map(c=>`<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+    }catch{toast('Could not load marketplace data.','err');}
+  }
+
+  function filterMktType(type,el){
+    mktTypeFilter=type;
+    ['mf_all','mf_physical','mf_digital','mf_service'].forEach(id=>{const b=document.getElementById(id);if(b){b.style.background='';b.style.color='';b.style.borderColor='';}});
+    if(el){el.style.background='var(--b6)';el.style.color='white';el.style.borderColor='var(--b6)';}
+    const filtered=type==='all'?mktItems:mktItems.filter(i=>i.type===type);
+    renderMktItems(filtered);
+  }
+
+  function renderMktItems(items){
+    const el=document.getElementById('mktItemsList');
+    if(!el)return;
+    if(!items.length){el.innerHTML='<div style="text-align:center;padding:24px;color:var(--g400)">No products found.</div>';return;}
+    const TI={physical:'📦',digital:'💾',service:'🎓'};
+    el.innerHTML=items.map(item=>`
+      <div style="border:1.5px solid var(--g200);border-radius:12px;padding:14px 16px;background:white;display:flex;align-items:flex-start;gap:12px">
+        <div style="width:50px;height:50px;border-radius:9px;background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;overflow:hidden">
+          ${item.images?.[0]?`<img src="${item.images[0]}" style="width:100%;height:100%;object-fit:cover;border-radius:9px"/>`:(TI[item.type]||'📦')}
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:700;color:var(--b9);margin-bottom:3px">${item.title}</div>
+          <div style="font-size:12px;color:var(--g400);margin-bottom:6px">${item.seller||''} · ${(item.type||'').charAt(0).toUpperCase()+(item.type||'').slice(1)} · ₦${(item.price||0).toLocaleString()}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${item.featured?'<span style="background:#fef3c7;color:#d97706;font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px">⭐ Featured</span>':''}
+            <span style="background:var(--b0);color:var(--b6);font-size:10px;padding:2px 8px;border-radius:100px">Stock: ${item.stock===0?'∞':item.stock}</span>
+            ${!item.active?'<span style="background:#fee2e2;color:#dc2626;font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px">Hidden</span>':''}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;flex-shrink:0">
+          <button class="btn btn-outline btn-sm" onclick="editMktItem('${item.id}')">✏️ Edit</button>
+          <button class="btn btn-sm" style="background:${item.active?'#fee2e2':'#dcfce7'};color:${item.active?'#dc2626':'#16a34a'};border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;padding:6px 10px" onclick="toggleMktActive('${item.id}',${item.active})">${item.active?'Hide':'Show'}</button>
+          <button class="btn btn-sm" style="background:#fee2e2;color:#dc2626;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;padding:6px 10px" onclick="deleteMktItem('${item.id}')">🗑</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function renderMktOrders(orders){
+    const el=document.getElementById('mktOrdersList');
+    if(!el)return;
+    if(!orders.length){el.innerHTML='<div style="text-align:center;padding:24px;color:var(--g400)">No orders yet.</div>';return;}
+    const SC={pending:'#fef3c7:#d97706',paid:'#dcfce7:#16a34a',shipped:'#dbeafe:#1d4ed8',delivered:'#dcfce7:#16a34a',cancelled:'#fee2e2:#dc2626'};
+    el.innerHTML=orders.slice(0,50).map(o=>{
+      const[bg,fg]=(SC[o.status]||'#f1f5f9:#475569').split(':');
+      return `<div style="border:1.5px solid var(--g200);border-radius:10px;padding:12px 15px;background:white;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:180px">
+          <div style="font-size:13px;font-weight:700;color:var(--b9)">${o.itemTitle}</div>
+          <div style="font-size:11px;color:var(--g400);margin-top:2px">${o.name||''} · ${o.email||''} · Ref: ${o.ref}</div>
+        </div>
+        <div style="text-align:right;min-width:80px">
+          <div style="font-size:15px;font-weight:700;color:var(--b7)">₦${(o.amount||0).toLocaleString()}</div>
+          <div style="font-size:11px;color:var(--g400)">${o.createdAt?new Date(o.createdAt).toLocaleDateString('en-NG',{day:'numeric',month:'short'}):''}</div>
+        </div>
+        <span style="background:${bg};color:${fg};font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;white-space:nowrap">${o.status}</span>
+        ${o.status==='paid'?`<button onclick="markShipped('${o.id}')" class="btn btn-outline btn-sm">🚚 Shipped</button>`:''}
+        ${o.status==='shipped'?`<button onclick="markDelivered('${o.id}')" class="btn btn-outline btn-sm" style="color:#16a34a;border-color:#bbf7d0">✅ Delivered</button>`:''}
+      </div>`;
+    }).join('');
+  }
+
+  function renderMktCats(cats){
+    const el=document.getElementById('mktCatList');
+    if(!el)return;
+    el.innerHTML=cats.map(c=>`<span style="background:var(--b0);border:1px solid var(--b1);border-radius:100px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--b7)">${c.icon} ${c.name}</span>`).join('');
+  }
+
+  function showMktForm(item){
+    document.getElementById('mkt_editId').value=item?item.id:'';
+    document.getElementById('mktFormTitle').textContent=item?'✏️ Edit Product':'➕ Add Product / Service';
+    if(item){
+      ['title','seller','desc','tags'].forEach(f=>{const el=document.getElementById('mkt_'+f);if(el)el.value=item[f]||'';});
+      document.getElementById('mkt_category').value=item.category||'';
+      document.getElementById('mkt_type').value=item.type||'physical';
+      document.getElementById('mkt_price').value=item.price||0;
+      document.getElementById('mkt_stock').value=item.stock||0;
+      document.getElementById('mkt_delivery').value=item.deliveryDays||0;
+      document.getElementById('mkt_featured').checked=!!item.featured;
+      document.getElementById('mkt_variants').value=item.variants?.length?JSON.stringify(item.variants,null,2):'';
+    } else {
+      ['mkt_title','mkt_seller','mkt_desc','mkt_tags','mkt_variants'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+      document.getElementById('mkt_price').value=0;
+      document.getElementById('mkt_stock').value=0;
+      document.getElementById('mkt_delivery').value=3;
+      document.getElementById('mkt_featured').checked=false;
+    }
+    document.getElementById('mktItemForm').style.display='block';
+    document.getElementById('mktItemForm').scrollIntoView({behavior:'smooth'});
+  }
+
+  function hideMktForm(){document.getElementById('mktItemForm').style.display='none';}
+
+  async function saveMktItem(){
+    const id=document.getElementById('mkt_editId').value;
+    const title=document.getElementById('mkt_title').value.trim();
+    if(!title){toast('Title is required.','err');return;}
+    const fd=new FormData();
+    fd.append('title',title);
+    fd.append('seller',document.getElementById('mkt_seller').value);
+    fd.append('category',document.getElementById('mkt_category').value);
+    fd.append('type',document.getElementById('mkt_type').value);
+    fd.append('price',document.getElementById('mkt_price').value);
+    fd.append('stock',document.getElementById('mkt_stock').value);
+    fd.append('deliveryDays',document.getElementById('mkt_delivery').value);
+    fd.append('featured',document.getElementById('mkt_featured').checked);
+    fd.append('description',document.getElementById('mkt_desc').value);
+    fd.append('tags',document.getElementById('mkt_tags').value);
+    const variants=document.getElementById('mkt_variants').value.trim();
+    if(variants) fd.append('variants',variants);
+    const imgs=document.getElementById('mkt_images').files;
+    for(const f of imgs) fd.append('images',f);
+    try{
+      const url=id?`/api/admin/marketplace/items/${id}`:'/api/admin/marketplace/items';
+      const r=await fetch(url,{method:id?'PUT':'POST',headers:{'x-admin-password':adminPass},body:fd});
+      if(!r.ok) throw new Error();
+      toast(id?'✅ Updated!':'✅ Added!','ok');
+      hideMktForm();loadMktData();
+    }catch{toast('Save failed.','err');}
+  }
+
+  function editMktItem(id){const item=mktItems.find(i=>i.id===id);if(item)showMktForm(item);}
+
+  async function toggleMktActive(id,current){
+    const fd=new FormData();fd.append('active',!current);
+    await fetch(`/api/admin/marketplace/items/${id}`,{method:'PUT',headers:{'x-admin-password':adminPass},body:fd});
+    toast(current?'Product hidden.':'Product visible.','ok');loadMktData();
+  }
+
+  async function deleteMktItem(id){
+    if(!confirm('Delete this product?'))return;
+    await fetch(`/api/admin/marketplace/items/${id}`,{method:'DELETE',headers:{'x-admin-password':adminPass}});
+    toast('Deleted.','ok');loadMktData();
+  }
+
+  async function markShipped(id){
+    await fetch(`/api/admin/marketplace/orders/${id}`,{method:'PATCH',headers:{'Content-Type':'application/json','x-admin-password':adminPass},body:JSON.stringify({status:'shipped'})});
+    toast('🚚 Marked as shipped.','ok');loadMktData();
+  }
+
+  async function markDelivered(id){
+    await fetch(`/api/admin/marketplace/orders/${id}`,{method:'PATCH',headers:{'Content-Type':'application/json','x-admin-password':adminPass},body:JSON.stringify({status:'delivered'})});
+    toast('✅ Marked as delivered.','ok');loadMktData();
+  }
+
+  async function addMktCategory(){
+    const name=document.getElementById('mkt_catName').value.trim();
+    const icon=document.getElementById('mkt_catIcon').value.trim()||'🏷';
+    if(!name){toast('Name required.','err');return;}
+    await fetch('/api/admin/marketplace/categories',{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':adminPass},body:JSON.stringify({password:adminPass,name,icon})});
+    document.getElementById('mkt_catName').value='';
+    document.getElementById('mkt_catIcon').value='';
+    toast('✅ Category added.','ok');loadMktData();
+  }
+
+  // ── THEME ADMIN ────────────────────────────────────────────────
+  const THEME_PRESETS = [
+    { name:'Default Blue', primary600:'#1d4ed8', primary900:'#0a1628', primary700:'#1a3a6e', primary300:'#93c5fd', primary50:'#eff6ff', accent:'#db2777', navBg:'#ffffff', navText:'#1e293b', heroFrom:'#0a1628', heroTo:'#1a3a6e', pageBg:'#f8fafc' },
+    { name:'Deep Purple', primary600:'#7c3aed', primary900:'#1e1b4b', primary700:'#4c1d95', primary300:'#c4b5fd', primary50:'#f5f3ff', accent:'#db2777', navBg:'#ffffff', navText:'#1e293b', heroFrom:'#1e1b4b', heroTo:'#5b21b6', pageBg:'#f5f3ff' },
+    { name:'Forest Green', primary600:'#16a34a', primary900:'#052e16', primary700:'#166534', primary300:'#86efac', primary50:'#f0fdf4', accent:'#f59e0b', navBg:'#ffffff', navText:'#052e16', heroFrom:'#052e16', heroTo:'#166534', pageBg:'#f0fdf4' },
+    { name:'Crimson Red', primary600:'#dc2626', primary900:'#450a0a', primary700:'#991b1b', primary300:'#fca5a5', primary50:'#fff1f2', accent:'#1d4ed8', navBg:'#ffffff', navText:'#1e293b', heroFrom:'#450a0a', heroTo:'#991b1b', pageBg:'#fff1f2' },
+    { name:'Ocean Teal', primary600:'#0e7490', primary900:'#042f2e', primary700:'#155e75', primary300:'#67e8f9', primary50:'#ecfeff', accent:'#7c3aed', navBg:'#ffffff', navText:'#042f2e', heroFrom:'#042f2e', heroTo:'#155e75', pageBg:'#ecfeff' },
+    { name:'Burnt Orange', primary600:'#ea580c', primary900:'#431407', primary700:'#9a3412', primary300:'#fdba74', primary50:'#fff7ed', accent:'#1d4ed8', navBg:'#ffffff', navText:'#431407', heroFrom:'#431407', heroTo:'#9a3412', pageBg:'#fff7ed' },
+    { name:'Dark Mode', primary600:'#60a5fa', primary900:'#0f172a', primary700:'#1e3a5f', primary300:'#93c5fd', primary50:'#1e293b', accent:'#f472b6', navBg:'#0f172a', navText:'#f1f5f9', heroFrom:'#0f172a', heroTo:'#1e293b', pageBg:'#0f172a', cardBg:'#1e293b', borderColor:'#334155', textPrimary:'#f1f5f9', textMuted:'#94a3b8' },
+    { name:'EduVault Gold', primary600:'#b45309', primary900:'#1c1009', primary700:'#92400e', primary300:'#fcd34d', primary50:'#fffbeb', accent:'#dc2626', navBg:'#1c1009', navText:'#fbbf24', heroFrom:'#1c1009', heroTo:'#78350f', pageBg:'#fffbeb' },
+  ];
+
+  function buildThemePresets() {
+    const el = document.getElementById('themePresets');
+    if (!el) return;
+    el.innerHTML = THEME_PRESETS.map((p, i) => `
+      <div onclick="applyPreset(${i})" style="cursor:pointer;border:2px solid transparent;border-radius:12px;overflow:hidden;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.08)" onmouseover="this.style.borderColor='var(--b4)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='transparent';this.style.transform=''">
+        <div style="height:52px;background:linear-gradient(135deg,${p.heroFrom||p.primary900},${p.heroTo||p.primary700});position:relative">
+          <div style="position:absolute;bottom:6px;left:8px;right:8px;display:flex;gap:4px">
+            <div style="width:22px;height:12px;background:${p.primary600};border-radius:3px;opacity:.9"></div>
+            <div style="width:12px;height:12px;background:${p.accent};border-radius:3px;opacity:.9"></div>
+            <div style="flex:1;height:12px;background:rgba(255,255,255,.15);border-radius:3px"></div>
+          </div>
+        </div>
+        <div style="background:${p.cardBg||'#fff'};padding:8px 10px;border-top:1px solid ${p.borderColor||'#e2e8f0'}">
+          <div style="font-size:12px;font-weight:600;color:${p.textPrimary||'#1e293b'}">${p.name}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  async function applyPreset(idx) {
+    const p = THEME_PRESETS[idx];
+    // Merge preset into current form values
+    const fields = ['primary900','primary800','primary700','primary600','primary500','primary400','primary300','primary100','primary50','accent','accentLight','pageBg','cardBg','borderColor','textPrimary','textMuted','textFaint','navBg','navText','heroFrom','heroTo'];
+    fields.forEach(k => {
+      if (p[k]) {
+        const el = document.getElementById('t_'+k);
+        const tel = document.getElementById('t_'+k+'t');
+        if (el) { el.value = p[k]; }
+        if (tel) tel.value = p[k];
+      }
+    });
+    updateHeroPreview();
+    toast('Preset "'+p.name+'" loaded — click Save to apply.','ok');
+  }
+
+  function syncColor(textInput, colorId) {
+    const val = textInput.value.trim();
+    if (/^#[0-9a-f]{6}$/i.test(val)) {
+      const c = document.getElementById(colorId);
+      if (c) c.value = val;
+    }
+    updateHeroPreview();
+  }
+
+  function updateHeroPreview() {
+    const from = document.getElementById('t_heroFrom')?.value || '#0a1628';
+    const to = document.getElementById('t_heroTo')?.value || '#1a3a6e';
+    const bar = document.getElementById('heroPreviewBar');
+    if (bar) bar.style.background = `linear-gradient(135deg, ${from}, ${to})`;
+  }
+
+  function generatePalette(hex) {
+    // Auto-generate a palette from a single primary hex color
+    const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+    function shade(amount) {
+      const nr = Math.max(0,Math.min(255,Math.round(r*(1+amount))));
+      const ng = Math.max(0,Math.min(255,Math.round(g*(1+amount))));
+      const nb = Math.max(0,Math.min(255,Math.round(b*(1+amount))));
+      return '#'+[nr,ng,nb].map(v=>v.toString(16).padStart(2,'0')).join('');
+    }
+    function tint(amount) {
+      const nr = Math.round(r + (255-r)*amount);
+      const ng = Math.round(g + (255-g)*amount);
+      const nb = Math.round(b + (255-b)*amount);
+      return '#'+[nr,ng,nb].map(v=>v.toString(16).padStart(2,'0')).join('');
+    }
+    const shades = {
+      t_primary900: shade(-0.7), t_primary800: shade(-0.55), t_primary700: shade(-0.35),
+      t_primary600: hex, t_primary500: shade(0.08),
+      t_primary400: tint(0.2), t_primary300: tint(0.45),
+      t_primary100: tint(0.78), t_primary50: tint(0.92),
+      t_heroFrom: shade(-0.7), t_heroTo: shade(-0.35),
+    };
+    Object.entries(shades).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      const tel = document.getElementById(id+'t');
+      if (el) el.value = val;
+      if (tel) tel.value = val;
+    });
+    updateHeroPreview();
+    toast('Palette generated from '+hex,'ok');
+  }
+
+  async function loadAdminTheme() {
+    try {
+      const r = await fetch('/api/admin/theme', { headers:{'x-admin-password':adminPass} });
+      const t = await r.json();
+      const fields = ['primary900','primary800','primary700','primary600','primary500','primary400','primary300','primary100','primary50','accent','accentLight','pageBg','cardBg','borderColor','textPrimary','textMuted','textFaint','navBg','navText','heroFrom','heroTo','fontBody','fontHeading','customCSS'];
+      fields.forEach(k => {
+        const el = document.getElementById('t_'+k);
+        const tel = document.getElementById('t_'+k+'t');
+        if (el && t[k]) { el.value = t[k]; }
+        if (tel && t[k]) tel.value = t[k];
+      });
+      const rs = document.getElementById('t_radiusScale');
+      if (rs && t.radiusScale) { rs.value = t.radiusScale; document.getElementById('radiusVal').textContent = t.radiusScale; }
+      if (document.getElementById('quickPrimary') && t.primary600) document.getElementById('quickPrimary').value = t.primary600;
+      updateHeroPreview();
+      buildThemePresets();
+    } catch { toast('Could not load theme.','err'); }
+  }
+
+  async function saveTheme() {
+    const payload = { password: adminPass };
+    ['primary900','primary800','primary700','primary600','primary500','primary400','primary300','primary100','primary50','accent','accentLight','pageBg','cardBg','borderColor','textPrimary','textMuted','textFaint','navBg','navText','heroFrom','heroTo'].forEach(k => {
+      const tel = document.getElementById('t_'+k+'t');
+      const el = document.getElementById('t_'+k);
+      payload[k] = (tel && tel.value.trim()) || (el && el.value) || '';
+    });
+    payload.fontBody = document.getElementById('t_fontBody')?.value || 'Inter';
+    payload.fontHeading = document.getElementById('t_fontHeading')?.value || 'Playfair Display';
+    payload.radiusScale = document.getElementById('t_radiusScale')?.value || '1';
+    payload.customCSS = document.getElementById('t_customCSS')?.value || '';
+    try {
+      const r = await fetch('/api/admin/theme', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+      if (!r.ok) throw new Error();
+      // Clear client-side theme cache so new theme loads on next page visit
+      try { localStorage.removeItem('ev_theme_v1'); } catch {}
+      toast('✅ Theme saved & applied to live site!','ok');
+    } catch { toast('Failed to save theme.','err'); }
+  }
+
+  function previewTheme() {
+    // Open storefront in new tab — theme.js will load the just-saved theme
+    window.open('/', '_blank');
+  }
+
+  function exportTheme() {
+    const payload = {};
+    ['primary900','primary800','primary700','primary600','primary500','primary400','primary300','primary100','primary50','accent','accentLight','pageBg','cardBg','borderColor','textPrimary','textMuted','textFaint','navBg','navText','heroFrom','heroTo'].forEach(k => {
+      const tel = document.getElementById('t_'+k+'t');
+      const el = document.getElementById('t_'+k);
+      payload[k] = (tel&&tel.value)||( el&&el.value)||'';
+    });
+    payload.fontBody = document.getElementById('t_fontBody')?.value;
+    payload.fontHeading = document.getElementById('t_fontHeading')?.value;
+    payload.radiusScale = document.getElementById('t_radiusScale')?.value;
+    const blob = new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'eduvault-theme.json';
+    a.click();
+  }
+
+  async function resetTheme() {
+    if (!confirm('Reset to the default blue theme? This will overwrite all customisations.')) return;
+    try {
+      await fetch('/api/admin/theme/reset', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({password:adminPass}) });
+      try { localStorage.removeItem('ev_theme_v1'); } catch {}
+      toast('Theme reset to default.','ok');
+      loadAdminTheme();
+    } catch { toast('Reset failed.','err'); }
+  }
+
+  // ── TOAST ─────────────────────────────────────────
+  let toastTimer;
+  function toast(msg, type='ok') {
+    const t=document.getElementById('adminToast');
+    t.textContent=msg; t.className=`admin-toast show ${type}`;
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>t.classList.remove('show'),3500);
+  }
+</script>
+</body>
+</html>

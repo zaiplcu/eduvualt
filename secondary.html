@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secondary School Materials — EduVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --b9:#0a1628;--b8:#0f2044;--b7:#1a3a6e;--b6:#1d4ed8;--b5:#2563eb;
+      --b4:#3b82f6;--b3:#93c5fd;--b1:#dbeafe;--b0:#eff6ff;
+      --w:#fff;--g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;
+      --g400:#94a3b8;--g600:#475569;--g800:#1e293b;
+      --jss:#0f766e;--jss-l:#ccfbf1;--jss-b:#0d9488; /* teal for JSS */
+      --sss:#7c3aed;--sss-l:#ede9fe;--sss-b:#6d28d9; /* purple for SSS */
+      --green:#16a34a;--amber:#d97706;--red:#dc2626;
+      --shadow:0 4px 16px rgba(30,41,59,.1);--shadow-lg:0 16px 48px rgba(30,41,59,.14);
+    }
+    body{background:var(--g50);color:var(--g800);font-family:'Inter',sans-serif;min-height:100vh}
+
+    /* NAV */
+    nav{height:60px;background:var(--w);border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:50;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+    .logo{display:flex;align-items:center;text-decoration:none}
+    .nav-right{display:flex;align-items:center;gap:12px}
+    .nav-back{font-size:14px;color:var(--g600);text-decoration:none;font-weight:500;transition:color .2s}
+    .nav-back:hover{color:var(--b6)}
+    .nav-auth-pill{background:var(--b0);border:1.5px solid var(--b1);color:var(--b7);padding:7px 16px;border-radius:100px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .2s}
+    .nav-auth-pill:hover{background:var(--b6);color:white;border-color:var(--b6)}
+
+    /* HERO */
+    .hero{background:linear-gradient(155deg,var(--b9) 0%,#0d3d6e 50%,#0f766e 100%);padding:52px 32px 64px;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:-80px;right:-80px;width:450px;height:450px;border-radius:50%;background:radial-gradient(circle,rgba(13,148,136,.2) 0%,transparent 70%)}
+    .hero::after{content:'';position:absolute;bottom:-60px;left:10%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.1) 0%,transparent 70%)}
+    .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+    .hero-top{display:flex;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);padding:5px 14px;border-radius:100px;border:1px solid rgba(255,255,255,.15)}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(30px,5vw,52px);font-weight:800;color:white;margin-bottom:12px;line-height:1.1}
+    .hero h1 em{font-style:italic;color:#5eead4}
+    .hero p{color:rgba(255,255,255,.7);font-size:15px;line-height:1.8;max-width:600px;margin-bottom:32px}
+
+    /* LEVEL SWITCHER TABS */
+    .level-tabs{display:flex;gap:12px;flex-wrap:wrap}
+    .level-tab{display:flex;align-items:center;gap:10px;padding:14px 24px;border-radius:12px;cursor:pointer;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:white;transition:all .25s;text-decoration:none}
+    .level-tab:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35)}
+    .level-tab.jss-active{background:var(--jss);border-color:var(--jss-b);box-shadow:0 4px 20px rgba(13,148,136,.35)}
+    .level-tab.sss-active{background:var(--sss);border-color:var(--sss-b);box-shadow:0 4px 20px rgba(124,58,237,.35)}
+    .lt-icon{font-size:28px}
+    .lt-text{text-align:left}
+    .lt-label{font-size:13px;font-weight:700;letter-spacing:.03em}
+    .lt-sub{font-size:11px;opacity:.75;margin-top:2px}
+    .hero-stats{display:flex;gap:24px;margin-top:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+    .hs-item{text-align:left}
+    .hs-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:white}
+    .hs-lab{font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+
+    /* CLASS NAV STRIP */
+    .class-nav{background:var(--w);border-bottom:1px solid var(--g200);padding:0 32px;position:sticky;top:60px;z-index:40;overflow-x:auto}
+    .class-nav-inner{display:flex;gap:0;max-width:1200px;margin:0 auto;white-space:nowrap}
+    .cnav-item{display:inline-flex;align-items:center;gap:7px;padding:14px 20px;border-bottom:3px solid transparent;font-size:13px;font-weight:600;color:var(--g400);cursor:pointer;text-decoration:none;transition:all .2s;white-space:nowrap}
+    .cnav-item:hover{color:var(--b6);border-bottom-color:var(--b1)}
+    .cnav-item.active{color:var(--b6);border-bottom-color:var(--b6)}
+    .cnav-item.jss{color:var(--jss)}
+    .cnav-item.jss.active{border-bottom-color:var(--jss);color:var(--jss)}
+    .cnav-item.sss{color:var(--sss)}
+    .cnav-item.sss.active{border-bottom-color:var(--sss);color:var(--sss)}
+
+    /* FILTER BAR */
+    .filter-bar{max-width:1200px;margin:28px auto 0;padding:0 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .fb-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g400)}
+    .pill{padding:7px 16px;border:1.5px solid var(--g200);border-radius:100px;font-size:13px;color:var(--g600);cursor:pointer;background:white;font-family:'Inter',sans-serif;font-weight:500;transition:all .2s}
+    .pill:hover{border-color:var(--b4);color:var(--b6);background:var(--b0)}
+    .pill.active{background:var(--b6);color:white;border-color:var(--b6);font-weight:600}
+    .pill.jss-pill.active{background:var(--jss);border-color:var(--jss)}
+    .pill.sss-pill.active{background:var(--sss);border-color:var(--sss)}
+    .fb-search{margin-left:auto;position:relative}
+    .fb-search input{border:1.5px solid var(--g200);border-radius:8px;padding:8px 36px 8px 14px;font-size:13px;outline:none;width:240px;transition:all .2s;font-family:'Inter',sans-serif;background:white;color:var(--g800)}
+    .fb-search input:focus{border-color:var(--b5);box-shadow:0 0 0 3px var(--b1)}
+    .fb-search .si{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--g400)}
+
+    /* SECTION HEADER */
+    .sec-wrap{max-width:1200px;margin:0 auto;padding:28px 24px 60px}
+    .sec-header{margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+    .sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700}
+    .sec-count{font-size:13px;color:var(--g400)}
+
+    /* CLASS GROUP */
+    .class-group{margin-bottom:40px}
+    .class-group-header{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid var(--g200)}
+    .cg-badge{padding:6px 16px;border-radius:8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    .cg-badge.jss{background:var(--jss-l);color:var(--jss)}
+    .cg-badge.sss{background:var(--sss-l);color:var(--sss)}
+    .cg-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--b9)}
+    .cg-count{font-size:12px;color:var(--g400);margin-left:auto}
+    .materials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+
+    /* MATERIAL CARD */
+    .mat-card{background:var(--w);border:1.5px solid var(--g200);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .25s;box-shadow:var(--shadow);position:relative}
+    .mat-card:hover{border-color:var(--b3);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+    .mc-cover{height:130px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
+    .mc-cover.jss-cover{background:linear-gradient(135deg,#ccfbf1 0%,#99f6e4 100%)}
+    .mc-cover.sss-cover{background:linear-gradient(135deg,#ede9fe 0%,#ddd6fe 100%)}
+    .mc-type-tag{position:absolute;bottom:9px;right:9px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:4px}
+    .mc-type-tag.notes{background:rgba(255,255,255,.9);color:var(--b7)}
+    .mc-type-tag.past_questions{background:rgba(255,255,255,.9);color:var(--amber)}
+    .best-badge{position:absolute;top:10px;left:10px;background:var(--b6);color:white;font-size:9px;font-weight:700;padding:3px 9px;border-radius:3px;letter-spacing:.06em}
+    .mc-body{padding:14px}
+    .mc-class{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:4px;margin-bottom:8px}
+    .mc-class.jss{background:var(--jss-l);color:var(--jss)}
+    .mc-class.sss{background:var(--sss-l);color:var(--sss)}
+    .mc-subject{font-size:11px;color:var(--g400);font-weight:600;margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+    .mc-title{font-family:'Playfair Display',serif;font-size:14px;color:var(--b9);line-height:1.4;margin-bottom:8px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .mc-meta{display:flex;align-items:center;justify-content:space-between}
+    .mc-price{font-size:18px;font-weight:700;color:var(--b7)}
+    .mc-price small{font-size:12px;font-weight:400}
+    .mc-rating{font-size:11px;color:var(--g400)}
+    .star{color:#f59e0b}
+    .mc-btn{width:100%;margin-top:10px;border:none;padding:10px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+    .mc-btn.jss-btn{background:var(--jss);color:white}
+    .mc-btn.jss-btn:hover{background:var(--jss-b);transform:translateY(-1px)}
+    .mc-btn.sss-btn{background:var(--sss);color:white}
+    .mc-btn.sss-btn:hover{background:var(--sss-b);transform:translateY(-1px)}
+
+    /* EMPTY / LOADING */
+    .loading{text-align:center;padding:60px;color:var(--g400)}
+    .spinner{display:inline-block;width:24px;height:24px;border:2px solid var(--g200);border-top-color:var(--b5);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .empty{text-align:center;padding:60px 20px;color:var(--g400)}
+    .empty-icon{font-size:52px;margin-bottom:14px}
+
+    /* MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.7);backdrop-filter:blur(6px);overflow-y:auto;padding:24px 16px}
+    .modal-overlay.active{display:flex;justify-content:center;align-items:flex-start}
+    .modal{background:var(--w);border-radius:20px;max-width:560px;width:100%;box-shadow:var(--shadow-lg);animation:modalIn .3s ease}
+    @keyframes modalIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .m-cover{height:160px;display:flex;align-items:center;justify-content:center;font-size:64px;border-radius:20px 20px 0 0;position:relative}
+    .m-cover.jss{background:linear-gradient(135deg,#ccfbf1 0%,#5eead4 100%)}
+    .m-cover.sss{background:linear-gradient(135deg,#ede9fe 0%,#c4b5fd 100%)}
+    .m-body{padding:24px}
+    .m-class-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+    .m-class-badge{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:4px 12px;border-radius:6px}
+    .m-class-badge.jss{background:var(--jss-l);color:var(--jss)}
+    .m-class-badge.sss{background:var(--sss-l);color:var(--sss)}
+    .m-type-badge{font-size:11px;font-weight:600;padding:4px 12px;border-radius:6px;background:var(--g100);color:var(--g600)}
+    .m-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--b9);margin-bottom:8px;line-height:1.3}
+    .m-desc{font-size:14px;color:var(--g600);line-height:1.75;margin-bottom:16px}
+    .m-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+    .m-detail{background:var(--g50);border:1px solid var(--g200);border-radius:8px;padding:10px 12px}
+    .m-detail .dl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g400);margin-bottom:3px}
+    .m-detail .dv{font-size:14px;font-weight:600;color:var(--b9)}
+    .m-price-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+    .m-price{font-family:'Playfair Display',serif;font-size:32px;font-weight:800;color:var(--b7)}
+    .m-rating{font-size:13px;color:var(--g400)}
+    .m-buy-btn{width:100%;border:none;padding:15px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Inter',sans-serif;margin-bottom:10px}
+    .m-buy-btn.jss{background:var(--jss);color:white}
+    .m-buy-btn.jss:hover{background:var(--jss-b)}
+    .m-buy-btn.sss{background:var(--sss);color:white}
+    .m-buy-btn.sss:hover{background:var(--sss-b)}
+    .m-secure{text-align:center;font-size:12px;color:var(--g400)}
+    .close-btn{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.2);border:none;color:white;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+    /* PAYMENT MODAL */
+    .pay-modal{background:var(--w);border-radius:20px;max-width:440px;width:100%;box-shadow:var(--shadow-lg);padding:28px;animation:modalIn .3s ease}
+    .pm-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--b9);margin-bottom:4px}
+    .pm-sub{font-size:13px;color:var(--g400);margin-bottom:20px}
+    .pm-product{background:var(--b0);border:1px solid var(--b1);border-radius:10px;padding:14px 16px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between}
+    .pm-product-name{font-size:13px;font-weight:600;color:var(--b9)}
+    .pm-product-price{font-size:20px;font-weight:700;color:var(--b7)}
+    .fg{margin-bottom:16px}
+    .fg label{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g600);margin-bottom:6px}
+    .fg input{width:100%;border:1.5px solid var(--g200);border-radius:8px;padding:11px 14px;font-size:14px;color:var(--g800);outline:none;transition:all .2s;font-family:'Inter',sans-serif}
+    .fg input:focus{border-color:var(--b5);box-shadow:0 0 0 3px var(--b1)}
+    .pay-btn{width:100%;background:var(--b6);color:white;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Inter',sans-serif}
+    .pay-btn:hover{background:var(--b7)}
+    .pay-btn:disabled{opacity:.5;cursor:not-allowed}
+    .cancel-link{display:block;text-align:center;margin-top:12px;font-size:13px;color:var(--g400);cursor:pointer;transition:color .2s}
+    .cancel-link:hover{color:var(--b6)}
+    .spinner-sm{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+
+    @media(max-width:640px){
+      nav{padding:0 16px}.hero{padding:36px 16px 48px}
+      .class-nav{padding:0 16px}.filter-bar,.sec-wrap{padding-left:16px;padding-right:16px}
+      .fb-search input{width:180px}
+      .hero-stats{gap:16px}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/"><img src="/images/logo-nav.png" alt="EduVault" style="height:40px;width:auto;display:block"/></a>
+  <div class="nav-right">
+    <a class="nav-back" href="/">← Back to Store</a>
+    <a class="nav-auth-pill" href="/auth.html" id="navAuthBtn">Sign In</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <span class="hero-eyebrow">📚 Secondary School Library</span>
+    </div>
+    <h1>Study Materials for<br><em>Every Class & Subject</em></h1>
+    <p>Comprehensive notes, past question papers, and revision packs for JSS 1–3 and SSS 1–3 — organized by class level so you find exactly what you need.</p>
+
+    <div class="level-tabs">
+      <div class="level-tab jss-active" id="jssTab" onclick="setLevel('jss')">
+        <span class="lt-icon">🌱</span>
+        <div class="lt-text">
+          <div class="lt-label">Junior Secondary (JSS)</div>
+          <div class="lt-sub">JSS 1 · JSS 2 · JSS 3 (BECE)</div>
+        </div>
+      </div>
+      <div class="level-tab" id="sssTab" onclick="setLevel('sss')">
+        <span class="lt-icon">🎓</span>
+        <div class="lt-text">
+          <div class="lt-label">Senior Secondary (SSS)</div>
+          <div class="lt-sub">SSS 1 · SSS 2 · SSS 3 (WAEC/JAMB)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hs-item"><div class="hs-num" id="statJSS">8</div><div class="hs-lab">JSS Materials</div></div>
+      <div class="hs-item"><div class="hs-num" id="statSSS">12</div><div class="hs-lab">SSS Materials</div></div>
+      <div class="hs-item"><div class="hs-num">6</div><div class="hs-lab">Subjects Covered</div></div>
+      <div class="hs-item"><div class="hs-num">Instant</div><div class="hs-lab">PDF Delivery</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS NAV -->
+<div class="class-nav">
+  <div class="class-nav-inner" id="classNavInner">
+    <!-- rendered by JS -->
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <span class="fb-label">Type:</span>
+  <button class="pill active" onclick="setTypeFilter('all',this)">All Types</button>
+  <button class="pill" onclick="setTypeFilter('notes',this)">📓 Notes</button>
+  <button class="pill" onclick="setTypeFilter('past_questions',this)">📝 Past Questions</button>
+  <div class="fb-search">
+    <span class="si">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search subjects…" oninput="applyFilters()"/>
+  </div>
+</div>
+
+<!-- MATERIALS SECTION -->
+<div class="sec-wrap">
+  <div class="sec-header">
+    <h2 class="sec-title" id="secTitle">Junior Secondary (JSS) Materials</h2>
+    <span class="sec-count" id="secCount"></span>
+  </div>
+  <div id="materialsContainer">
+    <div class="loading"><span class="spinner"></span>Loading materials…</div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal" id="detailContent">
+    <div class="m-cover" id="mCover" style="position:relative">
+      <button class="close-btn" onclick="closeDetail()">×</button>
+      <span id="mEmoji" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.1))">📚</span>
+    </div>
+    <div class="m-body">
+      <div class="m-class-row">
+        <span class="m-class-badge" id="mClassBadge"></span>
+        <span class="m-type-badge" id="mTypeBadge"></span>
+      </div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g400);margin-bottom:4px" id="mSubject"></div>
+      <div class="m-title" id="mTitle"></div>
+      <div class="m-desc" id="mDesc"></div>
+      <div class="m-details">
+        <div class="m-detail"><div class="dl">Class Level</div><div class="dv" id="mClass"></div></div>
+        <div class="m-detail"><div class="dl">Term</div><div class="dv" id="mTerm"></div></div>
+        <div class="m-detail"><div class="dl">Pages</div><div class="dv" id="mPages"></div></div>
+        <div class="m-detail"><div class="dl">Format</div><div class="dv">PDF Download</div></div>
+      </div>
+      <div class="m-price-row">
+        <div class="m-price" id="mPrice">₦0</div>
+        <div class="m-rating"><span class="star">★</span> <span id="mRating"></span> <span style="opacity:.5" id="mReviews"></span></div>
+      </div>
+      <button class="m-buy-btn" id="mBuyBtn" onclick="showPayModal()">🛒 Buy Now</button>
+      <div class="m-secure">🛡 Secured by Paystack · Instant PDF delivery to your email</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="payModalOverlay">
+  <div class="pay-modal">
+    <div class="pm-title">Complete Purchase</div>
+    <div class="pm-sub">Your PDF will be sent to your email instantly.</div>
+    <div class="pm-product">
+      <div class="pm-product-name" id="pmProductName"></div>
+      <div class="pm-product-price" id="pmProductPrice"></div>
+    </div>
+    <div class="fg"><label>Full Name</label><input type="text" id="pmName" placeholder="Enter your full name"/></div>
+    <div class="fg"><label>Email Address</label><input type="email" id="pmEmail" placeholder="Download link sent here"/></div>
+    <button class="pay-btn" id="pmPayBtn" onclick="initPayment()">🔒 Pay with Paystack</button>
+    <span class="cancel-link" onclick="closePayModal()">← Back</span>
+  </div>
+</div>
+
+<script>
+  let allMaterials = [], activeLevel = 'jss', activeClass = 'all', typeFilter = 'all';
+  let selectedMaterial = null;
+
+  const CLASS_LEVELS = {
+    jss: ['JSS 1','JSS 2','JSS 3'],
+    sss: ['SSS 1','SSS 2','SSS 3']
+  };
+  const SUBJECT_ICONS = { Mathematics:'📐', 'English Language':'📝', Physics:'⚛️', Chemistry:'🧪', Biology:'🧬', Economics:'📊', Government:'🏛', History:'📜', Geography:'🌍', 'Social Studies':'🌐', 'Basic Science':'🔬', default:'📚' };
+  const TYPE_LABELS = { notes:'Study Notes', past_questions:'Past Questions' };
+
+  function getIcon(sub) { return SUBJECT_ICONS[sub] || SUBJECT_ICONS.default; }
+
+  async function loadMaterials() {
+    try {
+      const r = await fetch('/api/secondary');
+      allMaterials = await r.json();
+      document.getElementById('statJSS').textContent = allMaterials.filter(m => m.level === 'jss').length;
+      document.getElementById('statSSS').textContent = allMaterials.filter(m => m.level === 'sss').length;
+      renderClassNav();
+      applyFilters();
+    } catch {
+      document.getElementById('materialsContainer').innerHTML = '<div class="loading">⚠ Could not load materials. Is the server running?</div>';
+    }
+  }
+
+  function renderClassNav() {
+    const levels = CLASS_LEVELS[activeLevel];
+    document.getElementById('classNavInner').innerHTML =
+      `<a class="cnav-item ${activeLevel} ${activeClass === 'all' ? 'active' : ''}" onclick="setClass('all')">All ${activeLevel.toUpperCase()}</a>` +
+      levels.map(cl => `<a class="cnav-item ${activeLevel} ${activeClass === cl ? 'active' : ''}" onclick="setClass('${cl}')">${cl}</a>`).join('');
+  }
+
+  function setLevel(level) {
+    activeLevel = level;
+    activeClass = 'all';
+    document.getElementById('jssTab').className = 'level-tab' + (level === 'jss' ? ' jss-active' : '');
+    document.getElementById('sssTab').className = 'level-tab' + (level === 'sss' ? ' sss-active' : '');
+    document.getElementById('secTitle').textContent = level === 'jss' ? 'Junior Secondary (JSS) Materials' : 'Senior Secondary (SSS) Materials';
+    renderClassNav();
+    applyFilters();
+  }
+
+  function setClass(cl) {
+    activeClass = cl;
+    renderClassNav();
+    applyFilters();
+  }
+
+  function setTypeFilter(type, el) {
+    typeFilter = type;
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    let list = allMaterials.filter(m => m.level === activeLevel);
+    if (activeClass !== 'all') list = list.filter(m => m.classLevel === activeClass);
+    if (typeFilter !== 'all') list = list.filter(m => m.type === typeFilter);
+    if (q) list = list.filter(m => m.subject.toLowerCase().includes(q) || m.title.toLowerCase().includes(q) || m.classLevel.toLowerCase().includes(q));
+    document.getElementById('secCount').textContent = `${list.length} item${list.length !== 1 ? 's' : ''} found`;
+    renderMaterials(list);
+  }
+
+  function renderMaterials(materials) {
+    const con = document.getElementById('materialsContainer');
+    if (!materials.length) {
+      con.innerHTML = `<div class="empty"><div class="empty-icon">🔍</div><h3 style="font-size:18px;color:var(--g600);margin-bottom:8px">No materials found</h3><p style="font-size:13px">Try a different filter or search term.</p></div>`;
+      return;
+    }
+
+    // Group by classLevel
+    const groups = {};
+    materials.forEach(m => {
+      if (!groups[m.classLevel]) groups[m.classLevel] = [];
+      groups[m.classLevel].push(m);
+    });
+    const orderedClasses = CLASS_LEVELS[activeLevel];
+
+    con.innerHTML = orderedClasses.filter(cl => groups[cl]).map(cl => `
+      <div class="class-group">
+        <div class="class-group-header">
+          <span class="cg-badge ${activeLevel}">${cl}</span>
+          <span class="cg-title">${cl === 'JSS 3' ? 'JSS 3 — BECE Preparation' : cl === 'SSS 3' ? 'SSS 3 — WAEC & JAMB Preparation' : cl + ' Study Materials'}</span>
+          <span class="cg-count">${groups[cl].length} item${groups[cl].length > 1 ? 's' : ''}</span>
+        </div>
+        <div class="materials-grid">
+          ${groups[cl].map(m => renderCard(m)).join('')}
+        </div>
+      </div>`).join('');
+  }
+
+  function renderCard(m) {
+    return `
+      <div class="mat-card" onclick="openDetail('${m.id}')">
+        ${m.bestseller ? '<div class="best-badge">⭐ Bestseller</div>' : ''}
+        <div class="mc-cover ${m.level}-cover">
+          <span>${getIcon(m.subject)}</span>
+          <span class="mc-type-tag ${m.type}">${TYPE_LABELS[m.type] || m.type}</span>
+        </div>
+        <div class="mc-body">
+          <span class="mc-class ${m.level}">${m.classLevel}</span>
+          <div class="mc-subject">${m.subject}</div>
+          <div class="mc-title">${m.title}</div>
+          <div class="mc-meta">
+            <div class="mc-price"><small>₦</small>${m.price.toLocaleString()}</div>
+            <div class="mc-rating"><span class="star">★</span> ${m.rating} <span style="opacity:.5">(${m.reviews})</span></div>
+          </div>
+          <button class="mc-btn ${m.level}-btn" onclick="event.stopPropagation();openDetail('${m.id}')">
+            Get This Now →
+          </button>
+        </div>
+      </div>`;
+  }
+
+  function openDetail(id) {
+    selectedMaterial = allMaterials.find(m => m.id === id);
+    if (!selectedMaterial) return;
+    const m = selectedMaterial;
+    const lv = m.level;
+
+    document.getElementById('mCover').className = `m-cover ${lv}`;
+    document.getElementById('mEmoji').textContent = getIcon(m.subject);
+    document.getElementById('mClassBadge').textContent = m.classLevel;
+    document.getElementById('mClassBadge').className = `m-class-badge ${lv}`;
+    document.getElementById('mTypeBadge').textContent = TYPE_LABELS[m.type] || m.type;
+    document.getElementById('mSubject').textContent = m.subject;
+    document.getElementById('mTitle').textContent = m.title;
+    document.getElementById('mDesc').textContent = m.description;
+    document.getElementById('mClass').textContent = m.classLevel;
+    document.getElementById('mTerm').textContent = m.term || 'All Terms';
+    document.getElementById('mPages').textContent = m.pages ? m.pages + ' pages' : '—';
+    document.getElementById('mPrice').innerHTML = `<small>₦</small>${m.price.toLocaleString()}`;
+    document.getElementById('mRating').textContent = m.rating;
+    document.getElementById('mReviews').textContent = `(${m.reviews} reviews)`;
+    document.getElementById('mBuyBtn').className = `m-buy-btn ${lv}`;
+
+    document.getElementById('detailModal').classList.add('active');
+  }
+
+  function closeDetail() {
+    document.getElementById('detailModal').classList.remove('active');
+  }
+  document.getElementById('detailModal').addEventListener('click', e => { if (e.target.id === 'detailModal') closeDetail(); });
+
+  function showPayModal() {
+    if (!selectedMaterial) return;
+    document.getElementById('pmProductName').textContent = selectedMaterial.title;
+    document.getElementById('pmProductPrice').textContent = `₦${selectedMaterial.price.toLocaleString()}`;
+    document.getElementById('pmName').value = '';
+    document.getElementById('pmEmail').value = localStorage.getItem('eduuser') ? JSON.parse(localStorage.getItem('eduuser')).email : '';
+    document.getElementById('detailModal').classList.remove('active');
+    document.getElementById('payModalOverlay').classList.add('active');
+  }
+
+  function closePayModal() {
+    document.getElementById('payModalOverlay').classList.remove('active');
+    if (selectedMaterial) document.getElementById('detailModal').classList.add('active');
+  }
+  document.getElementById('payModalOverlay').addEventListener('click', e => { if (e.target.id === 'payModalOverlay') closePayModal(); });
+
+  async function initPayment() {
+    const name = document.getElementById('pmName').value.trim();
+    const email = document.getElementById('pmEmail').value.trim();
+    if (!name) { alert('Please enter your full name.'); return; }
+    if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
+    const btn = document.getElementById('pmPayBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="spinner-sm"></span> Initializing…';
+    try {
+      const r = await fetch('/api/payment/initialize', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: selectedMaterial.id, email, name })
+      });
+      const data = await r.json();
+      if (data.authorizationUrl) { window.location.href = data.authorizationUrl; }
+      else throw new Error(data.error || 'Failed');
+    } catch(err) {
+      alert('Payment initialization failed. Please try again.');
+      btn.disabled = false; btn.innerHTML = '🔒 Pay with Paystack';
+    }
+  }
+
+  // Auth state
+  function initAuth() {
+    const userStr = localStorage.getItem('eduuser');
+    if (userStr) {
+      try {
+        const u = JSON.parse(userStr);
+        document.getElementById('navAuthBtn').textContent = u.name.split(' ')[0];
+        document.getElementById('navAuthBtn').href = '#';
+      } catch {}
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => { loadMaterials(); initAuth(); });
+</script>
+</body>
+</html>

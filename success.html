@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Successful — EduVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--blue-900:#0a1628;--blue-700:#1a3a6e;--blue-600:#1d4ed8;--blue-300:#93c5fd;--blue-100:#dbeafe;--blue-50:#eff6ff;--white:#ffffff;--gray-200:#e2e8f0;--gray-400:#94a3b8;--gray-600:#475569;--gray-800:#1e293b}
+    body{background:var(--blue-50);color:var(--gray-800);font-family:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+    .card{background:var(--white);border:1px solid var(--gray-200);border-radius:20px;padding:52px 44px;text-align:center;max-width:500px;width:100%;box-shadow:0 16px 48px rgba(30,41,59,.12)}
+    .check{width:80px;height:80px;border-radius:50%;background:#dcfce7;border:2px solid #86efac;display:flex;align-items:center;justify-content:center;margin:0 auto 28px;font-size:36px;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+    @keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+    h1{font-family:'Playfair Display',serif;font-size:30px;color:var(--blue-900);margin-bottom:10px}
+    .sub{color:var(--gray-600);font-size:15px;line-height:1.7;margin-bottom:28px}
+    .ref-box{background:var(--blue-50);border:1px solid var(--blue-100);border-radius:10px;padding:16px 20px;margin-bottom:22px;text-align:left}
+    .ref-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-400);font-weight:600}
+    .ref-val{font-family:'Playfair Display',serif;font-size:22px;color:var(--blue-700);margin-top:4px}
+    .ref-product{font-size:14px;color:var(--gray-600);margin-top:6px}
+    .email-note{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:14px 18px;margin:0 0 24px;font-size:13px;color:var(--gray-600);line-height:1.6;text-align:left}
+    .email-note strong{color:var(--gray-800)}
+    .dl-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--blue-600);color:white;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;transition:all .2s}
+    .dl-btn:hover{background:var(--blue-700);transform:translateY(-1px)}
+    .back{display:block;margin-top:20px;color:var(--gray-400);font-size:13px;text-decoration:none;transition:color .2s}
+    .back:hover{color:var(--blue-600)}
+    .powered{margin-top:32px;font-size:12px;color:var(--gray-400)}
+    .powered a{color:var(--blue-600);text-decoration:none;font-weight:600}
+  </style>
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+<div class="card">
+  <div class="check">✅</div>
+  <h1>Payment Successful!</h1>
+  <p class="sub">Thank you for your purchase. Your file is ready to download below.</p>
+  <div class="ref-box">
+    <div class="ref-label">Order Reference</div>
+    <div class="ref-val" id="refVal">—</div>
+    <div class="ref-product" id="prodName"></div>
+  </div>
+  <div class="email-note">📧 A download link has also been sent to <strong id="emailVal">your email</strong>. Check your inbox (and spam folder) if you don't see it.</div>
+  <a class="dl-btn" id="dlBtn" href="#">⬇ Download Your PDF</a>
+  <a class="dl-btn" id="viewBtn" href="#" style="background:var(--blue-700);margin-top:8px">👁 View Online</a>
+  <a class="back" href="/">← Back to Store</a>
+  <div class="powered">Powered by <a href="#" target="_blank">ZAI NOVA LTD</a></div>
+</div>
+<script>
+  const p = new URLSearchParams(window.location.search);
+  const ref = p.get('ref'), product = p.get('product'), email = p.get('email');
+  if (ref) {
+    const dlUrl = `/api/download/${ref}`;
+    document.getElementById('refVal').textContent = ref;
+    document.getElementById('dlBtn').href = dlUrl;
+    const prod = params.get('product') ? decodeURIComponent(params.get('product')) : 'Document';
+    const vp = new URLSearchParams({ url: dlUrl, title: prod, dl: dlUrl });
+    document.getElementById('viewBtn').href = `/viewer.html?${vp}`;
+  }
+  if (product) document.getElementById('prodName').textContent = decodeURIComponent(product);
+  if (email) document.getElementById('emailVal').textContent = decodeURIComponent(email);
+</script>
+</body>
+</html>

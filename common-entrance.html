@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Common Entrance Past Questions — EduVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.EDUVAULT_SECURITY={blurOnRecord:true,blurOnHidden:false,protectKeys:true,
+      overlayMessage:'Screen recording detected. Content is protected.',blurDelay:300,unblurDelay:800};
+  </script>
+  <script src="/js/security.js"></script>
+  <script src="/js/theme.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--b9:#0a1628;--b7:#1a3a6e;--b6:#1d4ed8;--b1:#dbeafe;--b0:#eff6ff;--w:#fff;--g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;--g400:#94a3b8;--g600:#475569;--g800:#1e293b;--pink:#db2777;--pink-l:#fdf2f8;--green:#16a34a;--amber:#d97706;--red:#dc2626;--shadow:0 2px 8px rgba(30,41,59,.08);--shadow-lg:0 16px 48px rgba(30,41,59,.14)}
+    body{background:var(--g50);color:var(--g800);font-family:'Inter',sans-serif}
+    nav{height:60px;background:var(--w);border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:50;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+    .hero{background:linear-gradient(155deg,#500724 0%,#9d174d 50%,#db2777 100%);padding:52px 32px 40px;text-align:center;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:-60px;right:-60px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.08) 0%,transparent 70%)}
+    .hero-inner{max-width:800px;margin:0 auto;position:relative;z-index:1}
+    .hero-eye{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);padding:5px 14px;border-radius:100px;border:1px solid rgba(255,255,255,.15);margin-bottom:16px}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(28px,4.5vw,50px);font-weight:800;color:white;margin-bottom:12px;line-height:1.1}
+    .hero h1 em{font-style:italic;color:#fda4af}
+    .hero p{color:rgba(255,255,255,.72);font-size:15px;line-height:1.8;margin-bottom:24px;max-width:520px;margin-left:auto;margin-right:auto}
+    .hero-tabs{display:flex;gap:0;justify-content:center}
+    .hero-tab{padding:12px 28px;border:2px solid rgba(255,255,255,.25);color:rgba(255,255,255,.7);font-size:14px;font-weight:600;cursor:pointer;background:rgba(255,255,255,.08);transition:all .2s;font-family:'Inter',sans-serif}
+    .hero-tab:first-child{border-radius:10px 0 0 10px}
+    .hero-tab:last-child{border-radius:0 10px 10px 0;border-left:none}
+    .hero-tab.active{background:white;color:#9d174d;border-color:white}
+    .filters-bar{background:var(--w);border-bottom:1px solid var(--g200);padding:14px 32px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:60px;z-index:40}
+    .fb-label{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g400)}
+    .pill{padding:7px 15px;border:1.5px solid var(--g200);border-radius:100px;font-size:12px;color:var(--g600);cursor:pointer;background:white;font-family:'Inter',sans-serif;font-weight:600;transition:all .2s}
+    .pill:hover{border-color:var(--pink);color:var(--pink);background:var(--pink-l)}
+    .pill.active{background:var(--pink);color:white;border-color:var(--pink)}
+    .section{max-width:1200px;margin:0 auto;padding:32px 24px 80px}
+    .schools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+    .school-card{background:var(--w);border:1.5px solid var(--g200);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .25s;box-shadow:var(--shadow)}
+    .school-card:hover{border-color:#fbcfe8;transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+    .sc-banner{height:90px;display:flex;align-items:center;justify-content:center;font-size:40px;position:relative}
+    .sc-banner.federal{background:linear-gradient(135deg,#0a1628,#1a3a6e)}
+    .sc-banner.state{background:linear-gradient(135deg,#065f46,#047857)}
+    .sc-banner.mission{background:linear-gradient(135deg,#7c3aed,#6d28d9)}
+    .sc-banner.military{background:linear-gradient(135deg,#92400e,#b45309)}
+    .sc-abbr{position:absolute;bottom:-16px;left:14px;background:var(--pink);color:white;font-size:10px;font-weight:800;padding:4px 11px;border-radius:6px;letter-spacing:.04em;box-shadow:0 2px 8px rgba(219,39,119,.35)}
+    .sc-body{padding:24px 14px 14px}
+    .sc-type-chip{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--pink);background:var(--pink-l);padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:7px}
+    .sc-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--b9);margin-bottom:4px;line-height:1.3}
+    .sc-state{font-size:12px;color:var(--g400);margin-bottom:11px}
+    .sc-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .sc-count{font-size:13px;font-weight:600;color:var(--b7)}
+    .sc-btn{background:var(--pink);color:white;border:none;padding:7px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap}
+    .sc-btn.cbt-btn{background:var(--b6)}
+    .sc-btn:hover{filter:brightness(1.1)}
+    /* MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.75);backdrop-filter:blur(6px);overflow-y:auto;padding:24px 16px}
+    .modal-overlay.active{display:flex;justify-content:center;align-items:flex-start}
+    .modal{background:var(--w);border-radius:18px;max-width:640px;width:100%;box-shadow:var(--shadow-lg);animation:popIn .3s ease}
+    @keyframes popIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+    .m-banner{height:80px;display:flex;align-items:center;justify-content:center;font-size:36px;border-radius:18px 18px 0 0}
+    .m-head{padding:20px 22px 14px;border-bottom:1px solid var(--g200);display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .m-abbr{display:inline-block;background:var(--pink);color:white;font-size:10px;font-weight:800;padding:3px 10px;border-radius:5px;margin-bottom:5px}
+    .m-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--b9)}
+    .m-meta{font-size:12px;color:var(--g400);margin-top:3px}
+    .close-x{background:var(--g100);border:none;color:var(--g600);width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+    .close-x:hover{background:var(--g200)}
+    .m-body{padding:18px 22px 22px}
+    .m-tabs{display:flex;background:var(--g100);border-radius:8px;padding:3px;margin-bottom:16px}
+    .m-tab{flex:1;text-align:center;padding:8px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;color:var(--g400);border:none;background:none;font-family:'Inter',sans-serif;transition:all .2s}
+    .m-tab.active{background:var(--w);color:var(--b9);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+    .papers-panel,.cbt-panel{display:none}.papers-panel.active,.cbt-panel.active{display:block}
+    .paper-row{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1.5px solid var(--g200);border-radius:10px;margin-bottom:8px;transition:all .2s}
+    .paper-row:hover{border-color:#fbcfe8;background:var(--pink-l)}
+    .pr-ico{font-size:22px;flex-shrink:0}
+    .pr-info{flex:1;min-width:0}
+    .pr-title{font-size:13px;font-weight:600;color:var(--b9)}
+    .pr-meta{font-size:11px;color:var(--g400);margin-top:2px}
+    .pr-price{font-weight:700;color:var(--b7);font-size:14px;flex-shrink:0}
+    .pr-price.free{color:var(--green)}
+    .pr-actions{display:flex;gap:5px;flex-shrink:0}
+    .pr-btn{border:none;padding:6px 13px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;white-space:nowrap}
+    .pr-btn.view{background:var(--b0);color:var(--b6)}
+    .pr-btn.buy{background:var(--pink);color:white}
+    .pr-btn.dl{background:#dcfce7;color:var(--green)}
+    .pr-btn:hover{filter:brightness(1.08)}
+    .dl-off-note{background:#fef3c7;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;font-size:12px;color:var(--amber);margin-bottom:12px;display:none;align-items:center;gap:7px}
+    /* CBT SETUP */
+    .cbt-subj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+    .cbt-subj{border:1.5px solid var(--g200);border-radius:9px;padding:11px 8px;text-align:center;cursor:pointer;transition:all .2s}
+    .cbt-subj:hover{border-color:var(--b4);background:var(--b0)}
+    .cbt-subj.sel{background:var(--b6);color:white;border-color:var(--b6)}
+    .cbt-subj .cs-ic{font-size:22px;margin-bottom:4px}
+    .cbt-subj .cs-nm{font-size:11px;font-weight:600;line-height:1.3}
+    .cbt-cfg{display:flex;gap:8px;margin-bottom:12px}
+    .cbt-cfg select{flex:1;border:1.5px solid var(--g200);border-radius:8px;padding:9px 12px;font-size:13px;outline:none;font-family:'Inter',sans-serif;cursor:pointer;background:white;color:var(--g800)}
+    .cbt-cfg select:focus{border-color:var(--b5)}
+    .start-cbt-btn{width:100%;background:var(--b6);color:white;border:none;padding:12px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+    .start-cbt-btn:hover{background:var(--b7)}
+    .start-cbt-btn:disabled{opacity:.4;cursor:not-allowed}
+    /* QUIZ FULL SCREEN */
+    .quiz-overlay{display:none;position:fixed;inset:0;background:#0a1628;z-index:300;flex-direction:column}
+    .quiz-overlay.active{display:flex}
+    .quiz-nav{background:rgba(255,255,255,.05);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.1)}
+    .quiz-title{color:white;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+    .quiz-timer{color:white;font-size:16px;font-weight:700;background:rgba(255,255,255,.1);padding:6px 16px;border-radius:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .quiz-timer.warn{background:#dc2626;animation:tpulse .8s infinite}
+    @keyframes tpulse{0%,100%{opacity:1}50%{opacity:.55}}
+    .quiz-prog-bar{height:4px;background:rgba(255,255,255,.1);flex-shrink:0}
+    .quiz-prog-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--b6));transition:width .35s}
+    .quiz-body{flex:1;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;align-items:center}
+    .quiz-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;max-width:680px;width:100%;padding:22px;margin-bottom:14px}
+    .q-num{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+    .q-year-badge{font-size:10px;font-weight:700;background:rgba(219,39,119,.25);color:#fda4af;padding:3px 10px;border-radius:100px;border:1px solid rgba(219,39,119,.35);letter-spacing:.06em}
+    .q-subject-badge{font-size:10px;font-weight:700;background:rgba(29,78,216,.25);color:#93c5fd;padding:3px 10px;border-radius:100px;border:1px solid rgba(29,78,216,.35)}
+    .q-text{font-size:16px;font-weight:600;color:white;line-height:1.65;margin-bottom:14px}
+    .q-diagram{max-width:100%;border-radius:10px;margin:10px 0 14px;display:block;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:12px;text-align:center}
+    .q-diagram img{max-width:100%;max-height:200px;object-fit:contain;display:block;margin:0 auto;border-radius:6px}
+    .q-diagram svg{max-width:100%;height:auto;display:block;margin:0 auto}
+    .q-opts{display:flex;flex-direction:column;gap:8px}
+    .q-opt{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 16px;color:rgba(255,255,255,.85);font-size:14px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:10px;font-family:'Inter',sans-serif;text-align:left;width:100%}
+    .q-opt:hover:not(:disabled){background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.28)}
+    .q-opt.selected{background:rgba(29,78,216,.3);border-color:#60a5fa;color:white}
+    .q-opt.correct{background:rgba(22,163,74,.25);border-color:#4ade80;color:white}
+    .q-opt.wrong{background:rgba(220,38,38,.25);border-color:#f87171;color:white}
+    .q-opt:disabled{cursor:not-allowed}
+    .opt-letter{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+    .q-explain{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);border-radius:8px;padding:11px 14px;color:rgba(255,255,255,.8);font-size:13px;line-height:1.65;margin-top:12px;display:none}
+    .quiz-foot{padding:14px 20px;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:10px}
+    .qf-dots{display:flex;gap:4px;flex-wrap:wrap;max-width:300px}
+    .qf-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .2s;cursor:pointer;flex-shrink:0}
+    .qf-dot.cur{background:var(--pink);transform:scale(1.3)}
+    .qf-dot.ok{background:#4ade80}
+    .qf-dot.bad{background:#f87171}
+    .next-btn{background:var(--pink);color:white;border:none;padding:10px 26px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;white-space:nowrap}
+    .next-btn:hover{filter:brightness(1.1)}
+    .next-btn:disabled{opacity:.35;cursor:not-allowed}
+    /* RESULTS */
+    .results-screen{display:none;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center;overflow-y:auto;flex:1}
+    .res-ring{width:120px;height:120px;margin:0 auto 20px;position:relative}
+    .res-ring svg{transform:rotate(-90deg)}
+    .ring-bg{fill:none;stroke:rgba(255,255,255,.1);stroke-width:10}
+    .ring-fill{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1.2s ease}
+    .ring-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:white}
+    .res-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:white;margin-bottom:8px}
+    .res-sub{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:20px;line-height:1.7;max-width:440px}
+    .res-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+    .rs-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 20px;text-align:center;min-width:80px}
+    .rs-n{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:white}
+    .rs-l{font-size:10px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.07em}
+    .res-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .rb{padding:12px 26px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:all .2s}
+    .rb.primary{background:var(--pink);color:white}
+    .rb.secondary{background:rgba(255,255,255,.1);color:white;border:1px solid rgba(255,255,255,.2)}
+    .rb:hover{filter:brightness(1.1);transform:translateY(-1px)}
+    /* PAYMENT */
+    .pay-overlay{display:none;position:fixed;inset:0;z-index:400;background:rgba(15,23,42,.8);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}
+    .pay-overlay.active{display:flex}
+    .pay-box{background:var(--w);border-radius:14px;max-width:420px;width:100%;overflow:hidden;box-shadow:var(--shadow-lg)}
+    .pb-head{background:linear-gradient(135deg,#500724,#9d174d);padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+    .pb-head h3{color:white;font-family:'Playfair Display',serif;font-size:17px}
+    .pb-body{padding:20px}
+    .pb-info{background:var(--pink-l);border:1px solid #fbcfe8;border-radius:9px;padding:12px 15px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+    .pb-title{font-size:13px;font-weight:600;color:var(--b9)}
+    .pb-price{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--pink)}
+    .fg{margin-bottom:12px}
+    .fg label{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g600);margin-bottom:5px}
+    .fg input{width:100%;border:1.5px solid var(--g200);border-radius:8px;padding:10px 13px;font-size:14px;outline:none;font-family:'Inter',sans-serif;transition:all .2s}
+    .fg input:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(219,39,119,.1)}
+    .pay-btn{width:100%;background:var(--b6);color:white;border:none;padding:12px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+    .pay-btn:hover{background:var(--b7)}
+    .pay-btn:disabled{opacity:.5;cursor:not-allowed}
+    .empty{text-align:center;padding:56px 20px;color:var(--g400)}
+    .loading{text-align:center;padding:56px;color:var(--g400)}
+    .spinner{display:inline-block;width:22px;height:22px;border:2px solid var(--g200);border-top-color:var(--pink);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px}
+    .spinner-sm{width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:640px){nav{padding:0 16px}.hero,.section,.filters-bar{padding-left:16px;padding-right:16px}.cbt-subj-grid{grid-template-columns:repeat(2,1fr)}.modal{border-radius:14px}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/"><img src="/images/logo-nav.png" alt="EduVault" style="height:38px;width:auto"/></a>
+  <div style="font-size:14px;font-weight:700;color:#9d174d">🏆 Common Entrance</div>
+  <a href="/" style="font-size:13px;color:var(--g600);text-decoration:none;font-weight:500">← Back</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-eye">🏆 Entrance Examinations</span>
+    <h1>Common Entrance<br><em>Past Questions</em></h1>
+    <p>Past papers and CBT practice for Federal, State, Mission and Military schools across Nigeria.</p>
+    <div style="max-width:460px;margin:0 auto 20px;position:relative">
+      <input type="text" id="searchInput" placeholder="Search school name or state…" oninput="render()"
+        style="width:100%;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.25);color:white;padding:12px 46px 12px 18px;border-radius:10px;font-size:14px;outline:none;font-family:Inter,sans-serif"/>
+      <span style="position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px;color:rgba(255,255,255,.55)">🔍</span>
+    </div>
+    <div class="hero-tabs">
+      <button class="hero-tab active" id="tabPapers" onclick="switchMainTab('papers')">📄 Past Papers</button>
+      <button class="hero-tab" id="tabCBT" onclick="switchMainTab('cbt')">🖥 CBT Practice</button>
+    </div>
+  </div>
+</div>
+
+<div class="filters-bar" id="filtersBar">
+  <span class="fb-label">Type:</span>
+  <button class="pill active" onclick="setType('all',this)">All Schools</button>
+  <button class="pill" onclick="setType('Federal Government College',this)">🏛 Federal</button>
+  <button class="pill" onclick="setType('State Government College',this)">🏫 State</button>
+  <button class="pill" onclick="setType('Mission School',this)">⛪ Mission</button>
+  <button class="pill" onclick="setType('Military School',this)">⭐ Military</button>
+  <span style="margin-left:auto;font-size:13px;color:var(--g400)" id="countBadge"></span>
+</div>
+
+<div class="section" id="mainSection">
+  <div class="schools-grid" id="schoolsGrid">
+    <div class="loading"><span class="spinner"></span>Loading schools…</div>
+  </div>
+</div>
+
+<!-- PAPERS MODAL -->
+<div class="modal-overlay" id="schoolModal">
+  <div class="modal">
+    <div class="m-banner federal" id="mBanner">🏛</div>
+    <div class="m-head">
+      <div><div class="m-abbr" id="mAbbr"></div><div class="m-name" id="mName"></div><div class="m-meta" id="mMeta"></div></div>
+      <button class="close-x" onclick="closeModal()">×</button>
+    </div>
+    <div class="m-body">
+      <div class="m-tabs">
+        <button class="m-tab active" id="mt_papers" onclick="switchModalTab('papers')">📄 Past Papers</button>
+        <button class="m-tab" id="mt_cbt" onclick="switchModalTab('cbt')">🖥 CBT Practice</button>
+      </div>
+      <div class="papers-panel active" id="papersPanel">
+        <div class="dl-off-note" id="dlOffNote">📵 PDF download is disabled. You can view papers in the secure online viewer only.</div>
+        <div id="papersList"></div>
+      </div>
+      <div class="cbt-panel" id="cbtPanel">
+        <div style="font-size:13px;color:var(--g600);margin-bottom:12px;line-height:1.65;background:var(--b0);border:1px solid var(--b1);border-radius:8px;padding:10px 14px">
+          🔀 <strong>Questions are shuffled on every attempt</strong> — both question order and answer options are randomised. No two attempts will be the same.
+        </div>
+        <div class="cbt-subj-grid" id="cbtSubjGrid"></div>
+        <div class="cbt-cfg">
+          <select id="cbtCount"><option value="10">10 Questions</option><option value="20">20 Questions</option><option value="30" selected>30 Questions</option><option value="40">All Questions</option></select>
+          <select id="cbtTime"><option value="10">10 min</option><option value="15">15 min</option><option value="20" selected>20 min</option><option value="30">30 min</option><option value="0">No limit</option></select>
+        </div>
+        <button class="start-cbt-btn" id="startCbtBtn" onclick="startCBT()" disabled>Select a subject to start</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FULL-SCREEN QUIZ -->
+<div class="quiz-overlay" id="quizOverlay">
+  <div class="quiz-nav">
+    <div class="quiz-title" id="quizTitle">CBT Practice</div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="quiz-timer" id="quizTimer">20:00</div>
+      <button onclick="confirmQuit()" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);padding:6px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:Inter,sans-serif">Quit</button>
+    </div>
+  </div>
+  <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quizFill" style="width:0%"></div></div>
+
+  <div class="quiz-body" id="quizBody">
+    <div class="quiz-card" id="quizCard">
+      <div class="q-num" id="qNum">
+        <span id="qNumText">Question 1 of 30</span>
+        <span style="display:flex;gap:6px">
+          <span class="q-subject-badge" id="qSubjectBadge" style="display:none"></span>
+          <span class="q-year-badge" id="qYearBadge" style="display:none"></span>
+        </span>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-diagram" id="qDiagram" style="display:none"></div>
+      <div class="q-opts" id="qOpts"></div>
+      <div class="q-explain" id="qExplain"></div>
+    </div>
+  </div>
+
+  <div class="results-screen" id="resultsScreen">
+    <div class="res-ring">
+      <svg viewBox="0 0 120 120" width="120" height="120">
+        <circle class="ring-bg" cx="60" cy="60" r="50"/>
+        <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="50" stroke="#db2777" stroke-dasharray="314" stroke-dashoffset="314"/>
+      </svg>
+      <div class="ring-pct" id="ringPct">0%</div>
+    </div>
+    <div class="res-title" id="resTitle">Done!</div>
+    <div class="res-sub" id="resSub"></div>
+    <div class="res-stats" id="resStats"></div>
+    <div class="res-btns">
+      <button class="rb primary" onclick="retryShuffled()">🔀 Retry with New Shuffle</button>
+      <button class="rb secondary" onclick="closeQuiz()">✕ Exit</button>
+    </div>
+  </div>
+
+  <div class="quiz-foot" id="quizFoot">
+    <div class="qf-dots" id="qfDots"></div>
+    <button class="next-btn" id="nextBtn" onclick="nextQ()" disabled>Next →</button>
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div class="pay-overlay" id="payOverlay">
+  <div class="pay-box">
+    <div class="pb-head"><h3>Buy Past Paper</h3>
+      <button onclick="closePayModal()" style="background:rgba(255,255,255,.15);border:none;color:white;width:28px;height:28px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">×</button>
+    </div>
+    <div class="pb-body">
+      <div class="pb-info"><div><div class="pb-title" id="pbTitle"></div><div style="font-size:11px;color:var(--g400);margin-top:2px">Common Entrance Past Paper</div></div><div class="pb-price" id="pbPrice"></div></div>
+      <div class="fg"><label>Full Name</label><input type="text" id="pbName" placeholder="Your full name"/></div>
+      <div class="fg"><label>Email Address</label><input type="email" id="pbEmail" placeholder="Download sent here"/></div>
+      <button class="pay-btn" id="payBtn" onclick="doPayment()">🔒 Pay Securely with Paystack</button>
+      <div style="text-align:center;font-size:11px;color:var(--g400);margin-top:8px">🛡 Secured by Paystack</div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+var allPapers=[],typeFilter='all',ceDownloadEnabled=false,currentPayPaper=null;
+var activeSchoolName='',activeSchoolPapers=[],selectedSubject=null;
+var BANNERS={'Federal Government College':'federal','State Government College':'state','Mission School':'mission','Military School':'military'};
+var ICONS={'Federal Government College':'🏛','State Government College':'🏫','Mission School':'⛪','Military School':'⭐'};
+
+// ── CBT state ────────────────────────────────────────────────────────
+var shuffledQ=[],currentQIdx=0,answers={},timerInterval=null,timeLeft=0,cbtSubject='',cbtCountSetting=30;
+
+// ── Question bank ────────────────────────────────────────────────────
+var QB={
+  'Mathematics':[
+    {t:'If 3x + 7 = 22, find x.',o:['3','4','5','6'],c:2,e:'3x = 22 − 7 = 15, so x = 5',year:'2023',subj:'Algebra'},
+    {t:'Find the LCM of 4, 6 and 9.',o:['18','24','36','48'],c:2,e:'LCM(4,6,9) = 36',year:'2022',subj:'Number Theory'},
+    {t:'Express 0.75 as a fraction in lowest terms.',o:['3/5','2/3','3/4','4/5'],c:2,e:'0.75 = 75/100 = 3/4',year:'2021',subj:'Fractions'},
+    {t:'Find the area of the rectangle shown below.',o:['26 cm²','30 cm²','40 cm²','45 cm²'],c:2,e:'Area = length × width = 8 × 5 = 40 cm²',year:'2023',subj:'Geometry',
+      img:'<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="220" height="100" fill="rgba(59,130,246,.12)" stroke="#60a5fa" stroke-width="2.5" rx="3"/><text x="130" y="15" text-anchor="middle" fill="#93c5fd" font-size="13" font-family="Inter,Arial">8 cm</text><text x="255" y="75" text-anchor="start" fill="#93c5fd" font-size="13" font-family="Inter,Arial">5 cm</text><line x1="20" y1="10" x2="240" y2="10" stroke="#60a5fa" stroke-width="1" stroke-dasharray="4"/><line x1="248" y1="20" x2="248" y2="120" stroke="#60a5fa" stroke-width="1" stroke-dasharray="4"/></svg>'},
+    {t:'What is 15% of 200?',o:['25','30','35','40'],c:1,e:'15/100 × 200 = 30',year:'2022',subj:'Percentages'},
+    {t:'Simplify: 2³ × 2²',o:['2⁴','2⁵','2⁶','4⁵'],c:1,e:'2^(3+2) = 2⁵ = 32',year:'2021',subj:'Indices'},
+    {t:'The average of 8, 12, 16 and x is 12. Find x.',o:['10','11','12','13'],c:2,e:'(36+x)/4=12 → x=12',year:'2023',subj:'Statistics'},
+    {t:'What is the perimeter of a square with side 7 cm?',o:['21 cm','28 cm','35 cm','49 cm'],c:1,e:'4 × 7 = 28 cm',year:'2022',subj:'Geometry'},
+    {t:'What is √144?',o:['11','12','13','14'],c:1,e:'12 × 12 = 144, so √144 = 12',year:'2021',subj:'Square Roots'},
+    {t:'Convert 3/8 to a decimal.',o:['0.325','0.375','0.425','0.475'],c:1,e:'3 ÷ 8 = 0.375',year:'2020',subj:'Decimals'},
+    {t:'A triangle has angles as shown. Find angle x.',o:['40°','50°','60°','70°'],c:1,e:'Angles in a triangle = 180°. x = 180 − 70 − 60 = 50°',year:'2023',subj:'Geometry',
+      img:'<svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg"><polygon points="140,15 30,145 250,145" fill="rgba(59,130,246,.1)" stroke="#60a5fa" stroke-width="2.5"/><text x="140" y="35" text-anchor="middle" fill="#fda4af" font-size="14" font-family="Inter,Arial" font-weight="700">x</text><text x="40" y="142" text-anchor="start" fill="#93c5fd" font-size="13" font-family="Inter,Arial">70°</text><text x="220" y="142" text-anchor="start" fill="#93c5fd" font-size="13" font-family="Inter,Arial">60°</text></svg>'},
+    {t:'A train travels 240 km in 3 hours. What is its speed?',o:['60 km/h','70 km/h','80 km/h','90 km/h'],c:2,e:'Speed = Distance ÷ Time = 240 ÷ 3 = 80 km/h',year:'2022',subj:'Speed'},
+    {t:'Simplify: 5(3x − 2) + 4',o:['15x − 6','15x + 6','15x − 14','15x − 10'],c:0,e:'15x − 10 + 4 = 15x − 6',year:'2021',subj:'Algebra'},
+    {t:'What fraction of 1 hour is 20 minutes?',o:['1/4','1/3','2/5','3/8'],c:1,e:'20/60 = 1/3',year:'2020',subj:'Fractions'},
+    {t:'If a = 3 and b = −2, find 2a − 3b.',o:['0','6','12','−1'],c:2,e:'2(3) − 3(−2) = 6 + 6 = 12',year:'2023',subj:'Algebra'},
+    {t:'The circle below has radius 7 cm. What is its area? (Use π = 22/7)',o:['22 cm²','44 cm²','154 cm²','176 cm²'],c:2,e:'Area = πr² = 22/7 × 7 × 7 = 154 cm²',year:'2022',subj:'Circles',
+      img:'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="75" fill="rgba(59,130,246,.1)" stroke="#60a5fa" stroke-width="2.5"/><line x1="100" y1="100" x2="175" y2="100" stroke="#fda4af" stroke-width="2" stroke-dasharray="5"/><text x="137" y="93" text-anchor="middle" fill="#fda4af" font-size="13" font-family="Inter,Arial">r = 7 cm</text><circle cx="100" cy="100" r="4" fill="#60a5fa"/></svg>'},
+  ],
+  'English Language':[
+    {t:'Which word is correctly spelled?',o:['accomodation','accommodation','acommodation','accomodaion'],c:1,e:'"accommodation" — double c, double m',year:'2023',subj:'Spelling'},
+    {t:'Which sentence is grammatically correct?',o:["She don't like rice.","She doesn't likes rice.","She doesn't like rice.","She not like rice."],c:2,e:'Third-person singular negative: "doesn\'t + base verb"',year:'2022',subj:'Grammar'},
+    {t:'What is the plural of "child"?',o:['childs','childes','childrens','children'],c:3,e:'Irregular plural: children',year:'2021',subj:'Plurals'},
+    {t:'The correct antonym of "ancient" is:',o:['old','modern','historical','traditional'],c:1,e:'Antonym (opposite) of ancient = modern',year:'2023',subj:'Vocabulary'},
+    {t:'A synonym for "happy" is:',o:['sad','angry','joyful','tired'],c:2,e:'"Joyful" = very happy',year:'2022',subj:'Vocabulary'},
+    {t:'Identify the verb: "The boy runs quickly."',o:['boy','runs','quickly','the'],c:1,e:'"Runs" is the action word (verb)',year:'2021',subj:'Parts of Speech'},
+    {t:'Correct preposition: "She is good ___ mathematics."',o:['in','at','on','for'],c:1,e:'"Good at" — correct preposition for skills/subjects',year:'2023',subj:'Prepositions'},
+    {t:'Past tense of "go"?',o:['goed','gone','went','going'],c:2,e:'"Went" is the simple past tense of go',year:'2022',subj:'Tenses'},
+    {t:'What punctuation ends an exclamatory sentence?',o:['.','?','!',','],c:2,e:'Exclamation mark (!)',year:'2021',subj:'Punctuation'},
+    {t:'"He is as brave as a ___." (simile)',o:['mouse','lion','bird','fish'],c:1,e:'"As brave as a lion" is the standard simile',year:'2020',subj:'Figures of Speech'},
+    {t:'What type of noun is "Lagos"?',o:['Common noun','Abstract noun','Proper noun','Collective noun'],c:2,e:'"Lagos" is a proper noun — specific place name',year:'2023',subj:'Nouns'},
+    {t:'"Neither the boys nor the girl ___ present."',o:['were','are','is','am'],c:2,e:'Verb agrees with nearer subject "girl" (singular) → "is"',year:'2022',subj:'Subject-Verb Agreement'},
+  ],
+  'General Knowledge':[
+    {t:'What is the capital city of Nigeria?',o:['Lagos','Abuja','Kano','Ibadan'],c:1,e:'Abuja became capital in 1991, replacing Lagos',year:'2023',subj:'Nigeria'},
+    {t:'How many states are in Nigeria?',o:['30','34','36','40'],c:2,e:'Nigeria has 36 states plus the FCT',year:'2022',subj:'Nigeria'},
+    {t:'What is the largest river in Nigeria?',o:['Niger','Benue','Kaduna','Cross River'],c:0,e:'The River Niger is the longest river in Nigeria',year:'2021',subj:'Geography'},
+    {t:'Which ocean borders Nigeria to the south?',o:['Indian Ocean','Atlantic Ocean','Pacific Ocean','Arctic Ocean'],c:1,e:'The Gulf of Guinea (part of the Atlantic Ocean)',year:'2023',subj:'Geography'},
+    {t:'Who was the first President of Nigeria?',o:['Nnamdi Azikiwe','Obafemi Awolowo','Tafawa Balewa','Yakubu Gowon'],c:0,e:'Dr. Nnamdi Azikiwe — first President, 1963',year:'2022',subj:'History'},
+    {t:'What is the Nigerian currency?',o:['Dollar','Pound','Naira','Cedi'],c:2,e:'The Naira (₦) — introduced in 1973',year:'2021',subj:'Economics'},
+    {t:'In what year did Nigeria gain independence?',o:['1957','1960','1963','1965'],c:1,e:'October 1, 1960',year:'2023',subj:'History'},
+    {t:'The diagram shows a simple plant cell. What is labelled X?',o:['Cell membrane','Chloroplast','Cell wall','Nucleus'],c:2,e:'The thick outer layer of a plant cell is the cell wall',year:'2022',subj:'Biology',
+      img:'<svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="10" width="220" height="160" rx="8" fill="rgba(34,197,94,.1)" stroke="#4ade80" stroke-width="3"/><ellipse cx="130" cy="90" rx="50" ry="35" fill="rgba(34,197,94,.15)" stroke="#4ade80" stroke-width="1.5"/><ellipse cx="80" cy="60" rx="18" ry="12" fill="rgba(34,197,94,.3)" stroke="#4ade80" stroke-width="1"/><ellipse cx="175" cy="120" rx="18" ry="12" fill="rgba(34,197,94,.3)" stroke="#4ade80" stroke-width="1"/><text x="130" y="94" text-anchor="middle" fill="#4ade80" font-size="11" font-family="Inter,Arial">Nucleus</text><text x="5" y="95" text-anchor="start" fill="#fda4af" font-size="12" font-family="Inter,Arial" font-weight="700">X →</text><text x="82" y="57" text-anchor="middle" fill="#4ade80" font-size="9" font-family="Inter,Arial">Chloroplast</text></svg>'},
+    {t:'Chemical symbol for water?',o:['HO','H₂O','H₂O₂','OH'],c:1,e:'H₂O — 2 hydrogen atoms bonded to 1 oxygen atom',year:'2021',subj:'Chemistry'},
+    {t:'How many planets are in our solar system?',o:['7','8','9','10'],c:1,e:'8 planets (Pluto reclassified as dwarf planet in 2006)',year:'2023',subj:'Science'},
+    {t:'The diagram shows a food chain. Which organism is the primary consumer?',o:['Grass','Grasshopper','Frog','Eagle'],c:1,e:'Primary consumer = first animal to eat the producer (grass). Grasshopper eats grass.',year:'2022',subj:'Biology',
+      img:'<svg viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg"><text x="10" y="36" fill="#4ade80" font-size="13" font-family="Inter,Arial" font-weight="600">Grass</text><text x="78" y="36" fill="#93c5fd" font-size="16">→</text><text x="98" y="36" fill="#fda4af" font-size="13" font-family="Inter,Arial" font-weight="600">Grasshopper</text><text x="198" y="36" fill="#93c5fd" font-size="16">→</text><text x="218" y="36" fill="#fbbf24" font-size="13" font-family="Inter,Arial" font-weight="600">Frog</text><text x="258" y="36" fill="#93c5fd" font-size="16">→</text><text x="278" y="36" fill="#f87171" font-size="13" font-family="Inter,Arial" font-weight="600">Eagle</text></svg>'},
+    {t:'Largest continent in the world?',o:['Africa','North America','Europe','Asia'],c:3,e:'Asia — largest by both area and population',year:'2021',subj:'Geography'},
+  ],
+  'Quantitative Reasoning':[
+    {t:'What comes next in the series: 2, 4, 8, 16, ___?',o:['24','28','32','36'],c:2,e:'Each term doubles: 16 × 2 = 32',year:'2023',subj:'Number Patterns'},
+    {t:'★ = 3. What is ★ + ★ × ★?',o:['9','12','18','6'],c:1,e:'BODMAS: multiply first — 3 + (3 × 3) = 3 + 9 = 12',year:'2022',subj:'BODMAS'},
+    {t:'Odd one out: 4, 9, 16, 20, 25.',o:['4','9','16','20'],c:3,e:'20 is not a perfect square. 4=2², 9=3², 16=4², 25=5²',year:'2021',subj:'Perfect Squares'},
+    {t:'Find angle x in the diagram below.',o:['40°','60°','80°','120°'],c:2,e:'Angles on a straight line = 180°. x = 180 − 100 = 80°',year:'2023',subj:'Geometry',
+      img:'<svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="70" x2="260" y2="70" stroke="#60a5fa" stroke-width="2.5"/><line x1="140" y1="70" x2="100" y2="15" stroke="#fda4af" stroke-width="2.5"/><text x="110" y="65" fill="#93c5fd" font-size="13" font-family="Inter,Arial">100°</text><text x="145" y="62" fill="#fda4af" font-size="14" font-family="Inter,Arial" font-weight="700">x</text></svg>'},
+    {t:'Book : Library :: Picture : ___',o:['Frame','Gallery','Artist','Colour'],c:1,e:'Books belong in a Library; Pictures are displayed in a Gallery',year:'2022',subj:'Analogies'},
+    {t:'If all Bloops are Razzles and all Razzles are Lazzles, are all Bloops definitely Lazzles?',o:['Yes','No','Maybe','Cannot say'],c:0,e:'Yes — transitive logic: Bloops→Razzles→Lazzles',year:'2021',subj:'Logic'},
+    {t:'Missing number: 5, 10, 20, ___, 80',o:['35','40','45','50'],c:1,e:'×2 pattern: 20 × 2 = 40',year:'2020',subj:'Patterns'},
+    {t:'Which shape has the most lines of symmetry?',o:['Rectangle','Square','Equilateral triangle','Circle'],c:3,e:'A circle has infinite lines of symmetry',year:'2023',subj:'Symmetry'},
+  ],
+  'Verbal Reasoning':[
+    {t:'Which word is most similar in meaning to "ENORMOUS"?',o:['Tiny','Huge','Quiet','Fast'],c:1,e:'"Enormous" = very large — synonym: "huge"',year:'2023',subj:'Synonyms'},
+    {t:'"Cat" : "kitten" :: "dog" : ___',o:['puppy','cub','foal','lamb'],c:0,e:'A kitten is a young cat; a puppy is a young dog',year:'2022',subj:'Analogies'},
+    {t:'Which does NOT belong: apple, orange, mango, carrot?',o:['apple','orange','mango','carrot'],c:3,e:'Carrot is a vegetable; the rest are fruits',year:'2021',subj:'Classification'},
+    {t:'Unscramble the letters: IGENRIA',o:['Algeria','Nigeria','Liberia','Eritrea'],c:1,e:'IGENRIA rearranged = NIGERIA',year:'2023',subj:'Word Skills'},
+    {t:'Opposite of "expand"?',o:['grow','increase','contract','extend'],c:2,e:'"Contract" means to shrink — opposite of expand',year:'2022',subj:'Antonyms'},
+    {t:'"The thief was caught ___."',o:['red-handed','blue-eyed','soft-hearted','hard-headed'],c:0,e:'"Caught red-handed" = caught in the act',year:'2021',subj:'Idioms'},
+  ]
+};
+
+// ── Shuffle helpers ──────────────────────────────────────────────────
+function shuffle(a){var b=[...a];for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function shuffleQBank(qs,n){
+  return shuffle(qs).slice(0,Math.min(n,qs.length)).map(function(q){
+    var opts=shuffle([...q.o]);
+    var newC=opts.indexOf(q.o[q.c]);
+    return {t:q.t,o:opts,c:newC,e:q.e,img:q.img||null,year:q.year||null,subj:q.subj||null};
+  });
+}
+
+// ── Init ─────────────────────────────────────────────────────────────
+async function load(){
+  try{
+    var res=await Promise.all([
+      fetch('/api/settings').then(r=>r.json()).catch(()=>({})),
+      fetch('/api/common-entrance').then(r=>r.json()).catch(()=>[])
+    ]);
+    ceDownloadEnabled=res[0].ceDownloadEnabled===true;
+    allPapers=res[1]||[];
+  }catch{}
+  render();
+}
+
+// ── Tab switching ────────────────────────────────────────────────────
+function switchMainTab(tab){
+  document.getElementById('tabPapers').classList.toggle('active',tab==='papers');
+  document.getElementById('tabCBT').classList.toggle('active',tab==='cbt');
+  if(tab==='cbt'){
+    document.getElementById('filtersBar').style.display='none';
+    document.getElementById('mainSection').innerHTML=buildCBTLanding();
+  } else {
+    document.getElementById('filtersBar').style.display='flex';
+    render();
+  }
+}
+
+function buildCBTLanding(){
+  var subjs=Object.keys(QB);
+  var icons={Mathematics:'📐','English Language':'📝','General Knowledge':'🌐','Quantitative Reasoning':'🔢','Verbal Reasoning':'🧠'};
+  return '<div style="max-width:860px;margin:0 auto">'
+    +'<div style="font-family:\'Playfair Display\',serif;font-size:22px;font-weight:700;color:var(--b9);margin-bottom:6px">Common Entrance CBT Practice</div>'
+    +'<div style="font-size:14px;color:var(--g600);margin-bottom:20px;line-height:1.7;max-width:580px">Timed CBT practice for Nigerian Common Entrance exams. <strong>Questions and answer options are shuffled on every attempt</strong> for genuine practice.</div>'
+    +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px">'
+    +subjs.map(function(s){
+      return '<div style="background:white;border:1.5px solid var(--g200);border-radius:14px;padding:20px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:all .25s" '
+        +'onmouseover="this.style.transform=\'translateY(-3px)\';this.style.borderColor=\'#fbcfe8\';this.style.boxShadow=\'var(--shadow-lg)\'" '
+        +'onmouseout="this.style.transform=\'\';this.style.borderColor=\'var(--g200)\';this.style.boxShadow=\'var(--shadow)\'">'
+        +'<div style="font-size:38px;margin-bottom:8px">'+(icons[s]||'📄')+'</div>'
+        +'<div style="font-family:\'Playfair Display\',serif;font-size:15px;font-weight:700;color:var(--b9);margin-bottom:3px">'+s+'</div>'
+        +'<div style="font-size:11px;color:var(--g400);margin-bottom:12px">'+QB[s].length+' questions</div>'
+        +'<button style="width:100%;background:var(--pink);color:white;border:none;padding:9px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif" '
+        +'onclick="quickStart(\''+s+'\')">Start CBT →</button></div>';
+    }).join('')+'</div></div>';
+}
+
+function quickStart(subj){
+  cbtSubject=subj; cbtCountSetting=20;
+  beginCBT(subj+' — Common Entrance',20,20);
+}
+
+// ── School grid ──────────────────────────────────────────────────────
+function setType(type,el){typeFilter=type;document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('active')});el.classList.add('active');render();}
+
+function groupBySchool(papers){
+  var map={};
+  papers.forEach(function(p){
+    if(!map[p.school])map[p.school]={school:p.school,shortName:p.shortName,state:p.state,type:p.type,papers:[]};
+    map[p.school].papers.push(p);
+  });
+  return Object.values(map);
+}
+
+function render(){
+  var q=(document.getElementById('searchInput')||{}).value||'';
+  q=q.toLowerCase();
+  var filtered=allPapers.slice();
+  if(typeFilter!=='all')filtered=filtered.filter(function(p){return p.type===typeFilter;});
+  if(q)filtered=filtered.filter(function(p){return p.school.toLowerCase().includes(q)||(p.state||'').toLowerCase().includes(q);});
+  var groups=groupBySchool(filtered);
+  var badge=document.getElementById('countBadge');
+  if(badge)badge.textContent=groups.length+' school'+(groups.length!==1?'s':'');
+  var grid=document.getElementById('schoolsGrid');
+  if(!grid)return;
+  if(!groups.length&&!allPapers.length){
+    grid.innerHTML='<div class="empty" style="grid-column:1/-1"><div style="font-size:48px;margin-bottom:12px">🏫</div><h3 style="font-size:16px;color:var(--g600);margin-bottom:8px">Common Entrance papers coming soon</h3><p style="font-size:13px">Switch to CBT Practice to start practising now.</p></div>';
+    return;
+  }
+  if(!groups.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1"><div style="font-size:48px;margin-bottom:12px">🔍</div><h3 style="font-size:16px;color:var(--g600)">No schools found</h3></div>';return;}
+  grid.innerHTML=groups.map(function(s){
+    var cls=BANNERS[s.type]||'federal',ico=ICONS[s.type]||'🏛';
+    var abbr=s.shortName||s.school.split(' ').map(function(w){return w[0];}).join('').slice(0,5);
+    var sn=s.school.replace(/'/g,"\\'");
+    return '<div class="school-card" onclick="openSchool(\''+sn+'\',\'papers\')">'
+      +'<div class="sc-banner '+cls+'">'+ico+'<div class="sc-abbr">'+abbr+'</div></div>'
+      +'<div class="sc-body"><span class="sc-type-chip">'+(s.type||'Government')+'</span>'
+      +'<div class="sc-name">'+s.school+'</div><div class="sc-state">📍 '+(s.state||'Nigeria')+'</div>'
+      +'<div class="sc-footer"><span class="sc-count">📄 '+s.papers.length+' paper'+(s.papers.length!==1?'s':'')+'</span>'
+      +'<div style="display:flex;gap:6px">'
+      +'<button class="sc-btn" onclick="event.stopPropagation();openSchool(\''+sn+'\',\'papers\')">Papers</button>'
+      +'<button class="sc-btn cbt-btn" onclick="event.stopPropagation();openSchool(\''+sn+'\',\'cbt\')">🖥 CBT</button>'
+      +'</div></div></div></div>';
+  }).join('');
+}
+
+// ── Modal ────────────────────────────────────────────────────────────
+function openSchool(schoolName,tab){
+  activeSchoolName=schoolName;
+  activeSchoolPapers=allPapers.filter(function(p){return p.school===schoolName;});
+  var s=activeSchoolPapers[0]||{type:'Federal Government College',state:'Nigeria',shortName:''};
+  var cls=BANNERS[s.type]||'federal',ico=ICONS[s.type]||'🏛';
+  document.getElementById('mBanner').className='m-banner '+cls;
+  document.getElementById('mBanner').textContent=ico;
+  document.getElementById('mAbbr').textContent=s.shortName||schoolName.split(' ').map(function(w){return w[0];}).join('').slice(0,5);
+  document.getElementById('mName').textContent=schoolName;
+  document.getElementById('mMeta').textContent=(s.state||'Nigeria')+' · '+(s.type||'Government');
+  buildModalCBT();
+  switchModalTab(tab||'papers');
+  renderPapers();
+  document.getElementById('schoolModal').classList.add('active');
+}
+
+function renderPapers(){
+  var note=document.getElementById('dlOffNote');
+  note.style.display=ceDownloadEnabled?'none':'flex';
+  if(!activeSchoolPapers.length){
+    document.getElementById('papersList').innerHTML='<div style="text-align:center;padding:24px;color:var(--g400);font-size:13px">No papers uploaded yet. Try CBT Practice.</div>';
+    return;
+  }
+  document.getElementById('papersList').innerHTML=activeSchoolPapers.map(function(p){
+    var vUrl='/viewer.html?url=/api/common-entrance/'+p.id+'/download&title='+encodeURIComponent(p.subject+' '+p.year+' — '+activeSchoolName)+'&nodownload='+(ceDownloadEnabled?'0':'1')+'&stamp=EduVault.ng&dl=/api/common-entrance/'+p.id+'/download';
+    return '<div class="paper-row">'
+      +'<span class="pr-ico">📋</span>'
+      +'<div class="pr-info"><div class="pr-title">'+p.subject+' — '+p.year+'</div><div class="pr-meta">'+(p.description||'Past entrance examination paper')+'</div></div>'
+      +'<span class="pr-price '+(p.price===0?'free':'')+'">'+(p.price===0?'FREE':'₦'+p.price.toLocaleString())+'</span>'
+      +'<div class="pr-actions">'
+      +'<button class="pr-btn view" onclick="window.open(\''+vUrl+'\',\'_blank\')">👁 View</button>'
+      +(ceDownloadEnabled&&p.price===0?'<button class="pr-btn dl" onclick="window.open(\'/api/common-entrance/'+p.id+'/download\',\'_blank\')">⬇</button>':'')
+      +(p.price>0?'<button class="pr-btn buy" onclick="buyPaper(\''+p.id+'\',\''+p.subject+' '+p.year+'\',\''+activeSchoolName.replace(/'/g,"\\'")+'\','+p.price+')">Buy</button>':'')
+      +'</div></div>';
+  }).join('');
+}
+
+function switchModalTab(tab){
+  document.getElementById('mt_papers').classList.toggle('active',tab==='papers');
+  document.getElementById('mt_cbt').classList.toggle('active',tab==='cbt');
+  document.getElementById('papersPanel').classList.toggle('active',tab==='papers');
+  document.getElementById('cbtPanel').classList.toggle('active',tab==='cbt');
+}
+
+function buildModalCBT(){
+  selectedSubject=null;
+  var btn=document.getElementById('startCbtBtn');
+  btn.disabled=true;btn.textContent='Select a subject to start';
+  var subjs=Object.keys(QB);
+  var icons={Mathematics:'📐','English Language':'📝','General Knowledge':'🌐','Quantitative Reasoning':'🔢','Verbal Reasoning':'🧠'};
+  document.getElementById('cbtSubjGrid').innerHTML=subjs.map(function(s){
+    return '<div class="cbt-subj" onclick="selSubj(this,\''+s+'\')"><div class="cs-ic">'+(icons[s]||'📄')+'</div><div class="cs-nm">'+s+'</div></div>';
+  }).join('');
+}
+
+function selSubj(el,s){
+  document.querySelectorAll('.cbt-subj').forEach(function(c){c.classList.remove('sel');});
+  el.classList.add('sel');selectedSubject=s;
+  var btn=document.getElementById('startCbtBtn');
+  btn.disabled=false;btn.textContent='Start CBT — '+s+' →';
+}
+
+function startCBT(){
+  if(!selectedSubject)return;
+  var n=parseInt(document.getElementById('cbtCount').value)||20;
+  var t=parseInt(document.getElementById('cbtTime').value)||0;
+  cbtSubject=selectedSubject; cbtCountSetting=n;
+  closeModal();
+  beginCBT(activeSchoolName+' — '+selectedSubject,n,t);
+}
+
+// ── CBT Engine ───────────────────────────────────────────────────────
+function beginCBT(title,n,timeMins){
+  var pool=QB[cbtSubject]||QB[Object.keys(QB)[0]];
+  shuffledQ=shuffleQBank(pool,n);
+  currentQIdx=0;answers={};
+  clearInterval(timerInterval);
+  document.getElementById('quizOverlay').classList.add('active');
+  document.getElementById('quizTitle').textContent=title;
+  document.getElementById('resultsScreen').style.display='none';
+  document.getElementById('quizBody').style.display='flex';
+  document.getElementById('quizFoot').style.display='flex';
+  timeLeft=timeMins>0?timeMins*60:0;
+  tickTimer();
+  if(timeLeft>0){timerInterval=setInterval(function(){timeLeft--;tickTimer();if(timeLeft<=0){clearInterval(timerInterval);showResults();}},1000);}
+  renderQ(0);buildDots();
+}
+
+function tickTimer(){
+  var el=document.getElementById('quizTimer');
+  if(!timeLeft){el.textContent='No limit';el.classList.remove('warn');return;}
+  var m=Math.floor(timeLeft/60),s=timeLeft%60;
+  el.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  el.classList.toggle('warn',timeLeft<=60);
+}
+
+function renderQ(i){
+  var q=shuffledQ[i];
+  document.getElementById('qNumText').textContent='Question '+(i+1)+' of '+shuffledQ.length;
+
+  // Year badge
+  var yb=document.getElementById('qYearBadge');
+  if(q.year){yb.textContent=q.year;yb.style.display='inline-flex';}else{yb.style.display='none';}
+
+  // Subject badge
+  var sb=document.getElementById('qSubjectBadge');
+  if(q.subj){sb.textContent=q.subj;sb.style.display='inline-flex';}else{sb.style.display='none';}
+
+  // Question text
+  document.getElementById('qText').textContent=q.t;
+
+  // Diagram / image
+  var dg=document.getElementById('qDiagram');
+  if(q.img){
+    // img can be a URL, base64, or inline SVG string
+    if(q.img.trim().startsWith('<svg')||q.img.trim().startsWith('<SVG')){
+      dg.innerHTML=q.img;
+    } else {
+      dg.innerHTML='<img src="'+q.img+'" alt="Question diagram"/>';
+    }
+    dg.style.display='block';
+  } else {
+    dg.innerHTML='';dg.style.display='none';
+  }
+
+  document.getElementById('qExplain').style.display='none';
+  document.getElementById('nextBtn').disabled=!(i in answers);
+  document.getElementById('quizFill').style.width=(((i+1)/shuffledQ.length)*100).toFixed(1)+'%';
+  var L=['A','B','C','D','E'];
+  document.getElementById('qOpts').innerHTML=q.o.map(function(opt,j){
+    return '<button class="q-opt" onclick="pickAns('+i+','+j+')" '+(i in answers?'disabled':'')+'>'
+      +'<span class="opt-letter">'+L[j]+'</span><span>'+opt+'</span></button>';
+  }).join('');
+  if(i in answers)revealQ(i,false);
+  updateDots();
+}
+
+function pickAns(qi,oi){
+  if(qi in answers)return;
+  answers[qi]=oi;revealQ(qi,true);
+  document.getElementById('nextBtn').disabled=false;updateDots();
+}
+
+function revealQ(qi,anim){
+  var q=shuffledQ[qi],chosen=answers[qi];
+  var btns=document.querySelectorAll('.q-opt');
+  btns.forEach(function(b){b.disabled=true;});
+  if(btns[chosen]){btns[chosen].classList.add(chosen===q.c?'correct':'wrong');}
+  if(chosen!==q.c&&btns[q.c]){btns[q.c].classList.add('correct');}
+  if(q.e){var ex=document.getElementById('qExplain');ex.textContent='💡 '+q.e;ex.style.display='block';}
+}
+
+function nextQ(){
+  if(currentQIdx<shuffledQ.length-1){currentQIdx++;renderQ(currentQIdx);}
+  else{clearInterval(timerInterval);showResults();}
+}
+
+function buildDots(){
+  document.getElementById('qfDots').innerHTML=shuffledQ.map(function(_,i){
+    return '<div class="qf-dot'+(i===0?' cur':'')+'" id="dot_'+i+'" onclick="goQ('+i+')"></div>';
+  }).join('');
+}
+
+function updateDots(){
+  shuffledQ.forEach(function(_,i){
+    var d=document.getElementById('dot_'+i);if(!d)return;
+    d.className='qf-dot'+(i===currentQIdx?' cur':'')
+      +(i in answers?(answers[i]===shuffledQ[i].c?' ok':' bad'):'');
+  });
+}
+
+function goQ(i){currentQIdx=i;renderQ(i);}
+
+function showResults(){
+  clearInterval(timerInterval);
+  document.getElementById('quizBody').style.display='none';
+  document.getElementById('quizFoot').style.display='none';
+  var rs=document.getElementById('resultsScreen');rs.style.display='flex';
+  var total=shuffledQ.length;
+  var correct=Object.keys(answers).filter(function(i){return answers[i]===shuffledQ[i].c;}).length;
+  var attempted=Object.keys(answers).length;
+  var pct=Math.round(correct/total*100);
+  var color=pct>=70?'#4ade80':pct>=50?'#fbbf24':'#f87171';
+  var ring=document.getElementById('ringFill');
+  ring.style.stroke=color;
+  setTimeout(function(){ring.style.strokeDashoffset=(314-(pct/100*314)).toFixed(2);},100);
+  document.getElementById('ringPct').textContent=pct+'%';
+  document.getElementById('resTitle').textContent=pct>=80?'Excellent! 🌟':pct>=70?'Very Good! 👏':pct>=50?'Good Effort 👍':'Keep Practising 💪';
+  document.getElementById('resSub').textContent='You scored '+correct+' out of '+total+'. Tap "Retry with New Shuffle" — you\'ll get a completely different question order and answer arrangement.';
+  document.getElementById('resStats').innerHTML=
+    '<div class="rs-box"><div class="rs-n" style="color:#4ade80">'+correct+'</div><div class="rs-l">Correct</div></div>'
+    +'<div class="rs-box"><div class="rs-n" style="color:#f87171">'+(attempted-correct)+'</div><div class="rs-l">Wrong</div></div>'
+    +'<div class="rs-box"><div class="rs-n" style="color:rgba(255,255,255,.4)">'+(total-attempted)+'</div><div class="rs-l">Skipped</div></div>'
+    +'<div class="rs-box"><div class="rs-n">'+pct+'%</div><div class="rs-l">Score</div></div>';
+}
+
+function retryShuffled(){
+  // Completely re-shuffle both question order AND each question's options
+  var pool=QB[cbtSubject]||QB[Object.keys(QB)[0]];
+  var n=cbtCountSetting||20;
+  var t=timeLeft>0?Math.ceil(timeLeft/60):0;  // reuse remaining time if any, else default
+  shuffledQ=shuffleQBank(pool,n);
+  currentQIdx=0;answers={};
+  clearInterval(timerInterval);
+  document.getElementById('resultsScreen').style.display='none';
+  document.getElementById('quizBody').style.display='flex';
+  document.getElementById('quizFoot').style.display='flex';
+  timeLeft=t>0?t*60:1200; // default 20 min on retry
+  tickTimer();
+  if(timeLeft>0){timerInterval=setInterval(function(){timeLeft--;tickTimer();if(timeLeft<=0){clearInterval(timerInterval);showResults();}},1000);}
+  document.getElementById('ringFill').style.strokeDashoffset=314;
+  renderQ(0);buildDots();
+}
+
+function closeQuiz(){clearInterval(timerInterval);document.getElementById('quizOverlay').classList.remove('active');}
+function confirmQuit(){if(confirm('Quit this CBT session? Your progress will be lost.'))closeQuiz();}
+function closeModal(){document.getElementById('schoolModal').classList.remove('active');}
+document.getElementById('schoolModal').addEventListener('click',function(e){if(e.target.id==='schoolModal')closeModal();});
+
+// ── Payment ───────────────────────────────────────────────────────────
+function buyPaper(id,title,school,price){
+  currentPayPaper={id:id,title:title,school:school,price:price};
+  document.getElementById('pbTitle').textContent=title+' — '+school;
+  document.getElementById('pbPrice').textContent='₦'+price.toLocaleString();
+  document.getElementById('payOverlay').classList.add('active');
+}
+function closePayModal(){document.getElementById('payOverlay').classList.remove('active');currentPayPaper=null;}
+document.getElementById('payOverlay').addEventListener('click',function(e){if(e.target.id==='payOverlay')closePayModal();});
+
+async function doPayment(){
+  var name=document.getElementById('pbName').value.trim(),email=document.getElementById('pbEmail').value.trim();
+  if(!name||!email||!email.includes('@')){alert('Please fill in name and email.');return;}
+  var btn=document.getElementById('payBtn');btn.disabled=true;btn.innerHTML='<span class="spinner-sm"></span> Initializing…';
+  try{
+    var r=await fetch('/api/payment/initialize',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({productId:'ce-'+currentPayPaper.id,email,name,amount:currentPayPaper.price})});
+    var d=await r.json();
+    if(d.authorizationUrl)window.location.href=d.authorizationUrl;else throw new Error();
+  }catch{alert('Payment error. Please try again.');}
+  btn.disabled=false;btn.innerHTML='🔒 Pay Securely with Paystack';
+}
+
+window.addEventListener('DOMContentLoaded',load);
+</script>
+</body>
+</html>
